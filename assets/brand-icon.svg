@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="brandBgGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#009dff"/>
+      <stop offset="48%" stop-color="#3a66ff"/>
+      <stop offset="100%" stop-color="#8b2cf5"/>
+    </linearGradient>
+    <radialGradient id="brandHighlight" cx="32%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#brandBgGrad)"/>
+  <circle cx="32" cy="32" r="30" fill="url(#brandHighlight)"/>
+  <!-- Mortarboard top -->
+  <path d="M32 17.5L51.5 27L32 36.5L12.5 27L32 17.5Z" fill="#FFFFFF"/>
+  <!-- Center button dot -->
+  <circle cx="32" cy="27" r="1.45" fill="#2c6cff"/>
+  <!-- Cap base -->
+  <path d="M20.5 32.8V40.4C20.5 43.7 25.6 46 32 46C38.4 46 43.5 43.7 43.5 40.4V32.8L32 38.4L20.5 32.8Z" fill="#FFFFFF"/>
+  <!-- Tassel cord & ball -->
+  <path d="M46.5 29.4V41" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="46.5" cy="43" r="2.35" fill="#FFFFFF"/>
+</svg>

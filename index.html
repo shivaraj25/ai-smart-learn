@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI SMART LEARN — AI Personal Teacher (Class 1 to 10)</title>
-    <meta name="description" content="Your Personal AI Teacher – Learn Anything, Understand Everything. Personalized AI education platform for Andhra Pradesh State Board & CBSE students in Telugu and English.">
+    <meta name="description" content="Your Personal AI Teacher – Learn Anything, Understand Everything. Personalized AI education platform strictly for Andhra Pradesh State Board (AP SCERT) Class 1 to 10 students in Telugu and English.">
+    <link rel="icon" type="image/svg+xml" href="assets/brand-icon.svg">
 
     <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Telugu -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,9 +22,12 @@
       <div class="container nav-container">
         <div class="brand-logo" onclick="App.navigate('landing')" role="button" tabindex="0">
           <div class="brand-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            <svg width="26" height="26" viewBox="10 14 44 36" fill="none" aria-hidden="true">
+              <path d="M32 17.5L51.5 27L32 36.5L12.5 27L32 17.5Z" fill="#FFFFFF"></path>
+              <circle cx="32" cy="27" r="1.45" fill="#2c6cff"></circle>
+              <path d="M20.5 32.8V40.4C20.5 43.7 25.6 46 32 46C38.4 46 43.5 43.7 43.5 40.4V32.8L32 38.4L20.5 32.8Z" fill="#FFFFFF"></path>
+              <path d="M46.5 29.4V41" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path>
+              <circle cx="46.5" cy="43" r="2.35" fill="#FFFFFF"></circle>
             </svg>
           </div>
           <span>AI SMART <span>LEARN</span></span>
@@ -32,6 +36,7 @@
         <!-- Navigation Links -->
         <nav class="nav-links" id="main-nav-links">
           <span class="nav-item active" data-view="landing" onclick="App.navigate('landing')" data-i18n="nav_home">Home</span>
+          <span class="nav-item" data-view="syllabus" onclick="App.navigate('syllabus')" data-i18n="nav_syllabus">AP Syllabus</span>
           <span class="nav-item" data-view="dashboard" onclick="App.navigate('dashboard')" data-i18n="nav_dashboard">Student Dashboard</span>
           <span class="nav-item" data-view="chat" onclick="App.navigate('chat')" data-i18n="nav_ai_teacher">AI Teacher</span>
           <button type="button" class="nav-item" id="nav-quick-quiz" onclick="App.openQuickQuiz()" data-i18n="nav_quiz">AI Quiz</button>
@@ -42,6 +47,7 @@
               <span class="nav-explore-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="nav-explore-menu" id="nav-explore-menu" role="menu" aria-labelledby="nav-explore-toggle">
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="syllabus" onclick="App.navigate('syllabus')" data-i18n="nav_syllabus">AP SCERT Syllabus</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="analytics" onclick="App.navigate('analytics')" data-i18n="nav_analytics">Progress & Analytics</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="planner" onclick="App.navigate('planner')" data-i18n="nav_planner">Study Planner</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('features')" data-i18n="nav_features">Features</button>
@@ -53,6 +59,13 @@
 
         <!-- Right Action Items -->
         <div class="nav-actions">
+          <!-- 15-Min Study Time Alert Agent Pill -->
+          <button type="button" class="time-agent-nav-pill" id="btn-time-agent-nav" onclick="SiteTimeAgent.openPanel()" title="Website Screen-Time Agent (15-min alerts)" data-en-aria-label="Open Website Study Time Agent" data-te-aria-label="వెబ్‌సైట్ సమయ అలర్ట్ ఏజెంట్‌ను తెరవండి">
+            <span class="time-agent-dot" id="nav-time-agent-dot" aria-hidden="true"></span>
+            <span class="time-agent-icon" aria-hidden="true">⏱</span>
+            <span id="nav-time-agent-clock">00:00</span>
+          </button>
+
           <!-- Notification Bell with Dropdown -->
           <div class="notif-wrapper">
             <button type="button" class="icon-circle-btn" onclick="App.toggleNotifDropdown()" title="Notifications">
@@ -125,36 +138,101 @@
     </header>
 
     <!-- ============================================================== -->
-    <!-- VIEW 1: HOMEPAGE (PHASE 1 & PHASE 2 PRESERVED)                 -->
+    <!-- VIEW 1: HOMEPAGE — PREMIUM FUTURISTIC AI EDUCATION PLATFORM    -->
     <!-- ============================================================== -->
     <main id="view-landing" class="view-section active">
-      
-      <!-- Hero Section -->
+
+      <!-- 1. Hero Section -->
       <section class="hero-section">
+        <div class="hero-ambient-orbs" aria-hidden="true">
+          <span class="hero-orb hero-orb-1"></span>
+          <span class="hero-orb hero-orb-2"></span>
+          <span class="hero-orb hero-orb-3"></span>
+        </div>
         <div class="container hero-grid">
           <div class="hero-content">
-            <span class="badge badge-ai" data-i18n="hero_badge">✨ AP State Board & CBSE • Class 1 to 10</span>
-            
-            <span class="hero-tagline" data-i18n="brand_tagline">"Your Personal AI Teacher – Learn Anything, Understand Everything."</span>
+            <span class="badge badge-ai hero-eyebrow-pill" data-i18n="hero_badge">AI POWERED LEARNING PLATFORM</span>
 
             <h1 class="hero-title">
-              <span data-i18n="hero_title_1">Learn Smarter with Your</span> <br>
-              <span class="gradient-text" data-i18n="hero_title_ai">AI Teacher</span> <br>
-              <span class="accent-text" data-i18n="hero_title_2">in Telugu & English</span>
+              <span data-i18n="hero_title_1">Learn Smarter with Your</span>
+              <span class="gradient-text" data-i18n="hero_title_ai">AI Teacher</span>
             </h1>
 
             <p class="hero-subtitle" data-i18n="hero_subtitle">
-              A friendly learning companion for Andhra Pradesh students. Explore school topics with step-by-step sample explanations, everyday examples, and English or Telugu voice tools.
+              Your Personal AI Learning Companion for Classes 1–10. Learn, Explore, Ask Questions and Build Your Future.
             </p>
 
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-lg" onclick="App.navigate('chat')" data-i18n="hero_btn_chat">
-                Ask AI Teacher Now 🚀
+              <button type="button" class="btn btn-primary btn-lg" onclick="App.scrollToSection('explore-classes')" data-i18n="hero_btn_syllabus">
+                Explore Class 1–10
               </button>
-              <button type="button" class="btn btn-voice btn-lg" onclick="App.navigate('dashboard')" data-i18n="hero_btn_dash">
-                Open Student Dashboard 📊
+              <button type="button" class="btn btn-voice btn-lg" onclick="App.navigate('chat')" data-i18n="hero_btn_chat">
+                Ask AI Teacher
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" onclick="App.navigate('dashboard')" data-i18n="hero_btn_dash">
+                Open Student Dashboard
               </button>
             </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <h4 data-i18n="hero_stat_students">Class 1–10</h4>
+                <p data-i18n="hero_stat_students_label">AP SCERT Aligned</p>
+              </div>
+              <div class="stat-item">
+                <h4 data-i18n="hero_stat_bilingual">Telugu & English</h4>
+                <p data-i18n="hero_stat_bilingual_label">Bilingual Audio & Text</p>
+              </div>
+              <div class="stat-item">
+                <h4 data-i18n="hero_stat_accuracy">9-Step</h4>
+                <p data-i18n="hero_stat_accuracy_label">Pedagogical Method</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Illustration with Floating Educational Icons -->
+          <div class="hero-visual">
+            <div class="hero-illustration-stage">
+              <span class="floating-edu-icon icon-math" aria-hidden="true" title="Mathematics">📐</span>
+              <span class="floating-edu-icon icon-science" aria-hidden="true" title="Science">⚛️</span>
+              <span class="floating-edu-icon icon-bio" aria-hidden="true" title="Biology">🧬</span>
+              <span class="floating-edu-icon icon-books" aria-hidden="true" title="Textbooks">📚</span>
+              <span class="floating-edu-icon icon-idea" aria-hidden="true" title="Ideas">💡</span>
+              <span class="floating-edu-icon icon-robot" aria-hidden="true" title="AI Robot">🤖</span>
+
+              <figure class="tutor-image-banner">
+                <img src="assets/hero-banner.png" alt="Student learning with AI robot, laptop, and school books in AI Smart Learn" fetchpriority="high" decoding="async">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Interactive AI Robot Tutor Section -->
+      <section class="tutor-showcase-section" id="ai-tutor-showcase">
+        <div class="container">
+          <div class="section-header section-header-compact">
+            <span class="badge badge-ai" data-en="LIVE INTERACTIVE AI TUTOR" data-te="లైవ్ ఇంటరాక్టివ్ AI గురువు">LIVE INTERACTIVE AI TUTOR</span>
+            <h2 class="section-title" data-en="Try Your AI Robot Tutor Right Here" data-te="మీ AI రోబోట్ గురువుతో ఇప్పుడే మాట్లాడండి">Try Your AI Robot Tutor Right Here</h2>
+            <p class="section-desc" data-en="Ask any question by typing or using your microphone in Telugu or English, and listen sentence by sentence with live highlighting." data-te="తెలుగు లేదా ఇంగ్లీష్‌లో టైప్ చేసి లేదా మైక్ ద్వారా సందేహం అడగండి, వాక్యం వారీగా హైలైట్‌తో స్పష్టంగా వినండి.">Ask any question by typing or using your microphone in Telugu or English, and listen sentence by sentence with live highlighting.</p>
+          </div>
+
+          <div class="tutor-showcase-grid">
+            <aside class="hero-video-showcase glass-card">
+              <div class="hero-video-card" aria-label="AI Smart Learn robot video">
+                <video id="hero-robot-video" controls playsinline preload="metadata" poster="assets/hero-banner.png" aria-label="Learn With AI Smart Learn robot video">
+                  <source src="assets/intro.mp4" type="video/mp4">
+                  Your browser does not support HTML video.
+                </video>
+              </div>
+              <div class="tutor-video-caption">
+                <div class="tutor-video-badge">
+                  <span class="teacher-pulse-dot"></span>
+                  <span data-en="Speaking Animation & Bilingual Audio" data-te="మాట్లాడే యానిమేషన్ & ద్విభాషా ఆడియో">Speaking Animation & Bilingual Audio</span>
+                </div>
+                <p data-en="Choose Boy or Girl voice in Indian English or Telugu, and hear clear step-by-step explanations." data-te="ఇండియన్ ఇంగ్లీష్ లేదా తెలుగులో అబ్బాయి లేదా అమ్మాయి వాయిస్‌ను ఎంచుకుని స్పష్టంగా వినండి.">Choose Boy or Girl voice in Indian English or Telugu, and hear clear step-by-step explanations.</p>
+              </div>
+            </aside>
 
             <div class="preview-card ai-tutor-card" id="aiTutorCard">
               <div class="preview-header tutor-header">
@@ -165,7 +243,7 @@
                   </div>
                   <div>
                     <h3 data-i18n="preview_teacher_name">AI Robot Tutor</h3>
-                    <div class="status-text" data-en="● Local demo • Adapts to your level" data-te="● స్థానిక డెమో • మీ స్థాయికి అనుగుణంగా">● Local demo • Adapts to your level</div>
+                    <div class="status-text" data-en="● Ready • Speaks Telugu & English" data-te="● సిద్ధం • తెలుగు & ఇంగ్లీష్‌లో చెబుతుంది">● Ready • Speaks Telugu & English</div>
                   </div>
                 </div>
                 <span class="badge badge-green class-badge" id="classModeBadge">Class 8 Mode</span>
@@ -188,190 +266,146 @@
                   <div id="hero-preview-a" data-i18n="preview_sample_a">
                     Of course! Think of a green leaf as a mini kitchen. Just like you need rice, water, and gas flame to cook food, plants take Sunlight (flame), Carbon Dioxide from air, and Water from soil to make their food (Glucose) and release fresh Oxygen for us!
                   </div>
-                  <button type="button" class="listen-pill" onclick="App.speakHeroPreview()" aria-label="Listen to AI Robot response" data-en-aria-label="Listen to AI Robot response" data-te-aria-label="AI రోబో సమాధానాన్ని వినండి">
-                    <div class="sound-wave paused" id="hero-sound-wave">
-                      <span></span><span></span><span></span><span></span><span></span>
+                  <div class="hero-voice-row">
+                    <button type="button" class="listen-pill" id="btn-hero-play" onclick="App.speakHeroPreview()" aria-label="Listen to AI Robot response" data-en-aria-label="Listen to AI Robot response" data-te-aria-label="AI రోబో సమాధానాన్ని వినండి">
+                      <div class="sound-wave paused" id="hero-sound-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                      <span data-i18n="preview_listen_btn">Listen to AI Robot</span>
+                    </button>
+                    <button type="button" class="hero-voice-btn" id="btn-hero-pause" onclick="VoiceAssistant.togglePause()" disabled title="Pause or Resume">⏸ Pause</button>
+                    <button type="button" class="hero-voice-btn" id="btn-hero-stop" onclick="VoiceAssistant.stopSpeaking()" disabled title="Stop Reading">⏹ Stop</button>
+                    <div class="robot-gender-switch" role="group" aria-label="AI Robot Voice Option">
+                      <button type="button" class="robot-gender-btn active" id="btn-hero-voice-boy" onclick="VoiceAssistant.setVoiceGender('boy')" title="Reference Teacher Voice (Natural Male)">🎙️ Teacher Voice</button>
+                      <button type="button" class="robot-gender-btn" id="btn-hero-voice-girl" onclick="VoiceAssistant.setVoiceGender('girl')" title="Girl Voice (Clear)">👧 Girl</button>
                     </div>
-                    <span data-i18n="preview_listen_btn">Listen to AI Robot</span>
-                  </button>
+                  </div>
                 </div>
               </div>
 
               <form class="preview-input-box chat-input-bar" id="chatForm" onsubmit="event.preventDefault(); App.askHeroPreview()">
                 <input type="text" class="preview-input" id="userInput" placeholder="Ask any school question in Telugu or English..." data-i18n-placeholder="preview_input_ph" autocomplete="off">
                 <button type="button" class="preview-mic-btn mic-btn" id="micBtn" aria-label="Start voice input" data-en-aria-label="Start voice input" data-te-aria-label="వాయిస్ ఇన్‌పుట్ ప్రారంభించండి" aria-pressed="false" onclick="App.toggleHeroPreviewListening()">🎙️</button>
-                <button type="submit" class="preview-send-btn send-btn" title="Send" aria-label="Send question" data-en-aria-label="Send question" data-te-aria-label="ప్రశ్నను పంపండి">➤</button>
+                <button type="submit" class="preview-send-btn send-btn" title="Ask AI Teacher" aria-label="Send question" data-en-aria-label="Send question" data-te-aria-label="ప్రశ్నను పంపండి">➤</button>
               </form>
               <span class="sr-only" id="hero-preview-status" aria-live="polite"></span>
             </div>
-
-            <div class="hero-stats">
-              <div class="stat-item">
-                <h4 data-i18n="hero_stat_students">Class 1–10</h4>
-                <p data-i18n="hero_stat_students_label">AP SCERT Aligned</p>
-              </div>
-              <div class="stat-item">
-                <h4 data-i18n="hero_stat_bilingual">Telugu & English</h4>
-                <p data-i18n="hero_stat_bilingual_label">Bilingual Audio & Text</p>
-              </div>
-              <div class="stat-item">
-                <h4 data-i18n="hero_stat_accuracy">9-Step</h4>
-                <p data-i18n="hero_stat_accuracy_label">Pedagogical Method</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Live Interactive Preview Window -->
-          <div class="hero-visual">
-            <section class="hero-video-card" aria-label="AI Smart Learn robot video">
-              <video id="hero-robot-video" controls playsinline preload="metadata" poster="assets/hero-background.png" aria-label="Learn With AI Smart Learn robot video">
-                <source src="assets/intro.mp4" type="video/mp4">
-                Your browser does not support HTML video.
-              </video>
-            </section>
-
-            <figure class="tutor-image-banner">
-              <img src="assets/hero-background.png" alt="A student learning with an AI robot in a colorful Smart Learn classroom" fetchpriority="high" decoding="async">
-            </figure>
           </div>
         </div>
       </section>
 
-      <!-- Class 1 to 10 Selector Strip -->
-      <section class="grade-strip">
-        <div class="container grade-strip-inner">
-          <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800;">
-              <span>🎯</span>
-              <span data-i18n="grade_strip_heading">Select Your Class (AP State Board / CBSE):</span>
-            </div>
-            <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.2rem;">
-              Class 1–2 (Basic) • Class 3–5 (Foundation) • Class 6–8 (Concept) • Class 9–10 (Exam Prep)
-            </div>
-          </div>
-
-          <div class="grade-pill-list" id="landing-grade-pills">
-            <button type="button" class="grade-pill" data-grade="1" onclick="App.selectGrade(1)">Class 1</button>
-            <button type="button" class="grade-pill" data-grade="2" onclick="App.selectGrade(2)">Class 2</button>
-            <button type="button" class="grade-pill" data-grade="3" onclick="App.selectGrade(3)">Class 3</button>
-            <button type="button" class="grade-pill" data-grade="4" onclick="App.selectGrade(4)">Class 4</button>
-            <button type="button" class="grade-pill" data-grade="5" onclick="App.selectGrade(5)">Class 5</button>
-            <button type="button" class="grade-pill" data-grade="6" onclick="App.selectGrade(6)">Class 6</button>
-            <button type="button" class="grade-pill" data-grade="7" onclick="App.selectGrade(7)">Class 7</button>
-            <button type="button" class="grade-pill active" data-grade="8" onclick="App.selectGrade(8)">Class 8</button>
-            <button type="button" class="grade-pill" data-grade="9" onclick="App.selectGrade(9)">Class 9</button>
-            <button type="button" class="grade-pill" data-grade="10" onclick="App.selectGrade(10)">Class 10</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Features Section -->
-      <section class="features-section" id="features">
+      <!-- 3. Explore Classes (Class 1 to Class 10 Grid) -->
+      <section class="explore-classes-section" id="explore-classes">
         <div class="container">
-          <div class="section-header">
-            <span class="badge badge-ai" data-i18n="features_tag">WHY STUDENTS LOVE US</span>
-            <h2 class="section-title" data-i18n="features_title">Everything a Student Needs to Excel</h2>
-            <p class="section-desc" data-i18n="features_desc">Tailored specifically for Andhra Pradesh State Board and CBSE school students, combining cutting-edge AI with child-safe educational pedagogy.</p>
+          <div class="section-header section-header-compact">
+            <span class="badge badge-blue" data-i18n="classes_tag">AP SCERT CLASS 1–10 SYLLABUS</span>
+            <h2 class="section-title" data-i18n="classes_title">Explore Classes</h2>
+            <p class="section-desc" data-i18n="classes_desc">Choose your class from Class 1 to Class 10 to display that class's official subjects, chapters, and concepts below.</p>
           </div>
 
-          <div class="features-grid">
-            <div class="feature-box">
-              <div class="feature-icon">👩‍🏫</div>
-              <h3 data-i18n="feat_1_title">1-on-1 AI Personal Teacher</h3>
-              <p data-i18n="feat_1_desc">A warm, patient teacher available 24/7 who never gets tired of your doubts, no matter how simple.</p>
-            </div>
-            <div class="feature-box">
-              <div class="feature-icon" style="background: #faf5ff; color: #7c3aed;">🎙️</div>
-              <h3 data-i18n="feat_2_title">Interactive Voice Agent</h3>
-              <p data-i18n="feat_2_desc">Speak directly into your microphone in Telugu or English. Listen to natural, clear explanations with full playback controls.</p>
-            </div>
-            <div class="feature-box">
-              <div class="feature-icon" style="background: #ecfdf5; color: #059669;">📊</div>
-              <h3 data-i18n="feat_3_title">Class 1–10 Tailored Level</h3>
-              <p data-i18n="feat_3_desc">Automatically adapts vocabulary, depth, and examples depending on whether you are in Primary, Middle, or High School.</p>
-            </div>
-            <div class="feature-box">
-              <div class="feature-icon" style="background: #fffbeb; color: #d97706;">📝</div>
-              <h3 data-i18n="feat_4_title">Smart Quiz & Practice Tests</h3>
-              <p data-i18n="feat_4_desc">Generates custom topic quizzes with instant feedback, polite mistake explanations, and revision hints.</p>
-            </div>
-            <div class="feature-box">
-              <div class="feature-icon" style="background: #fff1f2; color: #e11d48;">📚</div>
-              <h3 data-i18n="feat_5_title">Homework Helper & Step Solver</h3>
-              <p data-i18n="feat_5_desc">Breaks complex math and science questions into easy, manageable steps without just giving away answers.</p>
-            </div>
-            <div class="feature-box">
-              <div class="feature-icon" style="background: #e0e7ff; color: #4338ca;">🎯</div>
-              <h3 data-i18n="feat_6_title">Personalized Study Planner</h3>
-              <p data-i18n="feat_6_desc">Set daily goals, track chapter completions, and receive motivational nudges to keep your streak alive.</p>
-            </div>
+          <div class="classes-explore-grid" id="landing-grade-pills">
+            <article class="class-explore-card grade-pill" data-grade="1" onclick="App.exploreClassFromHome(1)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">✏️</span><span class="class-stage-pill" data-en="Primary" data-te="ప్రాథమిక">Primary</span></div>
+              <h3 class="class-card-title" data-en="Class 1" data-te="1వ తరగతి">Class 1</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(1, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="2" onclick="App.exploreClassFromHome(2)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">📖</span><span class="class-stage-pill" data-en="Primary" data-te="ప్రాథమిక">Primary</span></div>
+              <h3 class="class-card-title" data-en="Class 2" data-te="2వ తరగతి">Class 2</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(2, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="3" onclick="App.exploreClassFromHome(3)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">🧮</span><span class="class-stage-pill" data-en="Foundation" data-te="ప్రాథమిక">Foundation</span></div>
+              <h3 class="class-card-title" data-en="Class 3" data-te="3వ తరగతి">Class 3</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(3, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="4" onclick="App.exploreClassFromHome(4)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">🌱</span><span class="class-stage-pill" data-en="Foundation" data-te="ప్రాథమిక">Foundation</span></div>
+              <h3 class="class-card-title" data-en="Class 4" data-te="4వ తరగతి">Class 4</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(4, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="5" onclick="App.exploreClassFromHome(5)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">🌍</span><span class="class-stage-pill" data-en="Foundation" data-te="ప్రాథమిక">Foundation</span></div>
+              <h3 class="class-card-title" data-en="Class 5" data-te="5వ తరగతి">Class 5</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(5, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="6" onclick="App.exploreClassFromHome(6)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">🔬</span><span class="class-stage-pill" data-en="Middle" data-te="మధ్యస్థ">Middle</span></div>
+              <h3 class="class-card-title" data-en="Class 6" data-te="6వ తరగతి">Class 6</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(6, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="7" onclick="App.exploreClassFromHome(7)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">📐</span><span class="class-stage-pill" data-en="Middle" data-te="మధ్యస్థ">Middle</span></div>
+              <h3 class="class-card-title" data-en="Class 7" data-te="7వ తరగతి">Class 7</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(7, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill active" data-grade="8" onclick="App.exploreClassFromHome(8)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">⚛️</span><span class="class-stage-pill" data-en="Middle" data-te="మధ్యస్థ">Middle</span></div>
+              <h3 class="class-card-title" data-en="Class 8" data-te="8వ తరగతి">Class 8</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(8, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="9" onclick="App.exploreClassFromHome(9)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">🧬</span><span class="class-stage-pill" data-en="High School" data-te="ఉన్నత">High School</span></div>
+              <h3 class="class-card-title" data-en="Class 9" data-te="9వ తరగతి">Class 9</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(9, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
+            <article class="class-explore-card grade-pill" data-grade="10" onclick="App.exploreClassFromHome(10)" role="button" tabindex="0">
+              <div class="class-card-top"><span class="class-card-icon">🎓</span><span class="class-stage-pill" data-en="SSC Board" data-te="పబ్లిక్ పరీక్ష">SSC Board</span></div>
+              <h3 class="class-card-title" data-en="Class 10" data-te="10వ తరగతి">Class 10</h3>
+              <button type="button" class="class-explore-btn" onclick="event.stopPropagation(); App.selectGrade(10, true); App.navigate('syllabus');" data-en="Explore Syllabus →" data-te="సిలబస్ చూడండి →">Explore Syllabus →</button>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Subjects Section -->
+      <!-- 4. Explore Subjects (Directly below Explore Classes, showing selected class's syllabus subjects) -->
       <section class="subjects-section" id="subjects">
         <div class="container">
-          <div class="section-header">
-            <span class="badge badge-blue" data-i18n="subjects_tag">CURRICULUM COVERAGE</span>
-            <h2 class="section-title" data-i18n="subjects_title">Master Every School Subject</h2>
-            <p class="section-desc" data-i18n="subjects_desc">In-depth concept mastery across core subjects with both conceptual clarity and exam-readiness.</p>
+          <div class="section-header section-header-compact">
+            <span class="badge badge-blue" id="landing-subjects-class-badge" data-i18n="subjects_tag">AP SCERT CLASS-WISE CURRICULUM</span>
+            <h2 class="section-title" id="landing-subjects-title" data-i18n="subjects_title">Master Every AP SCERT Subject</h2>
+            <p class="section-desc" id="landing-subjects-desc" data-i18n="subjects_desc">Select any class above to load only that class's official AP SCERT subjects, chapters, topics, and detailed concepts.</p>
           </div>
 
-          <div class="subjects-grid">
-            <div class="subject-box" onclick="App.openSubjectInChat('Mathematics')">
-              <div class="subject-icon">📐</div>
-              <div class="subject-name" data-i18n="sub_math">Mathematics</div>
-              <div class="subject-telugu-name" data-i18n="sub_math_te">గణితం (Mathematics)</div>
-              <div class="subject-desc" data-i18n="sub_math_desc">Arithmetic, Algebra, Geometry, Trigonometry, Step-by-step problem solver.</div>
+          <div class="subjects-grid" id="landing-subjects-grid">
+            <!-- Dynamically populated per selected class from AP_SCERT_SYLLABUS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Why Choose AI Smart Learn? (4 Core Feature Cards) -->
+      <section class="features-section" id="features">
+        <div class="container">
+          <div class="section-header section-header-compact">
+            <span class="badge badge-ai" data-i18n="features_tag">WHY CHOOSE AI SMART LEARN?</span>
+            <h2 class="section-title" data-i18n="features_title">Why Choose AI Smart Learn?</h2>
+            <p class="section-desc" data-i18n="features_desc">Designed for Andhra Pradesh State Board (AP SCERT) students with personalized AI guidance, bilingual audio, and interactive practice.</p>
+          </div>
+
+          <div class="features-grid features-grid-4">
+            <div class="feature-box" role="button" tabindex="0" onclick="App.openFeatureDemo('teacher')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openFeatureDemo('teacher');}">
+              <div class="feature-icon">👩‍🏫</div>
+              <h3 data-i18n="feat_1_title">Personal AI Teacher</h3>
+              <p data-i18n="feat_1_desc">A warm, patient AI tutor available anytime to explain doubts step by step in simple words with everyday examples.</p>
+              <span class="feature-demo-link" data-en="Try AI Teacher →" data-te="AI గురువును ప్రయత్నించండి →">Try AI Teacher →</span>
             </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Science')">
-              <div class="subject-icon">🔬</div>
-              <div class="subject-name" data-i18n="sub_sci">Science (Physical & Biological)</div>
-              <div class="subject-telugu-name" data-i18n="sub_sci_te">సైన్స్ (భౌతిక, రసాయన, జీవ శాస్త్రాలు)</div>
-              <div class="subject-desc" data-i18n="sub_sci_desc">Living organisms, forces, chemical reactions, daily phenomena with visual models.</div>
+            <div class="feature-box" role="button" tabindex="0" onclick="App.openFeatureDemo('syllabus')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openFeatureDemo('syllabus');}">
+              <div class="feature-icon icon-purple">⚡</div>
+              <h3 data-i18n="feat_2_title">Smart Learning</h3>
+              <p data-i18n="feat_2_desc">Adapts automatically to Class 1–10 AP SCERT textbooks, topics, concepts, and structured 9-step explanations.</p>
+              <span class="feature-demo-link" data-en="Explore Smart Syllabus →" data-te="స్మార్ట్ సిలబస్ చూడండి →">Explore Smart Syllabus →</span>
             </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Social Studies')">
-              <div class="subject-icon">🌍</div>
-              <div class="subject-name" data-i18n="sub_social">Social Studies</div>
-              <div class="subject-telugu-name" data-i18n="sub_social_te">సాంఘిక శాస్త్రం (Social Studies)</div>
-              <div class="subject-desc" data-i18n="sub_social_desc">History, Geography, Civics, Indian Constitution, world maps, and governance.</div>
+            <div class="feature-box" role="button" tabindex="0" onclick="App.openFeatureDemo('voice')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openFeatureDemo('voice');}">
+              <div class="feature-icon icon-cyan">🗣️</div>
+              <h3 data-i18n="feat_3_title">Telugu & English Support</h3>
+              <p data-i18n="feat_3_desc">Read, type, or speak in Telugu or English with natural Boy/Girl AI robot voices and live sentence highlighting.</p>
+              <span class="feature-demo-link" data-en="Open Voice Studio →" data-te="వాయిస్ స్టూడియో తెరవండి →">Open Voice Studio →</span>
             </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('English')">
-              <div class="subject-icon">📖</div>
-              <div class="subject-name" data-i18n="sub_english">English Grammar & Lit</div>
-              <div class="subject-telugu-name" data-i18n="sub_english_te">ఇంగ్లీష్ గ్రామర్ మరియు కమ్యూనికేషన్</div>
-              <div class="subject-desc" data-i18n="sub_english_desc">Tenses, vocabulary builder, sentence framing, comprehension, creative writing.</div>
-            </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Telugu')">
-              <div class="subject-icon">🪶</div>
-              <div class="subject-name" data-i18n="sub_telugu">Telugu (తెలుగు భాష)</div>
-              <div class="subject-telugu-name" data-i18n="sub_telugu_te">తెలుగు వ్యాకరణం మరియు పాఠాలు</div>
-              <div class="subject-desc" data-i18n="sub_telugu_desc">సంధులు, సమాసాలు, అలంకారాలు, పద్యాలు, భావాలు, మరియు తెలుగు రచన.</div>
-            </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Computer Science')">
-              <div class="subject-icon">💻</div>
-              <div class="subject-name" data-i18n="sub_cs">Computer Science & AI</div>
-              <div class="subject-telugu-name" data-i18n="sub_cs_te">కంప్యూటర్ సైన్స్ & సాంకేతికత</div>
-              <div class="subject-desc" data-i18n="sub_cs_desc">Basics of computers, coding logic, safe internet habits, and AI fundamentals.</div>
-            </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Physics')">
-              <div class="subject-icon">⚡</div>
-              <div class="subject-name" data-en="Physics" data-te="భౌతిక శాస్త్రం">Physics</div>
-              <div class="subject-telugu-name" data-en="Motion, light & energy" data-te="చలనం, కాంతి & శక్తి">Motion, light & energy</div>
-              <div class="subject-desc" data-en="Explore motion, forces, light and sound through familiar examples." data-te="పరిచయమైన ఉదాహరణలతో చలనం, బలాలు, కాంతి మరియు ధ్వనిని అన్వేషించండి.">Explore motion, forces, light and sound through familiar examples.</div>
-            </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Chemistry')">
-              <div class="subject-icon">⚗️</div>
-              <div class="subject-name" data-en="Chemistry" data-te="రసాయన శాస్త్రం">Chemistry</div>
-              <div class="subject-telugu-name" data-en="Matter & materials" data-te="పదార్థాలు & వస్తువులు">Matter & materials</div>
-              <div class="subject-desc" data-en="Learn about materials, mixtures, atoms and the changes around you." data-te="పదార్థాలు, మిశ్రమాలు, పరమాణువులు మరియు మీ చుట్టూ జరిగే మార్పుల గురించి తెలుసుకోండి.">Learn about materials, mixtures, atoms and the changes around you.</div>
-            </div>
-            <div class="subject-box" onclick="App.openSubjectInChat('Biology')">
-              <div class="subject-icon">🧬</div>
-              <div class="subject-name" data-en="Biology" data-te="జీవ శాస్త్రం">Biology</div>
-              <div class="subject-telugu-name" data-en="Life & living things" data-te="జీవితం & జీవులు">Life & living things</div>
-              <div class="subject-desc" data-en="Discover plants, animals, the human body and the habitats we share." data-te="మొక్కలు, జంతువులు, మానవ శరీరం మరియు మన నివాస ప్రాంతాలను తెలుసుకోండి.">Discover plants, animals, the human body and the habitats we share.</div>
+            <div class="feature-box" role="button" tabindex="0" onclick="App.openFeatureDemo('quiz')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();App.openFeatureDemo('quiz');}">
+              <div class="feature-icon icon-amber">📝</div>
+              <h3 data-i18n="feat_4_title">Interactive Quizzes</h3>
+              <p data-i18n="feat_4_desc">Practice chapter MCQs and topic quizzes with instant polite feedback, hints, and revision support.</p>
+              <span class="feature-demo-link" data-en="Start AI Quiz →" data-te="AI క్విజ్ ప్రారంభించండి →">Start AI Quiz →</span>
             </div>
           </div>
         </div>
@@ -460,7 +494,7 @@
                 <span>+</span>
               </div>
               <div class="faq-answer" data-i18n="faq_a2">
-                It covers Class 1 through Class 10, aligning with Andhra Pradesh State Board (SCERT AP) and CBSE fundamentals across all key subjects.
+                It covers Class 1 through Class 10, strictly aligning with official Andhra Pradesh State Board (AP SCERT) textbooks across all prescribed subjects.
               </div>
             </div>
             <div class="faq-item" onclick="this.classList.toggle('active')">
@@ -516,11 +550,20 @@
           </div>
           <div class="footer-bottom">
             <p data-i18n="footer_copyright">© 2026 AI Smart Learn Inc. All rights reserved.</p>
-            <span>Class 1 to 10 EdTech • AP State Board & CBSE • Telugu & English</span>
+            <span>Class 1 to 10 EdTech • Andhra Pradesh State Board (AP SCERT) • Telugu & English</span>
           </div>
         </div>
       </footer>
 
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 1B: AP SCERT CLASS-WISE SYLLABUS & CHAPTER LEARNING       -->
+    <!-- ============================================================== -->
+    <main id="view-syllabus" class="view-section">
+      <div class="container syllabus-page-container" id="syllabus-dynamic-root">
+        <!-- Dynamically rendered by SyllabusEngine -->
+      </div>
     </main>
 
     <!-- ============================================================== -->
@@ -640,8 +683,21 @@
             </div>
           </div>
 
-          <!-- Quick Access Cards -->
+          <!-- Subjects Section (Directly below Select Your Class) -->
           <div class="dash-section-head" style="margin-top: 0;">
+            <h3 class="dash-section-title">
+              <span>📚</span>
+              <span data-i18n="dash_subjects_title">Class Subjects (AP SCERT Official)</span>
+            </h3>
+            <span class="dash-section-subtitle" id="dash-subject-count-lbl">Showing Core Subjects</span>
+          </div>
+
+          <div class="subjects-dash-grid" id="dashboard-subjects-container">
+            <!-- Dynamically populated via JS -->
+          </div>
+
+          <!-- Quick Access Cards -->
+          <div class="dash-section-head">
             <h3 class="dash-section-title">
               <span>⚡</span>
               <span data-i18n="dash_quick_access_title">Quick Access Learning Hub</span>
@@ -705,19 +761,6 @@
               <p data-i18n="qa_progress_desc">Visual learning history, chapter completion, and weak topic alerts.</p>
               <span class="quick-badge-tag badge-ai">Detailed Analytics</span>
             </div>
-          </div>
-
-          <!-- Subjects Section -->
-          <div class="dash-section-head">
-            <h3 class="dash-section-title">
-              <span>📚</span>
-              <span data-i18n="dash_subjects_title">Class Subjects (AP State Board & CBSE)</span>
-            </h3>
-            <span class="dash-section-subtitle" id="dash-subject-count-lbl">Showing Core Subjects</span>
-          </div>
-
-          <div class="subjects-dash-grid" id="dashboard-subjects-container">
-            <!-- Dynamically populated via JS -->
           </div>
 
           <!-- Learning Progress Metrics -->
@@ -874,7 +917,7 @@
                     </span>
                   </div>
                   <div style="font-size: 0.76rem; color: var(--color-text-muted);">
-                    State Board & CBSE • 9-Step Pedagogical Method
+                    AP State Board (SCERT) • 9-Step Pedagogical Method
                   </div>
                 </div>
               </div>
@@ -882,7 +925,7 @@
 
             <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
               <!-- AI Mode Badge (Cloud AI vs Offline Demo) -->
-              <span class="badge badge-demo" id="ai-mode-status-badge">⚠️ AI Key Setup Needed</span>
+              <span class="badge badge-green" id="ai-mode-status-badge">🟢 Local Tutor Active</span>
 
               <button type="button" class="btn btn-outline btn-sm" onclick="ChatEngine.clearCurrentSession()">
                 Clear Chat 🧹
@@ -896,7 +939,7 @@
           <!-- STEP 9: PREMIUM AI VOICE ASSISTANT INTERFACE -->
           <div class="ai-voice-assistant-hub" id="ai-voice-assistant-hub">
             <!-- Graceful Fallback / Microphone Error Alert Banner -->
-            <div class="voice-fallback-banner" id="voice-fallback-banner" style="display: none;">
+            <div class="voice-fallback-banner" id="voice-fallback-banner" role="status" aria-live="polite" style="display: none;">
               <div style="display: flex; align-items: center; gap: 0.5rem;">
                 <span id="voice-fallback-icon">⚠️</span>
                 <span id="voice-fallback-msg">Speech Recognition is supported in Chrome, Edge, and modern browsers.</span>
@@ -938,6 +981,19 @@
                   ▶ Play
                 </button>
 
+                <label class="voice-speed-control" for="chat-voice-speed" title="Choose how fast the AI teacher speaks">
+                  <span aria-hidden="true">🔊</span>
+                  <span class="voice-speed-label">Speed</span>
+                  <select id="chat-voice-speed" aria-label="AI teacher playback speed" onchange="VoiceAssistant.setRate(this.value)">
+                    <option value="0.68">0.68x (Extra Slow)</option>
+                    <option value="0.72" selected>0.72x (Slow & Clear)</option>
+                    <option value="0.8">0.8x (Gentle)</option>
+                    <option value="0.9">0.9x</option>
+                    <option value="1">1.0x (Normal)</option>
+                    <option value="1.2">1.2x</option>
+                  </select>
+                </label>
+
                 <button type="button" class="voice-control-btn voice-btn-pause" id="btn-voice-pause-toggle" onclick="VoiceAssistant.togglePause()" title="Pause or resume the robot's answer" disabled>
                   ⏸ Pause
                 </button>
@@ -952,7 +1008,7 @@
                   🔊 Replay
                 </button>
 
-                <!-- Language Selection: Telugu / English -->
+                                <!-- Language Selection: Telugu / English -->
                 <div class="voice-lang-wrapper" title="Voice Language (Telugu / English)">
                   <select id="chat-voice-language-select" class="voice-select-box" onchange="VoiceAssistant.setLanguage(this.value)">
                     <option value="te">🇮🇳 తెలుగు (Telugu)</option>
@@ -960,12 +1016,10 @@
                   </select>
                 </div>
 
-                <!-- Speed Selector Dropdown -->
-                <select class="voice-select-box" id="chat-voice-speed" onchange="VoiceAssistant.setRate(this.value)" title="Voice Playback Speed">
-                  <option value="0.75">0.75x</option>
-                  <option value="1.0" selected>1.0x Normal</option>
-                  <option value="1.25">1.25x</option>
-                  <option value="1.5">1.5x</option>
+                <!-- Robot Voice Profile Selector: Reference Male / Girl -->
+                <select class="voice-select-box" id="chat-voice-gender" onchange="VoiceAssistant.setVoiceGender(this.value)" title="AI Tutor Voice Profile">
+                  <option value="boy" selected>🎙️ Reference Teacher (Male)</option>
+                  <option value="girl">👧 Girl Voice</option>
                 </select>
 
                 <!-- Voice Studio Modal Trigger Button -->
@@ -979,6 +1033,20 @@
             <div class="voice-transcript-strip" id="chat-voice-transcript-strip">
               <span class="voice-transcript-tag">Live Voice:</span>
               <span class="voice-transcript-text" id="chat-voice-transcript-text">Tap Start Listening or 🎙️ to ask a question in Telugu or English</span>
+            </div>
+
+            <!-- Interactive Step-by-Step Paragraph Reading Bar -->
+            <div class="chat-step-reader-bar" id="chat-step-reader-bar" style="display: none;">
+              <div class="chat-step-meta">
+                <span class="badge badge-blue" id="chat-step-counter">Step 1 of 1</span>
+                <span class="chat-step-text" id="chat-step-text">Ready to read step by step.</span>
+              </div>
+              <div class="chat-step-actions">
+                <button type="button" class="voice-control-btn" id="btn-chat-step-prev" onclick="VoiceAssistant.prevStep()">⏮ Prev Step</button>
+                <button type="button" class="voice-control-btn" id="btn-chat-step-repeat" onclick="VoiceAssistant.repeatStep()">🔁 Repeat</button>
+                <button type="button" class="voice-control-btn voice-btn-play" id="btn-chat-step-next" onclick="VoiceAssistant.nextStep()">⏭ Next Step</button>
+                <button type="button" class="voice-control-btn voice-btn-stop" id="btn-chat-step-close" onclick="VoiceAssistant.exitStepByStep()">⏹ Stop Steps</button>
+              </div>
             </div>
           </div>
 
@@ -1416,7 +1484,7 @@
               <span data-i18n="analytics_hero_title">Student Performance & Progress Analytics</span> 📈
             </h1>
             <p class="analytics-hero-desc" data-i18n="analytics_hero_desc">
-              Track your real quiz achievements, subject-wise strengths, study hours, and tailored AI recommendations to excel in AP State Board & CBSE exams.
+              Track your real quiz achievements, subject-wise strengths, study hours, and tailored AI recommendations to excel in AP State Board (SCERT) exams.
             </p>
           </div>
 
@@ -1656,7 +1724,7 @@
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
               <span class="badge badge-ai">🤖 AI Personalized Timetable & Targets</span>
               <span class="badge badge-green" id="planner-student-grade-badge">Class 8 Student</span>
-              <span class="badge badge-blue" id="planner-board-badge">AP State Board & CBSE</span>
+              <span class="badge badge-blue" id="planner-board-badge">AP State Board (SCERT)</span>
             </div>
             <h1 class="planner-hero-title">
               <span data-i18n="planner_hero_title">AI Personal Study Planner & Timetable</span> 📅
@@ -1838,7 +1906,7 @@
                 <span>📅</span>
                 <span data-i18n="title_upcoming_exams">Upcoming School Exams & Assessments</span>
               </h3>
-              <span class="analytics-card-sub" data-i18n="sub_upcoming_exams">Track AP Board & CBSE exam dates with countdown timers and target goals</span>
+              <span class="analytics-card-sub" data-i18n="sub_upcoming_exams">Track AP State Board (SCERT) exam dates with countdown timers and target goals</span>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="PlannerEngine.openExamModal()">
               + <span data-i18n="btn_add_exam">Add Upcoming Exam</span>
@@ -2241,20 +2309,33 @@
           <button type="button" class="modal-tab" id="tab-admin" onclick="App.switchAuthTab('admin')">👑 Admin Portal</button>
         </div>
 
-        <!-- Login Form -->
-        <form id="form-login" onsubmit="event.preventDefault(); App.handleLogin();">
+        <!-- Login Form (Unlimited Demo Login) -->
+        <form id="form-login" novalidate onsubmit="event.preventDefault(); App.handleLogin();">
           <div class="form-group">
-            <label class="form-label" for="login-username">Student Email:</label>
-            <input type="email" class="form-input" id="login-username" name="email" autocomplete="username" placeholder="student@school.edu" required>
+            <label class="form-label" for="login-username">Username or Name:</label>
+            <input type="text" class="form-input" id="login-username" name="username" autocomplete="username" placeholder="Enter any username or name">
           </div>
           <div class="form-group">
             <label class="form-label" for="login-password">Password:</label>
-            <input type="password" class="form-input" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <input type="password" class="form-input" id="login-password" name="password" autocomplete="current-password" placeholder="Enter any password">
           </div>
           <p class="auth-form-message" id="login-error" role="alert" hidden></p>
-          <p class="auth-storage-note">This frontend demo stores accounts in this browser only; it is not production-secure authentication.</p>
+          <p class="auth-storage-note">Demo Login: Enter any username and any password (letters, numbers, or special characters) to enter the Dashboard.</p>
           <button type="submit" class="btn btn-primary w-full btn-lg">Log In to Dashboard 🚀</button>
         </form>
+
+        <!-- Login Success Animation Panel -->
+        <div class="login-success-panel" id="login-success-panel" hidden aria-live="polite">
+          <div class="login-success-circle" aria-hidden="true">
+            <svg class="login-success-check" viewBox="0 0 52 52">
+              <circle class="login-check-ring" cx="26" cy="26" r="24" fill="none" />
+              <path class="login-check-mark" fill="none" d="M14 27l8 8 16-16" />
+            </svg>
+          </div>
+          <h3 class="login-success-title">Login Successful!</h3>
+          <p class="login-success-sub" id="login-success-sub">Welcome! Redirecting to your Dashboard...</p>
+          <div class="login-success-bar"><span></span></div>
+        </div>
 
         <!-- Register Form -->
         <form id="form-register" style="display: none;" onsubmit="event.preventDefault(); App.handleRegister();">
@@ -2288,8 +2369,7 @@
           <div class="form-group">
             <label class="form-label">Education Board:</label>
             <select class="form-select" id="reg-board">
-              <option value="AP" selected>Andhra Pradesh State Board (SCERT)</option>
-              <option value="CBSE">CBSE (Central Board)</option>
+              <option value="AP" selected>Andhra Pradesh State Board (AP SCERT)</option>
             </select>
           </div>
           <div class="form-group">
@@ -2377,6 +2457,12 @@
             <button type="button" class="voice-studio-lang-btn" id="btn-studio-lang-te" onclick="VoiceAssistant.setLanguage('te')">🇮🇳 తెలుగు</button>
           </div>
 
+          <!-- Reference Male / Girl Voice Switch -->
+          <div class="voice-studio-lang-toggle" role="group" aria-label="AI Robot Voice Profile">
+            <button type="button" class="voice-studio-lang-btn active" id="btn-studio-voice-boy" onclick="VoiceAssistant.setVoiceGender('boy')">🎙️ Teacher Voice</button>
+            <button type="button" class="voice-studio-lang-btn" id="btn-studio-voice-girl" onclick="VoiceAssistant.setVoiceGender('girl')">👧 Girl</button>
+          </div>
+
           <!-- Big Listening Toggle -->
           <button type="button" class="btn btn-primary" id="btn-studio-listen-toggle" onclick="VoiceAssistant.toggleListening()" style="padding: 0.5rem 1.25rem;">
             🎙️ Start Listening
@@ -2439,11 +2525,113 @@
       </section>
     </div>
 
+    <!-- ==================== 15-MIN WEBSITE TIME AGENT PANEL ==================== -->
+    <div class="modal-overlay" id="time-agent-panel-modal" aria-hidden="true">
+      <section class="modal-content time-agent-modal-card" role="dialog" aria-modal="true" aria-labelledby="time-agent-panel-title">
+        <button type="button" class="modal-close-btn" aria-label="Close time tracker" onclick="SiteTimeAgent.closePanel()">✕</button>
+        <div class="time-agent-head">
+          <span class="badge badge-ai" id="time-agent-status-badge">ACTIVE • 15-MIN ALERTS</span>
+          <h3 id="time-agent-panel-title">⏱ Website Time Alert Agent</h3>
+          <p id="time-agent-panel-subtitle">Tracks how long you spend in AI SMART LEARN and alerts you every 15 minutes.</p>
+        </div>
+
+        <div class="time-agent-stat-grid">
+          <div class="time-agent-stat-card">
+            <span class="time-agent-stat-lbl" id="ta-lbl-session">Current Session</span>
+            <strong class="time-agent-stat-val" id="ta-val-session">00:00:00</strong>
+          </div>
+          <div class="time-agent-stat-card">
+            <span class="time-agent-stat-lbl" id="ta-lbl-today">Today on Website</span>
+            <strong class="time-agent-stat-val" id="ta-val-today">00:00:00</strong>
+          </div>
+          <div class="time-agent-stat-card">
+            <span class="time-agent-stat-lbl" id="ta-lbl-next">Next 15-Min Alert</span>
+            <strong class="time-agent-stat-val" id="ta-val-next">15m 00s</strong>
+          </div>
+        </div>
+
+        <div class="time-agent-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ta-pause-toggle" onclick="SiteTimeAgent.togglePause()">⏸ Pause Timer</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-ta-test-alert" onclick="SiteTimeAgent.testAlertNow()">🔔 Test 15-Min Alert</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-ta-reset-session" onclick="SiteTimeAgent.resetSession()">↺ Reset Session</button>
+        </div>
+
+        <div class="time-agent-prefs">
+          <label class="time-agent-check">
+            <input type="checkbox" id="ta-pref-enabled" checked onchange="SiteTimeAgent.updatePrefsFromUI()">
+            <span id="ta-pref-enabled-lbl">Alert every 15 minutes with total time spent</span>
+          </label>
+          <label class="time-agent-check">
+            <input type="checkbox" id="ta-pref-sound" checked onchange="SiteTimeAgent.updatePrefsFromUI()">
+            <span id="ta-pref-sound-lbl">Play soft chime on every 15-minute alert</span>
+          </label>
+          <label class="time-agent-check">
+            <input type="checkbox" id="ta-pref-notify" checked onchange="SiteTimeAgent.updatePrefsFromUI()">
+            <span id="ta-pref-notify-lbl">Send browser desktop notification (when permitted)</span>
+          </label>
+          <label class="time-agent-check">
+            <input type="checkbox" id="ta-pref-speak" onchange="SiteTimeAgent.updatePrefsFromUI()">
+            <span id="ta-pref-speak-lbl">Speak 15-min time alert aloud using AI Tutor voice</span>
+          </label>
+          <label class="time-agent-check">
+            <input type="checkbox" id="ta-pref-popup" onchange="SiteTimeAgent.updatePrefsFromUI()">
+            <span id="ta-pref-popup-lbl">Also show browser native popup alert() box</span>
+          </label>
+        </div>
+
+        <div class="time-agent-history-wrap">
+          <div class="time-agent-history-head">
+            <span id="ta-history-title">📋 Recent 15-Minute Check-Ins</span>
+            <button type="button" class="voice-banner-btn" onclick="SiteTimeAgent.requestBrowserPermission()">🔔 Allow Browser Alerts</button>
+          </div>
+          <div class="time-agent-history" id="ta-alert-history-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 15-MIN ALERT CHECK-IN POPUP ==================== -->
+    <div class="modal-overlay" id="time-agent-alert-modal" aria-hidden="true">
+      <section class="modal-content time-agent-alert-card" role="alertdialog" aria-modal="true" aria-labelledby="ta-alert-title">
+        <button type="button" class="modal-close-btn" aria-label="Dismiss time alert" onclick="SiteTimeAgent.closeAlertModal()">✕</button>
+        <div class="time-agent-alert-icon">⏰</div>
+        <h3 id="ta-alert-title">15-Minute Website Time Alert</h3>
+        <p class="time-agent-alert-msg" id="ta-alert-message">You have spent 15 minutes on AI SMART LEARN in this session.</p>
+        <div class="time-agent-alert-metrics">
+          <div><span id="ta-alert-session-lbl">Session:</span> <strong id="ta-alert-session-val">15m 00s</strong></div>
+          <div><span id="ta-alert-today-lbl">Today Total:</span> <strong id="ta-alert-today-val">15m 00s</strong></div>
+          <div><span id="ta-alert-view-lbl">Section:</span> <strong id="ta-alert-view-val">Home</strong></div>
+        </div>
+        <p class="time-agent-alert-tip" id="ta-alert-tip">Take a quick 1-minute eye & water break, then keep learning!</p>
+        <div class="time-agent-alert-btns">
+          <button type="button" class="btn btn-primary" onclick="SiteTimeAgent.closeAlertModal()" id="btn-ta-alert-continue">✓ Continue Learning</button>
+          <button type="button" class="btn btn-outline" onclick="SiteTimeAgent.pauseFromAlert()" id="btn-ta-alert-pause">⏸ Pause Timer</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live AI Robot Speaking Highlight Bar (Shows & Highlights Whatever Robot Speaks) -->
+    <div class="robot-speaking-banner" id="robot-speaking-banner" role="status" aria-live="polite" hidden>
+      <div class="robot-speaking-main">
+        <span class="robot-speaking-badge" id="robot-speaking-badge">🔊 AI Speaking</span>
+        <div class="robot-speaking-text" id="robot-speaking-text"></div>
+      </div>
+      <div class="robot-speaking-actions">
+        <button type="button" class="hero-voice-btn" id="btn-banner-pause" onclick="VoiceAssistant.togglePause()" title="Pause or Resume">⏸ Pause</button>
+        <button type="button" class="hero-voice-btn" id="btn-banner-stop" onclick="VoiceAssistant.stopSpeaking()" title="Stop Reading">⏹ Stop</button>
+      </div>
+    </div>
+
     <!-- Toast Notification Bar -->
     <div class="toast-notice" id="app-toast">
       <span id="toast-icon">📋</span>
       <span id="toast-text">Answer copied to clipboard!</span>
     </div>
+
+    <!-- AP SCERT Class-wise Syllabus Database & Interactive Learning Engine -->
+    <script src="ap-scert-syllabus.js"></script>
+    <script src="ap-scert-syllabus-6-10.js"></script>
+    <script src="ap-scert-chapter-details.js"></script>
+    <script src="syllabus-engine.js"></script>
 
     <!-- Master JavaScript Controller (Phase 1, 2, 3 & 4) -->
     <script src="script.js"></script>

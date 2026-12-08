@@ -1,9 +1,9 @@
-﻿/**
+/**
  * AI SMART LEARN - Master Controller (script.js)
  * Phase 1: Homepage UI | Phase 2: Auth | Phase 3: Dashboard | Phase 4: AI Personal Teacher Chat
  * Features:
  * - Bilingual (English & Telugu) Localization Dictionary
- * - Class 1 to 10 Dynamic Subject Adaptation (AP State Board & CBSE)
+ * - Class 1 to 10 Dynamic Subject Adaptation (Andhra Pradesh State Board - AP SCERT)
  * - ChatGPT-Style AI Teacher Chat Interface with Session History & Search
  * - Browser-only Pedagogical Tutor with Bundled Sample Responses
  * - Pedagogical 9-Step Answer Formatting, Answer Copying & Regenerate
@@ -18,6 +18,7 @@ const TRANSLATIONS = {
     brand_name: "AI SMART LEARN",
     brand_tagline: "\"Your Personal AI Teacher – Learn Anything, Understand Everything.\"",
     nav_home: "Home",
+    nav_syllabus: "AP Syllabus",
     nav_dashboard: "Student Dashboard",
     nav_ai_teacher: "AI Teacher",
     nav_features: "Features",
@@ -61,7 +62,7 @@ const TRANSLATIONS = {
     qa_planner_desc: "Daily goals checklist and study timetable tracker.",
     qa_progress: "My Progress",
     qa_progress_desc: "Visual learning history, chapter completion, and weak topic alerts.",
-    dash_subjects_title: "Class Subjects (AP State Board & CBSE)",
+    dash_subjects_title: "Class Subjects (AP SCERT Official)",
     dash_progress_title: "Learning Progress & Performance",
     metric_lessons: "Lessons Completed",
     metric_quiz: "Avg Quiz Score (Grade A)",
@@ -71,13 +72,14 @@ const TRANSLATIONS = {
     dash_recent_title: "Recent Learning Activity",
 
     // Hero
-    hero_badge: "✨ AP State Board & CBSE • Class 1 to 10",
+    hero_badge: "AI POWERED LEARNING PLATFORM",
     hero_title_1: "Learn Smarter with Your",
     hero_title_ai: "AI Teacher",
-    hero_title_2: "in Telugu & English",
-    hero_subtitle: "A friendly learning companion for Andhra Pradesh students. Explore school topics with step-by-step sample explanations, everyday examples, and English or Telugu voice tools.",
-    hero_btn_chat: "Ask AI Teacher Now 🚀",
-    hero_btn_dash: "Open Student Dashboard 📊",
+    hero_title_2: "Classes 1–10",
+    hero_subtitle: "Your Personal AI Learning Companion for Classes 1–10. Learn, Explore, Ask Questions and Build Your Future.",
+    hero_btn_syllabus: "Explore Class 1–10",
+    hero_btn_chat: "Ask AI Teacher",
+    hero_btn_dash: "Open Student Dashboard",
     hero_btn_register: "Student Free Sign Up 🚀",
     hero_stat_students: "Class 1–10",
     hero_stat_students_label: "AP SCERT Aligned",
@@ -93,20 +95,23 @@ const TRANSLATIONS = {
     preview_sample_a: "Of course! Think of a green leaf as a mini kitchen. Just like you need rice, water, and gas flame to cook food, plants take Sunlight (flame), Carbon Dioxide from air, and Water from soil to make their food (Glucose) and release fresh Oxygen for us!",
     preview_listen_btn: "Listen to AI Robot",
     preview_input_ph: "Ask any school question in Telugu or English...",
-    grade_strip_heading: "Select Your Class (AP State Board / CBSE):",
+    grade_strip_heading: "Explore Classes 1–10 (AP SCERT):",
+    classes_tag: "AP SCERT CLASS 1–10 SYLLABUS",
+    classes_title: "Explore Classes",
+    classes_desc: "Choose your class from Class 1 to Class 10 to display that class's official subjects, chapters, and concepts below.",
 
     // Features
-    features_tag: "WHY STUDENTS LOVE US",
-    features_title: "Everything a Student Needs to Excel",
-    features_desc: "Tailored specifically for Andhra Pradesh State Board and CBSE school students, combining cutting-edge AI with child-safe educational pedagogy.",
-    feat_1_title: "1-on-1 AI Personal Teacher",
-    feat_1_desc: "A warm, patient teacher available 24/7 who never gets tired of your doubts, no matter how simple.",
-    feat_2_title: "Interactive Voice Agent",
-    feat_2_desc: "Speak directly into your microphone in Telugu or English. Listen to natural, clear explanations with full playback controls.",
-    feat_3_title: "Class 1–10 Tailored Level",
-    feat_3_desc: "Automatically adapts vocabulary, depth, and examples depending on whether you are in Primary, Middle, or High School.",
-    feat_4_title: "Smart Quiz & Practice Tests",
-    feat_4_desc: "Generates custom topic quizzes with instant feedback, polite mistake explanations, and revision hints.",
+    features_tag: "WHY CHOOSE AI SMART LEARN?",
+    features_title: "Why Choose AI Smart Learn?",
+    features_desc: "Designed for Andhra Pradesh State Board (AP SCERT) students with personalized AI guidance, bilingual audio, and interactive practice.",
+    feat_1_title: "Personal AI Teacher",
+    feat_1_desc: "A warm, patient AI tutor available anytime to explain doubts step by step in simple words with everyday examples.",
+    feat_2_title: "Smart Learning",
+    feat_2_desc: "Adapts automatically to Class 1–10 AP SCERT textbooks, topics, concepts, and structured 9-step explanations.",
+    feat_3_title: "Telugu & English Support",
+    feat_3_desc: "Read, type, or speak in Telugu or English with natural Boy/Girl AI robot voices and live sentence highlighting.",
+    feat_4_title: "Interactive Quizzes",
+    feat_4_desc: "Practice chapter MCQs and topic quizzes with instant polite feedback, hints, and revision support.",
     feat_5_title: "Homework Helper & Step Solver",
     feat_5_desc: "Breaks complex math and science questions into easy, manageable steps without just giving away answers.",
     feat_6_title: "Personalized Study Planner",
@@ -141,7 +146,7 @@ const TRANSLATIONS = {
     faq_q1: "Is this platform suitable for both English and Telugu medium students?",
     faq_a1: "Yes! AI Smart Learn natively supports both English and Telugu for text explanations as well as voice reading. You can switch languages anytime with one click.",
     faq_q2: "Which classes and curriculums are covered?",
-    faq_a2: "It covers Class 1 through Class 10, aligning with Andhra Pradesh State Board (SCERT AP) and CBSE fundamentals across all key subjects.",
+    faq_a2: "It covers Class 1 through Class 10, strictly aligning with official Andhra Pradesh State Board (AP SCERT) textbooks across all prescribed subjects.",
     faq_q3: "How does the AI adapt to a 3rd grader versus a 10th grader?",
     faq_a3: "When you select your class, our AI teacher tunes its sentence structure, vocabulary, examples, and depth. A 3rd grader receives playful analogies, while a 10th grader receives formulaic rigor and board-exam oriented steps.",
     faq_q4: "Is student data safe and protected?",
@@ -196,7 +201,7 @@ const TRANSLATIONS = {
     // Analytics Translations
     nav_analytics: "Progress & Analytics",
     analytics_hero_title: "Student Performance & Progress Analytics",
-    analytics_hero_desc: "Track your real quiz achievements, subject-wise strengths, study hours, and tailored AI recommendations to excel in AP State Board & CBSE exams.",
+    analytics_hero_desc: "Track your real quiz achievements, subject-wise strengths, study hours, and tailored AI recommendations to excel in AP State Board (SCERT) exams.",
     period_weekly: "Weekly View",
     period_monthly: "Monthly View",
     period_all: "All Time",
@@ -240,13 +245,14 @@ const TRANSLATIONS = {
     title_subject_hours_dist: "Subject-Wise Weekly Study Distribution",
     sub_subject_hours_dist: "Balanced timetable allocation across core school subjects",
     title_upcoming_exams: "Upcoming School Exams & Assessments",
-    sub_upcoming_exams: "Track AP Board & CBSE exam dates with countdown timers and target goals"
+    sub_upcoming_exams: "Track AP State Board (SCERT) exam dates with countdown timers and target goals"
   },
 
   te: {
     brand_name: "AI స్మార్ట్ లెర్న్",
     brand_tagline: "\"మీ వ్యక్తిగత AI గురువు – ఏదైనా నేర్చుకోండి, ప్రతీదీ అర్థం చేసుకోండి.\"",
     nav_home: "ముఖ్యాంశం",
+    nav_syllabus: "AP సిలబస్",
     nav_dashboard: "విద్యార్థి డ్యాష్‌బోర్డ్",
     nav_ai_teacher: "AI టీచర్",
     nav_features: "ఫీచర్లు",
@@ -290,7 +296,7 @@ const TRANSLATIONS = {
     qa_planner_desc: "రోజువారీ చదువు లక్ష్యాలు మరియు టైమ్‌టేబుల్ ట్రాకర్.",
     qa_progress: "నా పురోగతి",
     qa_progress_desc: "పూర్తయిన పాఠాలు, క్విజ్ మార్కులు మరియు బలహీన అంశాల విశ్లేషణ.",
-    dash_subjects_title: "పాఠశాల సబ్జెక్టులు (AP స్టేట్ బోర్డ్ & CBSE)",
+    dash_subjects_title: "పాఠశాల సబ్జెక్టులు (AP SCERT అధికారికం)",
     dash_progress_title: "అభ్యాస పురోగతి & పనితీరు",
     metric_lessons: "పూర్తయిన పాఠాలు",
     metric_quiz: "సగటు క్విజ్ స్కోరు (Grade A)",
@@ -300,13 +306,14 @@ const TRANSLATIONS = {
     dash_recent_title: "ఇటీవలి చదువు వివరాలు",
 
     // Hero
-    hero_badge: "✨ ఆంధ్రప్రదేశ్ స్టేట్ బోర్డ్ & CBSE • 1 నుండి 10వ తరగతి",
+    hero_badge: "AI ఆధారిత అభ్యాస వేదిక",
     hero_title_1: "మీ ప్రియమైన",
     hero_title_ai: "AI టీచర్‌తో",
-    hero_title_2: "తెలుగు మరియు ఇంగ్లీష్‌లో నేర్చుకోండి",
-    hero_subtitle: "ఆంధ్రప్రదేశ్ విద్యార్థుల కోసం స్నేహపూర్వక అభ్యాస సహాయకుడు. దశలవారీ నమూనా వివరణలు, రోజువారీ ఉదాహరణలు, తెలుగు లేదా ఇంగ్లీష్ వాయిస్ సాధనాలతో పాఠ్యాంశాలను అన్వేషించండి.",
-    hero_btn_chat: "AI టీచర్‌ని అడగండి 🚀",
-    hero_btn_dash: "డ్యాష్‌బోర్డ్ తెరవండి 📊",
+    hero_title_2: "తెలుగు & ఇంగ్లీష్‌లో నేర్చుకోండి",
+    hero_subtitle: "1 నుండి 10వ తరగతి విద్యార్థుల కోసం మీ వ్యక్తిగత AI అభ్యాస సహాయకుడు. నేర్చుకోండి, అన్వేషించండి, ప్రశ్నలు అడగండి మరియు మీ భవిష్యత్తును నిర్మించుకోండి.",
+    hero_btn_syllabus: "1–10 తరగతులు చూడండి",
+    hero_btn_chat: "AI టీచర్‌ని అడగండి",
+    hero_btn_dash: "స్టూడెంట్ డ్యాష్‌బోర్డ్",
     hero_btn_register: "ఉచిత రిజిస్ట్రేషన్ 🚀",
     hero_stat_students: "1–10 తరగతులు",
     hero_stat_students_label: "AP SCERT సిలబస్",
@@ -317,24 +324,28 @@ const TRANSLATIONS = {
 
     // Preview
     preview_teacher_name: "AI రోబోట్ గురువు",
+    video_welcome: "నమస్కారం! AI స్మార్ట్ లెర్న్‌కు స్వాగతం. నేను మీ AI రోబోట్ గురువును. మీకు ఏ పాఠంలో సందేహం ఉన్నా అడగండి, ప్రతి విషయాన్ని దశలవారీగా స్పష్టంగా వివరిస్తాను!",
     preview_sample_q: "కిరణజన్య సంయోగక్రియ (Photosynthesis) గురించి రోజూ చూసే ఉదాహరణతో సులభంగా చెప్పండి?",
     preview_sample_a: "తప్పకుండా! ఆకుపచ్చని ఆకును ఒక చిన్న వంటగదిగా ఊహించుకోండి. మనం వంట చేయడానికి బియ్యం, నీరు, గ్యాస్ మంట ఎలా అవసరమో... అలాగే మొక్కలు సూర్యకాంతి (మంట), గాలిలోని కార్బన్ డయాక్సైడ్, నేలలోని నీటిని తీసుకుని తమ ఆహారాన్ని (గ్లూకోజ్) తయారుచేసుకుంటాయి మరియు మనకు ప్రాణవాయువైన ఆక్సిజన్‌ను ఇస్తాయి!",
     preview_listen_btn: "AI రోబోట్ మాట వినండి",
     preview_input_ph: "పాఠశాల సందేహాలను తెలుగు లేదా ఇంగ్లీష్‌లో అడగండి...",
-    grade_strip_heading: "మీ తరగతిని ఎంచుకోండి (AP స్టేట్ బోర్డ్ / CBSE):",
+    grade_strip_heading: "1–10 తరగతులను అన్వేషించండి (AP SCERT):",
+    classes_tag: "AP SCERT 1–10 తరగతుల సిలబస్",
+    classes_title: "తరగతులను అన్వేషించండి",
+    classes_desc: "దిగువన ఆ తరగతి యొక్క అధికారిక సబ్జెక్టులు, అధ్యాయాలు మరియు భావనలను చూడటానికి 1 నుండి 10వ తరగతి వరకు ఎంచుకోండి.",
 
     // Features
-    features_tag: "విద్యార్థులకు ఎందుకు ఇష్టం?",
-    features_title: "ప్రతి విద్యార్థి ఉన్నత ర్యాంక్ సాధించడానికి అవసరమైనవి",
-    features_desc: "ఆంధ్రప్రదేశ్ స్టేట్ బోర్డ్ మరియు CBSE సిలబస్ అనుగుణంగా రూపొందించబడింది. సరళమైన మాటలతో ప్రతి పాఠాన్ని అర్థమయ్యేలా చేస్తుంది.",
-    feat_1_title: "1-on-1 వ్యక్తిగత AI టీచర్",
-    feat_1_desc: "ఎన్నిసార్లు అడిగినా ఏమాత్రం విసుగు చెందకుండా, స్నేహపూర్వకంగా అర్థమయ్యేలా చెప్పే నమ్మకమైన గురువు.",
-    feat_2_title: "మాట్లాడే వాయిస్ ఏజెంట్",
-    feat_2_desc: "మైక్రోఫోన్ ద్వారా తెలుగు లేదా ఇంగ్లీష్‌లో మాట్లాడి ప్రశ్నలు అడగవచ్చు. వాయిస్ నియంత్రణలతో సమాధానం వినవచ్చు.",
-    feat_3_title: "తరగతికి తగ్గ వివరణ",
-    feat_3_desc: "చిన్న పిల్లలకు కథల రూపంలో, పెద్ద తరగతుల వారికి సూత్రాలు మరియు దశలతో కూడిన లోతైన విశ్లేషణను అందిస్తుంది.",
-    feat_4_title: "స్మార్ట్ క్విజ్ & టెస్టులు",
-    feat_4_desc: "చదివిన పాఠంపై తక్షణమే క్విజ్ చేసి, చేసిన తప్పులను సున్నితంగా సరిదిద్ది జ్ఞాపకశక్తిని పెంచుతుంది.",
+    features_tag: "AI స్మార్ట్ లెర్న్ ఎందుకు?",
+    features_title: "AI స్మార్ట్ లెర్న్ ఎందుకు ఎంచుకోవాలి?",
+    features_desc: "వ్యక్తిగత AI బోధన, తెలుగు మరియు ఇంగ్లీష్ వాయిస్ సహాయం, మరియు ప్రాక్టీస్ క్విజ్‌లతో AP SCERT విద్యార్థుల కోసం రూపొందించబడింది.",
+    feat_1_title: "వ్యక్తిగత AI టీచర్",
+    feat_1_desc: "రోజూ చూసే ఉదాహరణలతో సులభమైన మాటల్లో ప్రతి సందేహాన్ని ఓపికగా దశలవారీగా వివరించే గురువు.",
+    feat_2_title: "స్మార్ట్ లెర్నింగ్",
+    feat_2_desc: "1–10 తరగతుల AP SCERT పాఠ్యపుస్తకాలు, అంశాలు మరియు 9-దశల విధానం ప్రకారం బోధిస్తుంది.",
+    feat_3_title: "తెలుగు & ఇంగ్లీష్ సపోర్ట్",
+    feat_3_desc: "తెలుగు లేదా ఇంగ్లీష్‌లో టైప్ చేయండి, మాట్లాడండి మరియు స్పష్టమైన అబ్బాయి/అమ్మాయి వాయిస్‌తో వినండి.",
+    feat_4_title: "ఇంటరాక్టివ్ క్విజ్‌లు",
+    feat_4_desc: "అధ్యాయాల వారీగా ప్రాక్టీస్ క్విజ్‌లు మరియు తక్షణ వివరణలతో మీ అవగాహనను పరీక్షించుకోండి.",
     feat_5_title: "హోంవర్క్ హెల్పర్",
     feat_5_desc: "కేవలం జవాబులు మాత్రమే చెప్పకుండా, లెక్కలను ప్రతి దశనూ నేర్పిస్తూ విద్యార్థి స్వయంగా నేర్చుకునేలా చేస్తుంది.",
     feat_6_title: "స్టడీ ప్లానర్ & గోల్స్",
@@ -369,7 +380,7 @@ const TRANSLATIONS = {
     faq_q1: "ఇది తెలుగు మరియు ఇంగ్లీష్ మీడియం ఇద్దరికీ పనికొస్తుందా?",
     faq_a1: "అవును! AI స్మార్ట్ లెర్న్ తెలుగు మరియు ఇంగ్లీష్ రెండింటిలోనూ రాయడం, మాట్లాడటం సపోర్ట్ చేస్తుంది. ఒక్క క్లిక్‌తో భాష మార్చుకోవచ్చు.",
     faq_q2: "ఇందులో ఏయే తరగతుల సిలబస్ ఉంటుంది?",
-    faq_a2: "1వ తరగతి నుండి 10వ తరగతి వరకు ఆంధ్రప్రదేశ్ స్టేట్ బోర్డ్ (SCERT AP) మరియు CBSE సిలబస్‌లు పూర్తిగా అందుబాటులో ఉన్నాయి.",
+    faq_a2: "1వ తరగతి నుండి 10వ తరగతి వరకు ఆంధ్రప్రదేశ్ స్టేట్ బోర్డ్ (AP SCERT) అధికారిక పాఠ్యపుస్తకాల సిలబస్ పూర్తిగా అందుబాటులో ఉంది.",
     faq_q3: "3వ తరగతి మరియు 10వ తరగతి వారికి వేర్వేరుగా వివరిస్తుందా?",
     faq_a3: "ఖచ్చితంగా! మీరు ఎంచుకున్న తరగతిని బట్టి భాషా శైలి మారుతుంది. చిన్న పిల్లలకు కథలు, ఆటల ద్వారా; పెద్ద వారికి సూత్రాలు, స్టెప్స్ ద్వారా నేర్పిస్తుంది.",
     faq_q4: "పిల్లల సమాచారం సురక్షితమేనా?",
@@ -424,7 +435,7 @@ const TRANSLATIONS = {
     // Analytics Translations
     nav_analytics: "పురోగతి & అనలిటిక్స్",
     analytics_hero_title: "విద్యార్థి పనితీరు & అభ్యాస విశ్లేషణ",
-    analytics_hero_desc: "మీ వాస్తవ క్విజ్ ఫలితాలు, సబ్జెక్టుల వారీ బలాలు, చదివిన గంటలు మరియు AP స్టేట్ బోర్డ్ & CBSE పరీక్షల కోసం రూపొందించిన వ్యక్తిగత AI సలహాలు.",
+    analytics_hero_desc: "మీ వాస్తవ క్విజ్ ఫలితాలు, సబ్జెక్టుల వారీ బలాలు, చదివిన గంటలు మరియు AP స్టేట్ బోర్డ్ (SCERT) పరీక్షల కోసం రూపొందించిన వ్యక్తిగత AI సలహాలు.",
     period_weekly: "ఈ వారం",
     period_monthly: "ఈ నెల",
     period_all: "మొత్తం సమయం",
@@ -524,7 +535,12 @@ const StorageManager = {
     PLANNER_TASKS: 'asl_planner_tasks',
     PLANNER_EXAMS: 'asl_planner_exams',
     PLANNER_SETTINGS: 'asl_planner_settings',
-    STUDENT_ACCOUNTS: 'asl_student_accounts'
+    STUDENT_ACCOUNTS: 'asl_student_accounts',
+    VOICE_GENDER: 'asl_voice_gender',
+    VOICE_RATE: 'asl_voice_rate',
+    VOICE_PROFILE_V2: 'asl_voice_profile_v2',
+    VOICE_CLARITY_V3: 'asl_voice_clarity_v3',
+    TIME_AGENT: 'asl_time_agent_v1'
   },
 
   getTheme() {
@@ -814,16 +830,31 @@ const StorageManager = {
 const AI_ROBOT_FACE_MARKUP = '<span class="ai-robot-antenna"><span></span></span><span class="ai-robot-face"><span class="ai-robot-eye"></span><span class="ai-robot-eye"></span><span class="ai-robot-mouth"></span></span>';
 
 const VoiceAssistant = {
+  // Reference Teacher Voice Profile calibrated for slow, clear classroom delivery:
+  // Gentle 0.72x default pace, crisp articulation, calm male teacher register
+  REFERENCE_VOICE_PROFILE: {
+    id: 'reference_male_teacher',
+    gender: 'boy',
+    rate: 0.72,
+    pitchNativeMale: 0.98,
+    pitchFemaleFallback: 0.87,
+    pitchNeutralFallback: 0.95
+  },
+
   // State
   state: 'idle', // 'idle' | 'listening' | 'processing' | 'speaking' | 'error'
   currentLanguage: 'en', // 'en' | 'te'
+  voiceGender: 'boy', // 'boy' (Reference Natural Teacher) | 'girl'
   recognition: null,
   synth: (typeof window !== 'undefined' && window.speechSynthesis) ? window.speechSynthesis : null,
   isListening: false,
   isSpeaking: false,
   isPaused: false,
-  rate: 1.0,
-  pitch: 1.05,
+  rate: 0.72,
+  pitch: 0.98,
+  speechRunToken: 0,
+  speechQueue: [],
+  speechPauseTimer: null,
   lastAnswerText: "",
   lastText: "", // Backward compatibility
   interimTranscript: "",
@@ -849,10 +880,59 @@ const VoiceAssistant = {
     if (typeof StorageManager !== 'undefined') {
       this.currentLanguage = StorageManager.getLang() === 'te' ? 'te' : 'en';
     }
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const migratedV2 = localStorage.getItem(StorageManager.KEYS.VOICE_PROFILE_V2);
+        const migratedV3 = localStorage.getItem(StorageManager.KEYS.VOICE_CLARITY_V3);
+        if (!migratedV2 || !migratedV3) {
+          this.voiceGender = !migratedV2 ? this.REFERENCE_VOICE_PROFILE.gender : (localStorage.getItem(StorageManager.KEYS.VOICE_GENDER) || this.REFERENCE_VOICE_PROFILE.gender);
+          this.rate = this.REFERENCE_VOICE_PROFILE.rate;
+          localStorage.setItem(StorageManager.KEYS.VOICE_GENDER, this.voiceGender);
+          localStorage.setItem(StorageManager.KEYS.VOICE_RATE, String(this.rate));
+          localStorage.setItem(StorageManager.KEYS.VOICE_PROFILE_V2, '1');
+          localStorage.setItem(StorageManager.KEYS.VOICE_CLARITY_V3, '1');
+        } else {
+          const savedGender = localStorage.getItem(StorageManager.KEYS.VOICE_GENDER);
+          if (savedGender === 'boy' || savedGender === 'girl') this.voiceGender = savedGender;
+          const savedRate = parseFloat(localStorage.getItem(StorageManager.KEYS.VOICE_RATE));
+          if (Number.isFinite(savedRate) && savedRate >= 0.6 && savedRate <= 1.5) {
+            this.rate = Math.max(0.65, Math.min(1.25, savedRate));
+          }
+        }
+      }
+    } catch (e) { /* ignore */ }
     this.initSpeechRecognition();
     this.initSpeechSynthesis();
+    this.syncMicrophonePermissionState();
     this.bindRobotVideoWelcome();
     this.syncControlsUI();
+  },
+
+  micPermissionState: 'prompt',
+  _retriedMicStart: false,
+
+  syncMicrophonePermissionState() {
+    if (typeof navigator === 'undefined' || !navigator.permissions || typeof navigator.permissions.query !== 'function') {
+      return;
+    }
+    try {
+      navigator.permissions.query({ name: 'microphone' }).then((permStatus) => {
+        this.micPermissionState = permStatus.state || 'prompt';
+        if (this.micPermissionState === 'granted') {
+          this.lastError = null;
+          this.hidePermissionAlert();
+          if (this.state === 'error') this.setState('idle');
+        }
+        permStatus.onchange = () => {
+          this.micPermissionState = permStatus.state || 'prompt';
+          if (this.micPermissionState === 'granted') {
+            this.lastError = null;
+            this.hidePermissionAlert();
+            if (this.state === 'error') this.setState('idle');
+          }
+        };
+      }).catch(() => { /* ignore browsers without microphone query support */ });
+    } catch (e) { /* ignore */ }
   },
 
   bindRobotVideoWelcome() {
@@ -888,15 +968,16 @@ const VoiceAssistant = {
 
   speakVideoWelcome() {
     const video = document.getElementById('hero-robot-video');
-    const welcome = TRANSLATIONS.en.video_welcome;
-    if (!video || video.paused || this.currentLanguage !== 'en' || this.state !== 'idle') return;
+    const lang = this.currentLanguage === 'te' ? 'te' : 'en';
+    const welcome = TRANSLATIONS[lang]?.video_welcome || TRANSLATIONS.en.video_welcome;
+    if (!video || video.paused || this.state !== 'idle') return;
 
     const previousAnswer = this.lastAnswerText;
     const previousText = this.lastText;
     this.welcomeDubbingActive = true;
     this.speak(welcome, () => {
       this.welcomeDubbingActive = false;
-    }, { preferFemaleVoice: true, preferIndianEnglish: true, rate: 0.88, pitch: 1.02 });
+    }, { lang, preferIndianEnglish: true, rate: lang === 'te' ? 0.7 : (this.rate || 0.72) });
     this.lastAnswerText = previousAnswer;
     this.lastText = previousText;
   },
@@ -916,6 +997,9 @@ const VoiceAssistant = {
 
       this.recognition.onstart = () => {
         this.isListening = true;
+        this._retriedMicStart = false;
+        this.lastError = null;
+        this.hidePermissionAlert();
         this.interimTranscript = "";
         this.finalTranscript = "";
         this.setState('listening');
@@ -978,6 +1062,8 @@ const VoiceAssistant = {
     const populateVoices = () => {
       try {
         this.availableVoices = this.synth.getVoices() || [];
+        this.updateUI();
+        this.syncControlsUI();
       } catch (e) {
         this.availableVoices = [];
       }
@@ -1031,6 +1117,7 @@ const VoiceAssistant = {
 
   startListening() {
     this.stopSpeaking();
+    this.hidePermissionAlert();
 
     if (!this.isRecognitionSupported) {
       this.showUnsupportedFallback();
@@ -1048,6 +1135,7 @@ const VoiceAssistant = {
 
     const langCode = this.currentLanguage === 'te' ? 'te-IN' : 'en-IN';
     this.recognition.lang = langCode;
+    this._retriedMicStart = false;
 
     try {
       this.recognition.start();
@@ -1125,6 +1213,1392 @@ const VoiceAssistant = {
     }
   },
 
+  activeReadingSession: null,
+  stepReadingSession: null,
+  _activeWordHosts: [],
+  _wordFallbackDelayTimer: null,
+  _wordFallbackInterval: null,
+  _wordSyncState: null,
+
+  _currentUtterance: null,
+  debugSpeech: false,
+  lastSpeechDebugLog: null,
+
+  getReadableNodeText(el) {
+    if (!el) return '';
+    if (el.nodeType === 3) return el.textContent || '';
+    const skipNestedList = el.tagName === 'LI' && Array.from(el.children || []).some(
+      ch => ch.tagName === 'UL' || ch.tagName === 'OL'
+    );
+    const parts = [];
+    const collect = (node) => {
+      if (!node) return;
+      if (node.nodeType === 3) {
+        const t = node.textContent || '';
+        if (t.trim()) parts.push(t.trim());
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      if (node !== el && skipNestedList && (node.tagName === 'UL' || node.tagName === 'OL')) return;
+      if (node.tagName === 'BUTTON' || node.tagName === 'SVG' || node.tagName === 'SCRIPT' || node.tagName === 'STYLE') return;
+      Array.from(node.childNodes || []).forEach(collect);
+    };
+    collect(el);
+    return parts.join(' ').replace(/\s+/g, ' ').trim();
+  },
+
+  stripLeadingNumbering(rawText) {
+    return String(rawText || '')
+      .replace(/^\s*(?:Q|ప్రశ్న)?\s*\d+\s*[\.)\]:\-–]\s*/i, '')
+      .trim();
+  },
+
+  isCountingOrJunkText(rawText) {
+    const s = String(rawText || '').trim();
+    if (!s) return true;
+    // Skip ONLY decorative symbols/punctuation with no numbers or letters; preserve all numbers, math & counting content
+    if (/^[\s.,:;()\-–—/%•●▪▸|+*=<>~`'"!?]+$/.test(s) && !/[\dA-Za-z\u0C00-\u0C7F]/.test(s)) {
+      return true;
+    }
+    return false;
+  },
+
+  isStandaloneNumberPrefix(rawText) {
+    return /^\s*(?:Q|ప్రశ్న|Step)?\s*\d+\s*[\.)\]:\-–]?\s*$/i.test(String(rawText || '').trim());
+  },
+
+  splitCombinedSentences(rawText) {
+    const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return [];
+
+    // Scan sentence boundaries without ever splitting after list indices ("1. ", "2. ", "10. ", "Q1. ")
+    // or inside decimal numbers ("3.14") or common abbreviations ("Dr.", "Mr.", "e.g.").
+    const abbrevRe = /^(?:mr|mrs|ms|dr|prof|sr|jr|st|vs|etc|e\.g|i\.e|no|fig|ch|sec|rs)$/i;
+    const segments = [];
+    let start = 0;
+
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (ch !== '.' && ch !== '!' && ch !== '?' && ch !== '।') continue;
+
+      // Require whitespace after terminator (except decimals 3.14 which have digit right after '.')
+      const nextChar = clean[i + 1];
+      if (!nextChar || !/\s/.test(nextChar)) continue;
+
+      if (ch === '.') {
+        const beforeChunk = clean.slice(start, i).trim();
+        const lastTokMatch = beforeChunk.match(/([^\s]+)$/);
+        const lastTok = lastTokMatch ? lastTokMatch[1] : '';
+
+        // Never split right after a leading list number like "1.", "2.", "10.", "Q1.", or single-letter initial "A."
+        if (/^(?:Q|ప్రశ్న)?\d+$/i.test(lastTok) || /^[A-Za-z]$/.test(lastTok) || abbrevRe.test(lastTok)) {
+          continue;
+        }
+      }
+
+      const seg = clean.slice(start, i + 1).trim();
+      if (seg) segments.push(seg);
+      // Advance start past whitespace
+      let j = i + 1;
+      while (j < clean.length && /\s/.test(clean[j])) j++;
+      start = j;
+      i = j - 1;
+    }
+
+    if (start < clean.length) {
+      const tail = clean.slice(start).trim();
+      if (tail) segments.push(tail);
+    }
+
+    // Safety pass: if any standalone number token survived, combine it with its following sentence
+    const merged = [];
+    for (let k = 0; k < segments.length; k++) {
+      const cur = segments[k];
+      if (this.isStandaloneNumberPrefix(cur) && k + 1 < segments.length) {
+        merged.push(`${cur} ${segments[k + 1]}`.trim());
+        k++;
+      } else if (!this.isCountingOrJunkText(cur)) {
+        merged.push(cur);
+      }
+    }
+
+    return merged.length ? merged : (this.isCountingOrJunkText(clean) ? [] : [clean]);
+  },
+
+  splitDisplaySentences(rawText) {
+    return this.splitCombinedSentences(rawText);
+  },
+
+  clearWordHighlights(hideBanner = true) {
+    if (this._wordFallbackDelayTimer) {
+      clearTimeout(this._wordFallbackDelayTimer);
+      this._wordFallbackDelayTimer = null;
+    }
+    if (this._wordFallbackInterval) {
+      clearInterval(this._wordFallbackInterval);
+      this._wordFallbackInterval = null;
+    }
+    this._wordSyncState = null;
+
+    if (Array.isArray(this._activeWordHosts)) {
+      this._activeWordHosts.forEach(hostEl => {
+        if (!hostEl) return;
+        const orig = hostEl.dataset ? hostEl.dataset.robotOrigText : undefined;
+        if (orig !== undefined) {
+          hostEl.textContent = orig;
+          delete hostEl.dataset.robotOrigText;
+        }
+      });
+      this._activeWordHosts = [];
+    }
+
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('.robot-word-active').forEach(el => {
+        el.classList.remove('robot-word-active');
+      });
+      if (hideBanner) {
+        const banner = document.getElementById('robot-speaking-banner');
+        if (banner) banner.hidden = true;
+      }
+    }
+  },
+
+  tokenizeWordsWithOffsets(text) {
+    const tokens = [];
+    const re = /\S+/g;
+    let m;
+    const str = String(text || '');
+    while ((m = re.exec(str)) !== null) {
+      tokens.push({ word: m[0], start: m.index, end: m.index + m[0].length });
+    }
+    return tokens;
+  },
+
+  populateWordSpans(el, rawText) {
+    if (!el || el.nodeType !== 1 || typeof document === 'undefined' || typeof document.createElement !== 'function') {
+      return [];
+    }
+    const cleanStr = String(rawText || '').trim();
+    if (!cleanStr) return [];
+
+    // Do not overwrite containers that hold nested HTML child tags (keep those highlighted at element level)
+    const alreadyWrapped = Boolean(el.dataset && el.dataset.robotOrigText !== undefined);
+    const hasChildTags = Boolean(el.children && el.children.length > 0);
+    if (!alreadyWrapped && hasChildTags) {
+      return [];
+    }
+
+    if (el.dataset) el.dataset.robotOrigText = cleanStr;
+    const tokens = this.tokenizeWordsWithOffsets(cleanStr);
+    if (!tokens.length) return [];
+
+    el.textContent = '';
+    const spans = [];
+    tokens.forEach((tok, idx) => {
+      const sp = document.createElement('span');
+      sp.className = 'robot-word-span';
+      sp.textContent = tok.word;
+      el.appendChild(sp);
+      if (idx < tokens.length - 1) {
+        el.appendChild(document.createTextNode(' '));
+      }
+      spans.push({ el: sp, start: tok.start, end: tok.end });
+    });
+
+    if (!this._activeWordHosts.includes(el)) {
+      this._activeWordHosts.push(el);
+    }
+    return spans;
+  },
+
+  syncWordHighlightIndex(spokenWordIdx, spokenWordTotal) {
+    const state = this._wordSyncState;
+    if (!state || !state.mirrors || !state.mirrors.length) return;
+    const safeTotal = Math.max(1, spokenWordTotal || 1);
+    const ratio = Math.max(0, Math.min(1, spokenWordIdx / safeTotal));
+    state.currentWordIdx = spokenWordIdx;
+
+    state.mirrors.forEach(mirror => {
+      const spans = mirror.spans;
+      if (!spans || !spans.length) return;
+      const targetIdx = spans.length === safeTotal
+        ? Math.min(spans.length - 1, Math.max(0, spokenWordIdx))
+        : Math.min(spans.length - 1, Math.max(0, Math.floor(ratio * spans.length)));
+      if (mirror.activeIdx >= 0 && mirror.activeIdx < spans.length && mirror.activeIdx !== targetIdx) {
+        spans[mirror.activeIdx].el?.classList?.remove('robot-word-active');
+      }
+      spans[targetIdx].el?.classList?.add('robot-word-active');
+      mirror.activeIdx = targetIdx;
+    });
+  },
+
+  updateSpeakingBannerState(paused = false) {
+    if (typeof document === 'undefined') return;
+    const badge = document.getElementById('robot-speaking-badge');
+    const pauseBtn = document.getElementById('btn-banner-pause');
+    const isTe = this.currentLanguage === 'te';
+    if (badge) {
+      badge.textContent = paused
+        ? (isTe ? '⏸ విరామం' : '⏸ Paused')
+        : (isTe ? '🔊 AI చదువుతోంది' : '🔊 AI Speaking');
+    }
+    if (pauseBtn) {
+      pauseBtn.textContent = paused
+        ? (isTe ? '▶ కొనసాగించు' : '▶ Resume')
+        : (isTe ? '⏸ విరామం' : '⏸ Pause');
+    }
+  },
+
+  attachLiveSpeechHighlighting(utterance, primaryEl, displayText, spokenText, utteranceRate = 0.8) {
+    this.clearWordHighlights(false);
+    const rawDisplay = String(displayText || spokenText || '').trim();
+    const rawSpoken = String(spokenText || rawDisplay).trim();
+    if (!rawSpoken) return;
+
+    const spokenTokens = this.tokenizeWordsWithOffsets(rawSpoken);
+    if (!spokenTokens.length) return;
+
+    const mirrors = [];
+    const registerMirror = (el, text) => {
+      if (!el) return;
+      const spans = this.populateWordSpans(el, text);
+      if (spans.length) mirrors.push({ el, spans, activeIdx: -1 });
+    };
+
+    if (primaryEl) {
+      registerMirror(primaryEl, rawDisplay);
+    }
+
+    if (typeof document !== 'undefined') {
+      const banner = document.getElementById('robot-speaking-banner');
+      const bannerText = document.getElementById('robot-speaking-text');
+      if (banner && bannerText) {
+        banner.hidden = false;
+        this.updateSpeakingBannerState(false);
+        registerMirror(bannerText, rawDisplay);
+      }
+
+      const sylPreview = document.getElementById('syl-reader-active-text');
+      if (sylPreview && this.isElementVisible(sylPreview)) {
+        const curSyl = (sylPreview.dataset && sylPreview.dataset.robotOrigText) || sylPreview.textContent || '';
+        if (curSyl.trim() === rawDisplay || rawDisplay.includes(curSyl.trim())) {
+          registerMirror(sylPreview, curSyl || rawDisplay);
+        }
+      }
+
+      const stepTextEl = document.getElementById('chat-step-text');
+      if (stepTextEl && this.stepReadingSession && this.isElementVisible(stepTextEl)) {
+        registerMirror(stepTextEl, rawDisplay);
+      }
+
+      const chatView = document.getElementById('view-chat');
+      const liveTranscript = document.getElementById('chat-voice-transcript-text');
+      if (liveTranscript && chatView && this.isElementVisible(chatView)) {
+        registerMirror(liveTranscript, rawDisplay);
+      }
+
+      const studioModal = document.getElementById('voice-studio-modal');
+      const studioText = document.getElementById('voice-studio-transcript-content');
+      if (studioText && studioModal?.classList?.contains('active')) {
+        registerMirror(studioText, rawDisplay);
+      }
+    }
+
+    const syncState = {
+      spokenWordTotal: spokenTokens.length,
+      currentWordIdx: 0,
+      mirrors,
+      gotNativeBoundary: false,
+      paused: false
+    };
+    this._wordSyncState = syncState;
+    this.syncWordHighlightIndex(0, spokenTokens.length);
+
+    if (utterance) {
+      utterance.onboundary = (e) => {
+        if (this._wordSyncState !== syncState) return;
+        if (!e || typeof e.charIndex !== 'number') return;
+        if (e.name && e.name !== 'word') return;
+        syncState.gotNativeBoundary = true;
+        if (this._wordFallbackInterval) {
+          clearInterval(this._wordFallbackInterval);
+          this._wordFallbackInterval = null;
+        }
+        const cIdx = e.charIndex;
+        let matched = 0;
+        for (let i = 0; i < spokenTokens.length; i++) {
+          if (cIdx >= spokenTokens[i].start) matched = i;
+          else break;
+        }
+        this.syncWordHighlightIndex(matched, spokenTokens.length);
+      };
+    }
+
+    // Fallback stepper for voices/browsers that don't emit SpeechSynthesis onboundary word events
+    if (spokenTokens.length > 1) {
+      const msPerWord = Math.max(170, Math.round(330 / Math.max(0.65, utteranceRate || 0.8)));
+      this._wordFallbackDelayTimer = setTimeout(() => {
+        this._wordFallbackDelayTimer = null;
+        if (this._wordSyncState !== syncState || syncState.gotNativeBoundary) return;
+        this._wordFallbackInterval = setInterval(() => {
+          if (this._wordSyncState !== syncState || syncState.gotNativeBoundary) {
+            clearInterval(this._wordFallbackInterval);
+            this._wordFallbackInterval = null;
+            return;
+          }
+          if (syncState.paused || this.isPaused) return;
+          if (syncState.currentWordIdx + 1 < spokenTokens.length) {
+            this.syncWordHighlightIndex(syncState.currentWordIdx + 1, spokenTokens.length);
+          } else {
+            clearInterval(this._wordFallbackInterval);
+            this._wordFallbackInterval = null;
+          }
+        }, msPerWord);
+        if (this._wordFallbackInterval && typeof this._wordFallbackInterval.unref === 'function') {
+          this._wordFallbackInterval.unref();
+        }
+      }, 380);
+      if (this._wordFallbackDelayTimer && typeof this._wordFallbackDelayTimer.unref === 'function') {
+        this._wordFallbackDelayTimer.unref();
+      }
+    }
+  },
+
+  clearSentenceHighlights() {
+    this.clearWordHighlights(true);
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('.robot-sentence-active').forEach(el => {
+      el.classList.remove('robot-sentence-active');
+    });
+    document.querySelectorAll('.robot-paragraph-active').forEach(el => {
+      el.classList.remove('robot-paragraph-active');
+    });
+  },
+
+  highlightSentenceElement(el) {
+    this.clearSentenceHighlights();
+    if (!el || !el.classList) return;
+    el.classList.add('robot-sentence-active');
+    if (typeof el.closest === 'function') {
+      const para = el.closest('p, li, h1, h3, h4, h5, .syl-concept-box, .syl-def-card, .syl-formula-card, .syl-worked-card, .syl-example-card, .syl-summary-card, .chat-message-bubble');
+      if (para && para.classList) {
+        para.classList.add('robot-paragraph-active');
+      }
+    }
+  },
+
+  wrapElementSentencesForHighlight(el, sectionLabel = '', ordinalPrefix = '') {
+    if (!el) return [];
+
+    // If an <li> contains nested <ul>/<ol>, extract only its own text (not the nested list's text)
+    const hasNestedList = el.tagName === 'LI' && Array.from(el.children || []).some(
+      ch => ch.tagName === 'UL' || ch.tagName === 'OL'
+    );
+
+    const raw = this.getReadableNodeText(el);
+
+    if (!raw) return [];
+    if (this.isStandaloneNumberPrefix(raw)) {
+      return [{ el, text: raw, isNumberPrefixOnly: true, sectionLabel }];
+    }
+    if (this.isCountingOrJunkText(raw)) return [];
+
+    const withOrdinal = (sentenceText, isFirst) => {
+      if (!isFirst || !ordinalPrefix) return sentenceText;
+      if (/^\s*(?:Q|ప్రశ్న)?\s*\d+\s*[\.)\]:\-–]/i.test(sentenceText)) return sentenceText;
+      return `${ordinalPrefix} ${sentenceText}`.trim();
+    };
+
+    // Headings or blocks with rich child markup remain single highlightable units
+    const tag = (el.tagName || '').toUpperCase();
+    const isHeading = /^H[1-6]$/.test(tag) || el.classList.contains('chat-pedagogy-title');
+    if (isHeading) {
+      el.classList.add('robot-sentence-span');
+      return [{ el, text: withOrdinal(raw, true), sectionLabel: sectionLabel || raw }];
+    }
+
+    const existingSpans = !hasNestedList && el.querySelectorAll('.robot-sentence-span');
+    if (existingSpans && existingSpans.length && el.dataset && el.dataset.robotWrappedText === raw) {
+      return Array.from(existingSpans)
+        .map((sp, idx) => ({
+          el: sp,
+          text: withOrdinal((sp.textContent || '').replace(/\s+/g, ' ').trim(), idx === 0),
+          sectionLabel
+        }))
+        .filter(item => item.text && !this.isCountingOrJunkText(item.text));
+    }
+
+    const hasNonSpanElements = hasNestedList || Array.from(el.children || []).some(
+      ch => !ch.classList.contains('robot-sentence-span')
+    );
+    if (hasNonSpanElements) {
+      el.classList.add('robot-sentence-span');
+      const sents = this.splitDisplaySentences(raw);
+      if (sents.length > 1) {
+        return sents.map((sent, idx) => ({ el, text: withOrdinal(sent, idx === 0), sectionLabel }));
+      }
+      return [{ el, text: withOrdinal(raw, true), sectionLabel }];
+    }
+
+    const sentences = this.splitDisplaySentences(raw);
+    if (!sentences.length) return [];
+
+    if (typeof document !== 'undefined' && typeof document.createElement === 'function') {
+      el.innerHTML = '';
+      const created = [];
+      sentences.forEach((sent, idx) => {
+        const span = document.createElement('span');
+        span.className = 'robot-sentence-span';
+        span.textContent = sent;
+        el.appendChild(span);
+        if (idx < sentences.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+        }
+        created.push({ el: span, text: withOrdinal(sent, idx === 0), sectionLabel });
+      });
+      if (el.dataset) el.dataset.robotWrappedText = raw;
+      return created;
+    }
+
+    return sentences.map((sent, idx) => ({ el, text: withOrdinal(sent, idx === 0), sectionLabel }));
+  },
+
+  isElementVisible(el) {
+    if (!el) return false;
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      if (cur.hidden) return false;
+      if (cur.classList) {
+        if (cur.classList.contains('hidden')) return false;
+        if (cur.classList.contains('view-section') && !cur.classList.contains('active')) return false;
+      }
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        try {
+          const st = window.getComputedStyle(cur);
+          if (st && (st.display === 'none' || st.visibility === 'hidden')) return false;
+        } catch (e) { /* ignore mock nodes */ }
+      }
+      cur = cur.parentElement;
+    }
+    return true;
+  },
+
+  extractDomLessonItems(targetSelectorOrEl = null, options = {}) {
+    if (typeof document === 'undefined') return [];
+
+    let root = null;
+    let mode = options.mode || 'auto';
+
+    if (targetSelectorOrEl) {
+      root = typeof targetSelectorOrEl === 'string'
+        ? document.querySelector(targetSelectorOrEl)
+        : targetSelectorOrEl;
+      if (!root) return [];
+    } else {
+      const sylView = document.getElementById('view-syllabus');
+      const chatView = document.getElementById('view-chat');
+      if (sylView && this.isElementVisible(sylView)) {
+        root = sylView;
+        mode = 'syllabus';
+      } else if (chatView && this.isElementVisible(chatView)) {
+        const teacherBodies = document.querySelectorAll('#chat-messages-feed .chat-bubble-row.teacher .chat-message-bubble > div:first-child');
+        root = teacherBodies.length ? teacherBodies[teacherBodies.length - 1] : null;
+        mode = 'chat';
+      } else {
+        const dynAnswers = document.querySelectorAll('#chatBox .bubble-teacher .hero-dyn-answer');
+        root = dynAnswers.length ? dynAnswers[dynAnswers.length - 1] : document.getElementById('hero-preview-a');
+        mode = 'hero';
+      }
+      if (!root) return [];
+    }
+
+    const items = [];
+    const seenEls = new Set();
+    let pendingNumberPrefix = '';
+    let pendingNumberRaw = '';
+    let pendingNumberEl = null;
+    let pendingNumberSection = '';
+
+    const flushPendingNumber = () => {
+      if (!pendingNumberRaw) return;
+      items.push({
+        el: pendingNumberEl || root,
+        text: pendingNumberRaw,
+        sectionLabel: pendingNumberSection
+      });
+      pendingNumberPrefix = '';
+      pendingNumberRaw = '';
+      pendingNumberEl = null;
+      pendingNumberSection = '';
+    };
+
+    const appendPendingNumber = (text, el, sectionLabel = '') => {
+      const content = String(text || '').trim();
+      if (!content) return;
+      const prefix = pendingNumberPrefix;
+      const numberEl = pendingNumberEl;
+      const numberSection = pendingNumberSection;
+      pendingNumberPrefix = '';
+      pendingNumberRaw = '';
+      pendingNumberEl = null;
+      pendingNumberSection = '';
+      items.push({ el: el || numberEl || root, text: `${prefix} ${content}`.trim(), sectionLabel: sectionLabel || numberSection });
+    };
+
+    const restoreMissingTeluguText = (contentRoot) => {
+      if (this.currentLanguage !== 'te' || !contentRoot) return;
+      const teluguCount = value => (String(value || '').match(/[\u0C00-\u0C7F]/g) || []).length;
+      const sourceCount = teluguCount(contentRoot.innerText || contentRoot.textContent);
+      const extractedCount = teluguCount(items.map(item => item.text).join(' '));
+      if (sourceCount < 8 || extractedCount >= sourceCount * 0.65) return;
+
+      const fallback = [];
+      const blocks = contentRoot.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,td,th');
+      blocks.forEach(el => {
+        if (!this.isElementVisible(el)) return;
+        const raw = this.getReadableNodeText(el);
+        if (!raw || this.isCountingOrJunkText(raw)) return;
+        this.splitDisplaySentences(raw).forEach(sentence => {
+          if (!this.isCountingOrJunkText(sentence)) fallback.push({ el, text: sentence, sectionLabel: '' });
+        });
+      });
+
+      if (teluguCount(fallback.map(item => item.text).join(' ')) > extractedCount) {
+        items.splice(0, items.length, ...fallback);
+      }
+    };
+
+    const getOrderedListPrefix = (el) => {
+      if (!el || el.tagName !== 'LI' || !el.parentElement || el.parentElement.tagName !== 'OL') {
+        return '';
+      }
+      const siblings = Array.from(el.parentElement.children || []).filter(ch => ch.tagName === 'LI');
+      const idx = siblings.indexOf(el);
+      if (idx === -1) return '';
+      const startAttr = parseInt(el.parentElement.getAttribute?.('start') || '1', 10);
+      const baseNum = isNaN(startAttr) ? 1 : startAttr;
+      return `${baseNum + idx}.`;
+    };
+
+    const pushFromBlock = (el, sectionLabel) => {
+      if (!el || seenEls.has(el)) return;
+      if (!this.isElementVisible(el)) return;
+      seenEls.add(el);
+      const ordinalPrefix = getOrderedListPrefix(el);
+      const wrapped = this.wrapElementSentencesForHighlight(el, sectionLabel, ordinalPrefix);
+      wrapped.forEach(item => {
+        if (item.isNumberPrefixOnly) {
+          flushPendingNumber();
+          pendingNumberRaw = item.text;
+          pendingNumberPrefix = /[\.)]$/.test(item.text) ? item.text : `${item.text}.`;
+          pendingNumberEl = item.el;
+          pendingNumberSection = item.sectionLabel || '';
+          return;
+        }
+        if (pendingNumberPrefix) {
+          if (/^\s*(?:Q|ప్రశ్న|Step)?\s*\d+\s*[\.)\]:\-–]/i.test(item.text)) {
+            flushPendingNumber();
+          } else {
+            appendPendingNumber(item.text, item.el, item.sectionLabel);
+            return;
+          }
+        }
+        items.push(item);
+      });
+    };
+
+    if (mode === 'syllabus' || (root.id === 'view-syllabus' || root.classList?.contains('syl-chapter-main') || root.classList?.contains('syl-topic-section'))) {
+      // Topic-only extraction when a specific topic container or topicIndex is requested
+      const specificTopicEl = typeof options.topicIndex === 'number'
+        ? (root.querySelector(`#syl-topic-block-${options.topicIndex}`) || (root.id === `syl-topic-block-${options.topicIndex}` ? root : null))
+        : (root.classList?.contains('syl-topic-section') ? root : null);
+
+      const extractTopicSection = (tpSec, fallbackLabel) => {
+        const tpHeading = tpSec.querySelector('.syl-topic-head h4');
+        const tpLabel = tpHeading ? (tpHeading.textContent || '').trim() : fallbackLabel;
+        if (tpHeading) pushFromBlock(tpHeading, tpLabel);
+
+        tpSec.querySelectorAll('.syl-concept-box').forEach(coBox => {
+          const coHeading = coBox.querySelector('.syl-concept-head h5');
+          const coLabel = coHeading ? (coHeading.textContent || '').trim() : tpLabel;
+          if (coHeading) pushFromBlock(coHeading, coLabel);
+          const expP = coBox.querySelector('.syl-concept-exp');
+          if (expP) pushFromBlock(expP, coLabel);
+          coBox.querySelectorAll('.syl-note-callout').forEach(noteEl => pushFromBlock(noteEl, coLabel));
+          const simpleEx = coBox.querySelector('.syl-ex-simple p');
+          if (simpleEx) pushFromBlock(simpleEx, `${coLabel} Example`);
+          const realEx = coBox.querySelector('.syl-ex-real p');
+          if (realEx) pushFromBlock(realEx, `${coLabel} Real-Life Application`);
+        });
+      };
+
+      if (specificTopicEl) {
+        extractTopicSection(specificTopicEl, 'Selected Topic');
+        flushPendingNumber();
+        restoreMissingTeluguText(specificTopicEl);
+        console.log('Extracted Items:', items);
+        return items;
+      }
+
+      const chapterMain = root.classList?.contains('syl-chapter-main')
+        ? root
+        : root.querySelector('.syl-chapter-main');
+      if (!chapterMain) return [];
+
+      const chapterHeroHeading = root.querySelector?.('.syl-chapter-hero h1');
+      if (chapterHeroHeading) {
+        pushFromBlock(chapterHeroHeading, 'Chapter Title');
+      }
+
+      // Walk all educational sections in exact screen order without skipping any available content
+      const sections = chapterMain.querySelectorAll(':scope > section');
+      sections.forEach(sec => {
+        if (!sec || sec.id === 'syl-sentence-reader-card') return;
+
+        if (sec.classList.contains('syl-two-col')) {
+          const ptsPanel = sec.querySelector('.syl-points-panel');
+          if (ptsPanel) {
+            const h3 = ptsPanel.querySelector('h3');
+            if (h3) pushFromBlock(h3, 'Important Points');
+            ptsPanel.querySelectorAll('li').forEach(li => pushFromBlock(li, 'Important Points'));
+          }
+          const pracPanel = sec.querySelector('.syl-practice-panel');
+          if (pracPanel) {
+            const h3p = pracPanel.querySelector('h3');
+            if (h3p) pushFromBlock(h3p, 'Practice Questions');
+            pracPanel.querySelectorAll('li').forEach(li => pushFromBlock(li, 'Practice Questions'));
+          }
+          return;
+        }
+
+        if (sec.querySelector('.syl-sa-list')) return;
+
+        const secTitleEl = sec.querySelector(':scope > h3, :scope > .syl-card-title-row h3');
+        const secLabel = secTitleEl ? (secTitleEl.textContent || '').trim() : '';
+
+        if (sec.classList.contains('syl-summary-card') || sec.classList.contains('syl-revision-card')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('p, li').forEach(node => pushFromBlock(node, secLabel));
+          return;
+        }
+
+        if (sec.classList.contains('syl-definitions-section')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-def-card h4, .syl-def-card p').forEach(node => pushFromBlock(node, 'Important Definitions'));
+          return;
+        }
+
+        if (sec.classList.contains('syl-formulas-section')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-formula-card h4, .syl-formula-expr, .syl-formula-meaning').forEach(node => pushFromBlock(node, 'Formulas & Key Rules'));
+          return;
+        }
+
+        if (sec.classList.contains('syl-worked-section')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-worked-card h4, .syl-worked-problem, .syl-worked-steps li, .syl-worked-answer').forEach(node => pushFromBlock(node, 'Step-by-Step Worked Examples'));
+          return;
+        }
+
+        if (sec.querySelector('.syl-intro-text')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          const introP = sec.querySelector('.syl-intro-text');
+          if (introP) pushFromBlock(introP, 'Introduction');
+          const objH4 = sec.querySelector('.syl-objectives-box h4');
+          if (objH4) pushFromBlock(objH4, 'Learning Objectives');
+          sec.querySelectorAll('.syl-objectives-box li').forEach(li => pushFromBlock(li, 'Learning Objectives'));
+          return;
+        }
+
+        const topicSections = sec.querySelectorAll('.syl-topic-section');
+        if (topicSections.length) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          topicSections.forEach(tpSec => extractTopicSection(tpSec, secLabel));
+        }
+      });
+
+      restoreMissingTeluguText(chapterMain);
+      console.log('Extracted Items:', items);
+      return items;
+    }
+
+    // Chat bubble, Hero paragraph, or ANY custom educational container (supports h1-h6, p, li, ol, ul, div, span)
+    const blockTags = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'LI', 'DIV', 'SECTION', 'ARTICLE', 'BLOCKQUOTE']);
+    const shouldSkipNode = (node) => {
+      if (!node || node.nodeType !== 1) return false;
+      if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'SVG', 'SCRIPT', 'STYLE'].includes(node.tagName)) return true;
+      if (node.closest && node.closest('.chat-bubble-actions, .hero-voice-row, .ai-setup-notice-card, .ai-error-notice-card, .sr-only')) return true;
+      return false;
+    };
+
+    const walkContentTree = (node) => {
+      if (!node || !this.isElementVisible(node) || shouldSkipNode(node)) return;
+
+      if (node.tagName === 'LI') {
+        pushFromBlock(node, '');
+        Array.from(node.children || []).forEach(ch => {
+          if (ch.tagName === 'UL' || ch.tagName === 'OL') walkContentTree(ch);
+        });
+        return;
+      }
+
+      const childElements = Array.from(node.children || []).filter(ch => !shouldSkipNode(ch));
+      const hasNestedBlock = childElements.some(ch => blockTags.has(ch.tagName) && ch.tagName !== 'SPAN');
+
+      if (!hasNestedBlock && node !== root) {
+        pushFromBlock(node, '');
+        return;
+      }
+
+      if (childElements.length === 0) {
+        pushFromBlock(node, '');
+        return;
+      }
+
+      // If container has direct text nodes mixed with child blocks, read direct text in order too
+      Array.from(node.childNodes || []).forEach(child => {
+        if (child.nodeType === 3) {
+          const txt = (child.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!txt) return;
+          if (this.isStandaloneNumberPrefix(txt)) {
+            flushPendingNumber();
+            pendingNumberRaw = txt;
+            pendingNumberPrefix = /[\.)]$/.test(txt) ? txt : `${txt}.`;
+            pendingNumberEl = node;
+            pendingNumberSection = '';
+          } else if (!this.isCountingOrJunkText(txt)) {
+            this.splitDisplaySentences(txt).forEach(s => {
+              if (pendingNumberPrefix && /^\s*(?:Q|ప్రశ్న|Step)?\s*\d+\s*[\.)\]:\-–]/i.test(s)) {
+                flushPendingNumber();
+              }
+              if (pendingNumberPrefix) appendPendingNumber(s, node);
+              else items.push({ el: node, text: s, sectionLabel: '' });
+            });
+          }
+        } else if (child.nodeType === 1) {
+          walkContentTree(child);
+        }
+      });
+    };
+
+    walkContentTree(root);
+    flushPendingNumber();
+    console.log('Extracted Items:', items);
+    return items;
+  },
+
+  notifyNoContentAvailable(options = {}) {
+    const message = 'No content available to read.';
+    this.clearSentenceHighlights();
+    this.activeReadingSession = null;
+    if (typeof options.onEmpty === 'function') {
+      options.onEmpty(message);
+    }
+    if (typeof document !== 'undefined') {
+      const heroStatus = document.getElementById('hero-preview-status');
+      if (heroStatus) heroStatus.textContent = message;
+      const transcriptEl = document.getElementById('chat-voice-transcript-text');
+      if (transcriptEl) transcriptEl.textContent = message;
+    }
+    if (typeof App !== 'undefined' && App.showToast) {
+      App.showToast(message, 'ℹ️');
+    }
+    return false;
+  },
+
+  readDomAloud(targetSelectorOrEl = null, options = {}) {
+    const startIdx = Math.max(0, options.startIndex || 0);
+    const items = Array.isArray(options.items)
+      ? options.items
+      : this.extractDomLessonItems(targetSelectorOrEl, options);
+
+    if (!items || !items.length) {
+      this.stopSpeaking();
+      return this.notifyNoContentAvailable(options);
+    }
+
+    const storedLang = typeof StorageManager !== 'undefined' ? StorageManager.getLang() : this.currentLanguage;
+    const targetLang = options.lang || (storedLang === 'te' ? 'te' : (this.currentLanguage === 'te' ? 'te' : 'en'));
+
+    // Build exact spoken items (preserve both standalone numbers and numbered content, auto-routing Telugu script)
+    const playableItems = [];
+    items.forEach(item => {
+      const itemLang = this.containsTeluguScript(item.text) ? 'te' : targetLang;
+      const speechText = this.prepareSpeechText(item.text, itemLang);
+      if (speechText && !this.isCountingOrJunkText(speechText)) {
+        playableItems.push({
+          el: item.el,
+          text: item.text,
+          speechText,
+          lang: itemLang,
+          sectionLabel: item.sectionLabel || ''
+        });
+      }
+    });
+
+    if (!playableItems.length) {
+      this.stopSpeaking();
+      return this.notifyNoContentAvailable(options);
+    }
+
+    this.stopSpeaking(Boolean(options.keepStepSession));
+
+    const safeStart = Math.min(startIdx, playableItems.length - 1);
+    const fullParagraphText = playableItems.map(i => i.text).join(' ');
+    this.lastAnswerText = fullParagraphText;
+    this.lastText = fullParagraphText;
+    this.lastSpeechDebugLog = {
+      extractedItems: playableItems.map(i => i.text),
+      speechQueue: [],
+      language: targetLang
+    };
+    if (this.debugSpeech) {
+      console.log('[AI Robot Tutor][Extracted DOM Items]', this.lastSpeechDebugLog.extractedItems);
+    }
+
+    if (!this.synth) {
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast("Text-to-Speech voice is unavailable in this browser.", "⚠️");
+      }
+      return false;
+    }
+
+    if (typeof SpeechSynthesisUtterance === 'undefined') {
+      return false;
+    }
+
+    const {
+      chosenVoice,
+      utteranceRate,
+      utterancePitch,
+      langTag,
+      usingTeluguFallback
+    } = this.getVoiceModulation(targetLang, options);
+
+    if (usingTeluguFallback) this.notifyTeluguVoiceFallback();
+
+    const runToken = ++this.speechRunToken;
+    this.activeReadingSession = {
+      items: playableItems,
+      currentIdx: safeStart,
+      targetSelectorOrEl,
+      lang: targetLang,
+      options
+    };
+
+    const speakSentenceAt = (sIdx) => {
+      if (runToken !== this.speechRunToken) return;
+      if (sIdx >= playableItems.length) {
+        this.isSpeaking = false;
+        this.isPaused = false;
+        this.activeSpeakingMessageId = null;
+        this.activeReadingSession = null;
+        this.clearSentenceHighlights();
+        this.setState('idle');
+        if (typeof SyllabusEngine !== 'undefined' && SyllabusEngine.onVoicePlaybackStateChange) {
+          SyllabusEngine.onVoicePlaybackStateChange();
+        }
+        if (typeof options.onComplete === 'function') options.onComplete();
+        return;
+      }
+
+      const currentItem = playableItems[sIdx];
+      if (this.activeReadingSession) {
+        this.activeReadingSession.currentIdx = sIdx;
+      }
+
+      this.highlightSentenceElement(currentItem.el);
+      if (options.autoScroll !== false && currentItem.el && typeof currentItem.el.scrollIntoView === 'function') {
+        try {
+          currentItem.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) { /* ignore */ }
+      }
+      if (typeof options.onSentenceChange === 'function') {
+        options.onSentenceChange(sIdx, currentItem, playableItems.length);
+      }
+
+      const subChunks = this.splitSpeechChunks(currentItem.speechText, 110);
+      if (!subChunks.length) {
+        speakSentenceAt(sIdx + 1);
+        return;
+      }
+
+      const speakSubChunk = (cIdx) => {
+        if (runToken !== this.speechRunToken) return;
+        if (cIdx >= subChunks.length) {
+          if (options.singleSentenceOnly) {
+            speakSentenceAt(playableItems.length);
+            return;
+          }
+          if (sIdx + 1 < playableItems.length) {
+            this.speechPauseTimer = setTimeout(() => {
+              this.speechPauseTimer = null;
+              speakSentenceAt(sIdx + 1);
+            }, 160);
+          } else {
+            speakSentenceAt(playableItems.length);
+          }
+          return;
+        }
+
+        const textToSpeak = String(subChunks[cIdx] || '').trim();
+        if (!textToSpeak || this.isCountingOrJunkText(textToSpeak)) {
+          speakSubChunk(cIdx + 1);
+          return;
+        }
+        if (this.lastSpeechDebugLog) {
+          this.lastSpeechDebugLog.speechQueue.push(textToSpeak);
+        }
+        console.log('Speaking text:', textToSpeak);
+        const chunkLang = this.containsTeluguScript(textToSpeak) ? 'te' : (currentItem.lang || targetLang);
+        const chunkMod = chunkLang === targetLang
+          ? { chosenVoice, utteranceRate, utterancePitch, langTag, usingTeluguFallback }
+          : this.getVoiceModulation(chunkLang, options);
+        if (chunkMod.usingTeluguFallback && chunkLang === 'te') this.notifyTeluguVoiceFallback();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        this._currentUtterance = utterance;
+        utterance.rate = chunkMod.utteranceRate;
+        utterance.pitch = chunkMod.utterancePitch;
+        utterance.volume = 1.0;
+        utterance.lang = chunkMod.langTag;
+        if (chunkMod.chosenVoice) utterance.voice = chunkMod.chosenVoice;
+
+        this.attachLiveSpeechHighlighting(utterance, currentItem.el, currentItem.text, textToSpeak, chunkMod.utteranceRate);
+
+        utterance.onstart = () => {
+          if (runToken !== this.speechRunToken) return;
+          this.isSpeaking = true;
+          this.isPaused = false;
+          this.setState('speaking');
+          if (typeof SyllabusEngine !== 'undefined' && SyllabusEngine.onVoicePlaybackStateChange) {
+            SyllabusEngine.onVoicePlaybackStateChange();
+          }
+        };
+
+        utterance.onend = () => {
+          if (this._currentUtterance === utterance) this._currentUtterance = null;
+          if (runToken !== this.speechRunToken) return;
+          speakSubChunk(cIdx + 1);
+        };
+
+        utterance.onerror = (e) => {
+          if (this._currentUtterance === utterance) this._currentUtterance = null;
+          if (runToken !== this.speechRunToken) return;
+          console.warn("Speech synthesis utterance error:", e);
+          this.isSpeaking = false;
+          this.isPaused = false;
+          this.activeSpeakingMessageId = null;
+          this.activeReadingSession = null;
+          this.clearSentenceHighlights();
+          this.setState('idle');
+          if (typeof SyllabusEngine !== 'undefined' && SyllabusEngine.onVoicePlaybackStateChange) {
+            SyllabusEngine.onVoicePlaybackStateChange();
+          }
+          if (e.error !== 'canceled' && e.error !== 'interrupted' && typeof App !== 'undefined' && App.showToast) {
+            App.showToast("Robot voice playback failed. Check your browser's speech settings.", "⚠️");
+          }
+        };
+
+        try {
+          this.synth.speak(utterance);
+        } catch (synthErr) {
+          console.warn("Speech synthesis speak error:", synthErr);
+          this.clearSentenceHighlights();
+          this.setState('idle');
+        }
+      };
+
+      speakSubChunk(0);
+    };
+
+    speakSentenceAt(safeStart);
+    return true;
+  },
+
+  prepareSpeechText(rawText, targetLang = 'en') {
+    if (!rawText || typeof rawText !== 'string') return '';
+    const isTe = targetLang === 'te';
+    const isTeluguContent = isTe || this.containsTeluguScript(rawText);
+    const teOrdinalWords = {
+      '1': 'మొదటి', '2': 'రెండవ', '3': 'మూడవ', '4': 'నాల్గవ', '5': 'అయిదవ',
+      '6': 'ఆరవ', '7': 'ఏడవ', '8': 'ఎనిమిదవ', '9': 'తొమ్మిదవ', '10': 'పదవ'
+    };
+
+    let cleanedText = rawText
+      // Strip markdown links & formatting
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/https?:\/\/\S+/g, ' ')
+      .replace(/[#*`_~>|]/g, ' ')
+      // Strip emojis and decorative pictographs so TTS never reads them literally
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0E\uFE0F]/gu, ' ')
+      // Normalize common chemistry/math notations into clear spoken phrases
+      .replace(/C₆H₁₂O₆/g, isTeluguContent ? 'గ్లూకోజ్' : 'glucose C 6 H 12 O 6')
+      .replace(/6CO₂/g, isTeluguContent ? '6 కార్బన్ డయాక్సైడ్' : '6 C O 2')
+      .replace(/CO₂/g, isTeluguContent ? 'కార్బన్ డయాక్సైడ్' : 'C O 2')
+      .replace(/6H₂O/g, isTeluguContent ? '6 నీరు' : '6 H 2 O')
+      .replace(/H₂O/g, isTeluguContent ? 'నీరు' : 'H 2 O')
+      .replace(/6O₂/g, isTeluguContent ? '6 ఆక్సిజన్' : '6 O 2')
+      .replace(/O₂/g, isTeluguContent ? 'ఆక్సిజన్' : 'O 2')
+      .replace(/₁/g, ' 1')
+      .replace(/₂/g, ' 2')
+      .replace(/₃/g, ' 3')
+      .replace(/₆/g, ' 6')
+      .replace(/²/g, isTeluguContent ? ' స్క్వేర్ ' : ' squared ')
+      .replace(/³/g, isTeluguContent ? ' క్యూబ్ ' : ' cubed ')
+      .replace(/→/g, isTeluguContent ? ', అవుతుంది ' : ', gives ')
+      .replace(/≠/g, isTeluguContent ? ' సమానం కాదు ' : ' is not equal to ')
+      .replace(/≤/g, isTeluguContent ? ' కంటే తక్కువ లేదా సమానం ' : ' less than or equal to ')
+      .replace(/≥/g, isTeluguContent ? ' కంటే ఎక్కువ లేదా సమానం ' : ' greater than or equal to ')
+      .replace(/×/g, isTeluguContent ? ' గుణకారం ' : ' times ')
+      .replace(/÷/g, isTeluguContent ? ' భాగహారం ' : ' divided by ')
+      .replace(/±/g, isTeluguContent ? ' ప్లస్ లేదా మైనస్ ' : ' plus or minus ')
+      .replace(/√/g, isTeluguContent ? ' వర్గమూలం ' : ' square root of ')
+      .replace(/°/g, isTeluguContent ? ' డిగ్రీలు' : ' degrees')
+      .replace(/%/g, isTeluguContent ? ' శాతం' : ' percent')
+      .replace(/=/g, isTeluguContent ? ' సమానం ' : ' equals ')
+      // Convert bullets, semicolons, non-numeric slashes, colons after labels, dashes, and line breaks into clear pauses
+      .replace(/(?<!\d)\/(?!\d)/g, isTeluguContent ? ' లేదా ' : ' or ');
+
+    if (isTeluguContent) {
+      cleanedText = cleanedText
+        .replace(/["“”‘’']/g, ' ')
+        .replace(/\(([^)]+)\)/g, ', $1, ')
+        .replace(/\b(\d+)వ(?=\s|$|[,.!?])/g, (_, num) => teOrdinalWords[num] || `${num} వ`);
+    }
+
+    cleanedText = cleanedText
+      .replace(/[•●▪▸]/g, '. ')
+      .replace(/\n+/g, '. ')
+      .replace(/([!?])\s*\./g, '$1')
+      .replace(/;\s*/g, ', ')
+      .replace(/:\s+/g, ', ')
+      .replace(/\s+[–—]\s+/g, ', ')
+      .replace(/(?<!\d)\s*([,;:.!?])\s*(?!\d)/g, '$1 ')
+      .replace(/\s+\)/g, ')')
+      .replace(/\.{2,}/g, '.')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const voicesLoaded = this.getAvailableVoices();
+    if (isTeluguContent && voicesLoaded.length > 0 && !this.hasNativeTeluguVoice()) {
+      return this.transliterateTelugu(cleanedText);
+    }
+    return cleanedText;
+  },
+
+  containsTeluguScript(text) {
+    return /[\u0C00-\u0C7F]/.test(String(text || ''));
+  },
+
+  getAvailableVoices() {
+    let voices = this.availableVoices || [];
+    if (this.synth && typeof this.synth.getVoices === 'function') {
+      try {
+        const current = this.synth.getVoices() || [];
+        if (current.length) {
+          this.availableVoices = current;
+          voices = current;
+        }
+      } catch (e) { /* retain cached voice list */ }
+    }
+    return voices;
+  },
+
+  hasNativeTeluguVoice() {
+    const voices = this.getAvailableVoices();
+    return voices.some(voice => {
+      const l = (voice.lang || '').toLowerCase().replace(/_/g, '-');
+      const n = (voice.name || '').toLowerCase();
+      return l.startsWith('te') || n.includes('telugu') || n.includes('తెలుగు');
+    });
+  },
+
+  transliterateTelugu(text) {
+    const vowels = {
+      0x0c05: 'a', 0x0c06: 'aa', 0x0c07: 'i', 0x0c08: 'ee',
+      0x0c09: 'u', 0x0c0a: 'oo', 0x0c0b: 'ru', 0x0c0c: 'lu',
+      0x0c0e: 'e', 0x0c0f: 'ee', 0x0c10: 'ai', 0x0c12: 'o',
+      0x0c13: 'o', 0x0c14: 'ow'
+    };
+    const consonantsByCode = {
+      0x0c15: 'ka', 0x0c16: 'kha', 0x0c17: 'ga', 0x0c18: 'gha', 0x0c19: 'nga',
+      0x0c1a: 'cha', 0x0c1b: 'cha', 0x0c1c: 'ja', 0x0c1d: 'jha', 0x0c1e: 'nya',
+      0x0c1f: 'ta', 0x0c20: 'tha', 0x0c21: 'da', 0x0c22: 'dha', 0x0c23: 'na',
+      0x0c24: 'ta', 0x0c25: 'tha', 0x0c26: 'da', 0x0c27: 'dha', 0x0c28: 'na',
+      0x0c29: 'na',
+      0x0c2a: 'pa', 0x0c2b: 'pha', 0x0c2c: 'ba', 0x0c2d: 'bha', 0x0c2e: 'ma',
+      0x0c2f: 'ya', 0x0c30: 'ra', 0x0c31: 'ra', 0x0c32: 'la', 0x0c33: 'la',
+      0x0c34: 'zha', 0x0c35: 'va', 0x0c36: 'sha', 0x0c37: 'sha', 0x0c38: 'sa',
+      0x0c39: 'ha'
+    };
+    const vowelSigns = {
+      0x0c3e: 'aa', 0x0c3f: 'i', 0x0c40: 'ee', 0x0c41: 'u',
+      0x0c42: 'oo', 0x0c43: 'ru', 0x0c44: 'roo', 0x0c46: 'e',
+      0x0c47: 'ee', 0x0c48: 'ai', 0x0c4a: 'o', 0x0c4b: 'o', 0x0c4c: 'ow'
+    };
+    const chars = Array.from(String(text || ''));
+    const labialSet = new Set([0x0c2a, 0x0c2b, 0x0c2c, 0x0c2d, 0x0c2e]);
+    let output = '';
+    let pendingConsonant = false;
+    let afterVirama = false;
+
+    for (let i = 0; i < chars.length; i++) {
+      const char = chars[i];
+      const code = char.codePointAt(0);
+      const nextCode = i + 1 < chars.length ? chars[i + 1].codePointAt(0) : 0;
+
+      // Clear conjuncts: క్ష -> ksh, జ్ఞ -> gya
+      if (code === 0x0c15 && nextCode === 0x0c4d && chars[i + 2]?.codePointAt(0) === 0x0c37) {
+        output += 'ksha';
+        pendingConsonant = true;
+        afterVirama = false;
+        i += 2;
+        continue;
+      }
+      if (code === 0x0c1c && nextCode === 0x0c4d && chars[i + 2]?.codePointAt(0) === 0x0c1e) {
+        output += 'gya';
+        pendingConsonant = true;
+        afterVirama = false;
+        i += 2;
+        continue;
+      }
+
+      if (vowels[code]) {
+        output += vowels[code];
+        pendingConsonant = false;
+        afterVirama = false;
+      } else if (consonantsByCode[code]) {
+        const mapped = (afterVirama && code === 0x0c35) ? 'wa' : consonantsByCode[code];
+        output += mapped;
+        pendingConsonant = true;
+        afterVirama = false;
+      } else if (vowelSigns[code] && pendingConsonant) {
+        output = output.slice(0, -1) + vowelSigns[code];
+        pendingConsonant = false;
+        afterVirama = false;
+      } else if (code === 0x0c4d && pendingConsonant) {
+        output = output.slice(0, -1);
+        pendingConsonant = false;
+        afterVirama = true;
+      } else if (code === 0x0c01 || code === 0x0c02 || code === 0x0c03) {
+        if (code === 0x0c03) {
+          output += 'ha';
+        } else {
+          // Context-aware anusvara: 'm' before labials or word end, 'n' before dental/velar/palatal
+          const isWordEnd = !nextCode || !/[\u0c00-\u0c7f]/.test(chars[i + 1]);
+          output += (isWordEnd || labialSet.has(nextCode)) ? 'm' : 'n';
+        }
+        pendingConsonant = false;
+        afterVirama = false;
+      } else if (code >= 0x0c66 && code <= 0x0c6f) {
+        output += String(code - 0x0c66);
+        pendingConsonant = false;
+        afterVirama = false;
+      } else {
+        output += char;
+        if (!/[\u0c00-\u0c7f]/.test(char)) pendingConsonant = false;
+        afterVirama = false;
+      }
+    }
+    return output.replace(/\s+/g, ' ').trim();
+  },
+
+  notifyTeluguVoiceFallback() {
+    if (this._teluguFallbackNoticeShown) return;
+    this._teluguFallbackNoticeShown = true;
+    App.showToast?.('No native Telugu voice was found. Reading Telugu phonetically with your installed Indian English voice.', 'ℹ️');
+  },
+
+  splitSpeechChunks(cleanText, maxLen = 110) {
+    if (!cleanText) return [];
+    const sentences = this.splitCombinedSentences(cleanText);
+
+    const chunks = [];
+    for (const sentence of sentences) {
+      if (sentence.length <= maxLen) {
+        chunks.push(sentence);
+      } else {
+        // Split long sentences cleanly at commas/semicolons so each clause is read slowly & clearly
+        let current = '';
+        const pushCurrent = () => {
+          if (current.trim()) {
+            chunks.push(current.trim());
+            current = '';
+          }
+        };
+        const parts = sentence.split(/(?<=[,;:])\s+/);
+        for (const part of parts) {
+          if ((current + ' ' + part).trim().length <= maxLen) {
+            current = (current ? current + ' ' : '') + part;
+          } else {
+            pushCurrent();
+            if (part.length <= maxLen) {
+              current = part;
+            } else {
+              const words = part.split(/\s+/);
+              for (const w of words) {
+                if ((current + ' ' + w).trim().length <= maxLen) {
+                  current = (current ? current + ' ' : '') + w;
+                } else {
+                  pushCurrent();
+                  current = w;
+                }
+              }
+            }
+          }
+        }
+        pushCurrent();
+      }
+    }
+    return chunks;
+  },
+
+  selectBestVoice(targetLang, options = {}) {
+    let voices = this.availableVoices;
+    if (this.synth && typeof this.synth.getVoices === 'function') {
+      try {
+        const currentVoices = this.synth.getVoices() || [];
+        if (currentVoices.length) this.availableVoices = currentVoices;
+        voices = currentVoices.length ? currentVoices : this.availableVoices;
+      } catch (e) { /* retain the last available voice list */ }
+    }
+    if (!voices.length) return null;
+
+    const reqGender = options.voiceGender || options.gender;
+    const voiceGender = reqGender === 'boy' || reqGender === 'girl'
+      ? reqGender
+      : (this.voiceGender === 'boy' ? 'boy' : 'girl');
+    const isBoy = voiceGender === 'boy';
+    // Match warm male & neural voices (Mohan / Prabhat / Ravi / Rishi) first; suppress robotic legacy voices
+    const boyPattern = /\bmale\b|mohan|prabhat|ravi|rishi|hemant|david|mark|george|daniel|ryan|guy|alex|aaron|arthur|liam|christopher|eric|andrew/i;
+    const girlPattern = /\bfemale\b|shruti|neerja|heera|raveena|veena|aditi|kajal|kalpana|aria|jenny|sonia|libby|samantha|zira|emma|ava|hazel|susan|karen|sara|natasha/i;
+    const roboticPattern = /espeak|festival|pico|compact/i;
+
+    const scoreBaseQuality = (v) => {
+      const name = (v.name || '').toLowerCase();
+      let score = 0;
+      if (/natural|neural|online/.test(name)) score += 300;
+      else if (/google/.test(name)) score += 240;
+      else if (/microsoft|apple|siri/.test(name) && !/desktop/.test(name)) score += 60;
+
+      if (roboticPattern.test(name)) score -= 220;
+      if (/desktop/.test(name) && !/natural|neural|online/.test(name)) score -= 110;
+
+      const matchesRequestedGender = isBoy ? boyPattern.test(name) : girlPattern.test(name);
+      const matchesOppositeGender = isBoy ? girlPattern.test(name) : boyPattern.test(name);
+      if (matchesRequestedGender) score += 90;
+      else if (matchesOppositeGender) score -= 25;
+
+      if (v.localService === false) score += 20;
+      return score;
+    };
+
+    if (targetLang === 'te') {
+      const teVoices = voices.filter(v =>
+        (v.lang && v.lang.toLowerCase().replace(/_/g, '-').startsWith('te')) ||
+        (v.name && (v.name.toLowerCase().includes('telugu') || v.name.includes('తెలుగు')))
+      );
+      if (!teVoices.length) return null;
+      return [...teVoices].sort((a, b) => {
+        const scoreTe = (v) => {
+          const n = (v.name || '').toLowerCase();
+          let s = scoreBaseQuality(v);
+          if (/natural|neural|online/.test(n)) s += 100;
+          if (/mohan|shruti|google తెలుగు|google telugu/.test(n)) s += 70;
+          if (/mohan/.test(n) && isBoy) s += 50;
+          return s;
+        };
+        return scoreTe(b) - scoreTe(a);
+      })[0] || null;
+    }
+
+    const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (!enVoices.length) return null;
+
+    const preferIndian = options.preferIndianEnglish !== false;
+    const qualityScore = (v) => {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase().replace('_', '-');
+      let score = scoreBaseQuality(v);
+      const isIndianVoice = lang.includes('en-in') || /\bindia|\bindian|prabhat|neerja|heera|ravi|veena|raveena|aditi|kajal|rishi/.test(name);
+      // Prioritize Indian English voices so English shares the Telugu reference teacher cadence & modulation
+      if (preferIndian && isIndianVoice) score += 140;
+      else if (lang === 'en-gb' || lang === 'en-us') score += 15;
+      if (isBoy && isIndianVoice && /prabhat|ravi|rishi|male/.test(name)) score += 60;
+      return score;
+    };
+
+    return [...enVoices].sort((a, b) => qualityScore(b) - qualityScore(a))[0] || null;
+  },
+
+  getVoiceModulation(targetLang, options = {}) {
+    const lang = targetLang === 'te' ? 'te' : 'en';
+    const reqGender = options.voiceGender || options.gender;
+    const activeGender = reqGender === 'boy' || reqGender === 'girl'
+      ? reqGender
+      : (this.voiceGender === 'boy' ? 'boy' : 'girl');
+    let chosenVoice = this.selectBestVoice(lang, {
+      voiceGender: activeGender,
+      preferIndianEnglish: options.preferIndianEnglish !== false
+    });
+    const rawVoices = this.getAvailableVoices();
+    const usingTeluguFallback = lang === 'te' && !chosenVoice && rawVoices.length > 0;
+    if (usingTeluguFallback) {
+      chosenVoice = this.selectBestVoice('en', {
+        voiceGender: activeGender,
+        preferIndianEnglish: true
+      });
+    }
+    const rawRate = parseFloat(options.rate);
+    const preferredRate = Number.isFinite(rawRate) ? rawRate : (parseFloat(this.rate) || this.REFERENCE_VOICE_PROFILE.rate);
+    let utteranceRate = Math.max(0.65, Math.min(1.25, preferredRate));
+
+    if (lang === 'te' && !usingTeluguFallback) {
+      // Native Telugu AI voices sound clearer and less slurred at ~0.85x than 0.72x
+      utteranceRate = Math.max(0.80, Math.min(1.15, Number.isFinite(rawRate) ? rawRate : (preferredRate <= 0.78 ? 0.85 : preferredRate)));
+    } else if (usingTeluguFallback) {
+      utteranceRate = Math.max(0.75, Math.min(0.92, preferredRate + 0.06));
+    }
+
+    const chosenName = (chosenVoice?.name || '').toLowerCase();
+    const isFemaleVoice = /\bfemale\b|shruti|neerja|heera|raveena|veena|aditi|kajal|kalpana|aria|jenny|sonia|libby|samantha|zira|emma|ava/i.test(chosenName);
+    const isMaleVoice = /\bmale\b|mohan|prabhat|ravi|rishi|hemant|david|mark|george|daniel|ryan|guy|alex/i.test(chosenName);
+
+    let defaultPitch = this.REFERENCE_VOICE_PROFILE.pitchNativeMale;
+    if (lang === 'te' && !usingTeluguFallback) {
+      // Keep native Telugu neural voice pitch at pure 1.0 to avoid vocal artifacts or muffling
+      defaultPitch = 1.0;
+    } else if (activeGender === 'boy') {
+      defaultPitch = isFemaleVoice
+        ? this.REFERENCE_VOICE_PROFILE.pitchFemaleFallback
+        : (isMaleVoice ? this.REFERENCE_VOICE_PROFILE.pitchNativeMale : this.REFERENCE_VOICE_PROFILE.pitchNeutralFallback);
+    } else {
+      defaultPitch = isMaleVoice ? 1.1 : 1.0;
+    }
+    const utterancePitch = Number.isFinite(options.pitch) ? options.pitch : defaultPitch;
+    const langTag = chosenVoice?.lang || (usingTeluguFallback ? 'en-IN' : (lang === 'te' ? 'te-IN' : 'en-IN'));
+    return { chosenVoice, utteranceRate, utterancePitch, langTag, activeGender, usingTeluguFallback };
+  },
+
+  setVoiceGender(gender) {
+    this.voiceGender = gender === 'girl' ? 'girl' : 'boy';
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(StorageManager.KEYS.VOICE_GENDER, this.voiceGender);
+      }
+    } catch (e) { /* ignore */ }
+    this.syncControlsUI();
+    if (typeof App !== 'undefined' && App.showToast) {
+      const isTe = this.currentLanguage === 'te';
+      App.showToast(
+        this.voiceGender === 'boy'
+          ? (isTe ? "AI గురువు స్వరం: సహజ గురువు (Reference Voice)" : "AI Voice: Reference Teacher (Natural Male Modulation)")
+          : (isTe ? "AI రోబోట్ వాయిస్: అమ్మాయి (Clear)" : "AI Robot Voice: Girl (Clear)"),
+        this.voiceGender === 'boy' ? "🎙️" : "👧"
+      );
+    }
+  },
+
   speak(text, callback, options = {}) {
     if (!this.synth || typeof window === 'undefined') {
       this.setState('idle');
@@ -1136,19 +2610,21 @@ const VoiceAssistant = {
     }
 
     this.stopSpeaking();
-    if (!text || typeof text !== 'string') return;
+    if (!text || typeof text !== 'string' || !text.trim()) {
+      if (!options.silentEmpty) this.notifyNoContentAvailable(options);
+      return;
+    }
 
     this.lastAnswerText = text;
     this.lastText = text;
 
-    // Clean text of markdown formatting for natural speech
-    const cleanText = text
-      .replace(/[#*`_~>]/g, ' ')
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-      .replace(/\s+/g, ' ')
-      .trim();
-
-    if (!cleanText) return;
+    const targetLang = options.lang || this.currentLanguage;
+    const effectiveLang = this.containsTeluguScript(text) ? 'te' : targetLang;
+    const cleanText = this.prepareSpeechText(text, effectiveLang);
+    if (!cleanText || this.isCountingOrJunkText(cleanText)) {
+      if (!options.silentEmpty) this.notifyNoContentAvailable(options);
+      return;
+    }
 
     if (typeof SpeechSynthesisUtterance === 'undefined') {
       this.setState('idle');
@@ -1159,87 +2635,115 @@ const VoiceAssistant = {
       return;
     }
 
-    const preferFemaleVoice = options.preferFemaleVoice || this.currentLanguage === 'en';
-    const preferIndianEnglish = options.preferIndianEnglish === true;
-    const utterance = new SpeechSynthesisUtterance(cleanText);
-    utterance.rate = Number.isFinite(options.rate) ? options.rate : this.rate;
-    utterance.pitch = Number.isFinite(options.pitch)
-      ? options.pitch
-      : (preferFemaleVoice ? Math.max(this.pitch, 1.08) : this.pitch);
+    const chunks = this.splitSpeechChunks(cleanText, 110);
+    if (!chunks.length) return;
 
-    // Smart voice selection based on language
-    const voices = this.availableVoices.length ? this.availableVoices : (this.synth.getVoices ? this.synth.getVoices() : []);
-    let chosenVoice = null;
+    const {
+      chosenVoice,
+      utteranceRate,
+      utterancePitch,
+      langTag,
+      usingTeluguFallback
+    } = this.getVoiceModulation(effectiveLang, options);
 
-    if (this.currentLanguage === 'te') {
-      chosenVoice = voices.find(v => (v.lang && (v.lang.toLowerCase().includes('te-') || v.lang.toLowerCase() === 'te')) || (v.name && v.name.toLowerCase().includes('telugu')));
-      utterance.lang = chosenVoice?.lang || 'te-IN';
-    } else {
-      const englishVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-      const indianEnglishVoices = englishVoices.filter(v =>
-        v.lang.toLowerCase().replace('_', '-').includes('en-in') ||
-        (v.name && /\bindian\b|\bindia\b/i.test(v.name))
-      );
-      const femaleVoicePattern = /female|zira|jenny|aria|samantha|susan|karen|sara|sonia|libby|amy|emma|joanna|ava|natasha/i;
+    if (usingTeluguFallback) this.notifyTeluguVoiceFallback();
 
-      if (preferIndianEnglish) {
-        chosenVoice = preferFemaleVoice
-          ? indianEnglishVoices.find(v => femaleVoicePattern.test(v.name))
-          : indianEnglishVoices[0];
+    const runToken = ++this.speechRunToken;
+    this.speechQueue = chunks.slice();
+
+    const speakNextChunk = (idx) => {
+      if (runToken !== this.speechRunToken) return;
+      if (idx >= this.speechQueue.length) {
+        this.isSpeaking = false;
+        this.isPaused = false;
+        this.activeSpeakingMessageId = null;
+        this.clearSentenceHighlights();
+        this.setState('idle');
+        if (callback) callback();
+        return;
       }
-      if (preferFemaleVoice) {
-        chosenVoice = chosenVoice || englishVoices.find(v => femaleVoicePattern.test(v.name));
-      }
-      if (!chosenVoice && preferIndianEnglish) {
-        chosenVoice = indianEnglishVoices[0];
-      }
-      if (!chosenVoice) {
-        chosenVoice = indianEnglishVoices[0] ||
-                      voices.find(v => v.lang && (v.lang.toLowerCase().includes('en-us') || v.lang.toLowerCase().includes('en-gb')));
-      }
-      utterance.lang = chosenVoice?.lang || 'en-IN';
-    }
 
-    if (chosenVoice) utterance.voice = chosenVoice;
+      const textToSpeak = this.speechQueue[idx];
+      console.log('Speaking text:', textToSpeak);
+      const chunkLang = this.containsTeluguScript(textToSpeak) ? 'te' : effectiveLang;
+      const chunkMod = chunkLang === effectiveLang
+        ? { chosenVoice, utteranceRate, utterancePitch, langTag }
+        : this.getVoiceModulation(chunkLang, options);
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      this._currentUtterance = utterance;
+      utterance.rate = chunkMod.utteranceRate;
+      utterance.pitch = chunkMod.utterancePitch;
+      utterance.volume = 1.0;
+      utterance.lang = chunkMod.langTag;
+      if (chunkMod.chosenVoice) utterance.voice = chunkMod.chosenVoice;
 
-    utterance.onstart = () => {
-      this.isSpeaking = true;
-      this.isPaused = false;
-      this.setState('speaking');
+      if (options.highlightEl) {
+        this.highlightSentenceElement(options.highlightEl);
+      }
+      this.attachLiveSpeechHighlighting(utterance, options.highlightEl || null, textToSpeak, textToSpeak, chunkMod.utteranceRate);
+
+      utterance.onstart = () => {
+        if (runToken !== this.speechRunToken) return;
+        this.isSpeaking = true;
+        this.isPaused = false;
+        this.setState('speaking');
+      };
+
+      utterance.onend = () => {
+        if (this._currentUtterance === utterance) this._currentUtterance = null;
+        if (runToken !== this.speechRunToken) return;
+        if (idx + 1 < this.speechQueue.length) {
+          this.speechPauseTimer = setTimeout(() => {
+            this.speechPauseTimer = null;
+            speakNextChunk(idx + 1);
+            }, chunkLang === 'te' ? 300 : 180);
+        } else {
+          speakNextChunk(idx + 1);
+        }
+      };
+
+      utterance.onerror = (e) => {
+        if (this._currentUtterance === utterance) this._currentUtterance = null;
+        if (runToken !== this.speechRunToken) return;
+        console.warn("Speech synthesis utterance error:", e);
+        this.isSpeaking = false;
+        this.isPaused = false;
+        this.welcomeDubbingActive = false;
+        this.activeSpeakingMessageId = null;
+        this.clearSentenceHighlights();
+        this.setState('idle');
+        if (e.error !== 'canceled' && e.error !== 'interrupted' && typeof App !== 'undefined' && App.showToast) {
+          App.showToast("Robot voice playback failed. Check your browser's speech settings.", "⚠️");
+        }
+      };
+
+      try {
+        this.synth.speak(utterance);
+      } catch (synthErr) {
+        console.warn("Speech synthesis speak error:", synthErr);
+        this.setState('idle');
+        if (typeof App !== 'undefined' && App.showToast) {
+          App.showToast("Robot voice playback failed. Check your browser's speech settings.", "⚠️");
+        }
+      }
     };
 
-    utterance.onend = () => {
-      this.isSpeaking = false;
-      this.isPaused = false;
-      this.activeSpeakingMessageId = null;
-      this.setState('idle');
-      if (callback) callback();
-    };
-
-    utterance.onerror = (e) => {
-      console.warn("Speech synthesis utterance error:", e);
-      this.isSpeaking = false;
-      this.isPaused = false;
-      this.welcomeDubbingActive = false;
-      this.activeSpeakingMessageId = null;
-      this.setState('idle');
-      if (e.error !== 'canceled' && e.error !== 'interrupted' && typeof App !== 'undefined' && App.showToast) {
-        App.showToast("Robot voice playback failed. Check your browser's speech settings.", "⚠️");
-      }
-    };
-
-    try {
-      this.synth.speak(utterance);
-    } catch (synthErr) {
-      console.warn("Speech synthesis speak error:", synthErr);
-      this.setState('idle');
-      if (typeof App !== 'undefined' && App.showToast) {
-        App.showToast("Robot voice playback failed. Check your browser's speech settings.", "⚠️");
-      }
-    }
+    speakNextChunk(0);
   },
 
-  stopSpeaking() {
+  stopSpeaking(keepStepSession = false) {
+    this.speechRunToken++;
+    this.speechQueue = [];
+    this.activeReadingSession = null;
+    if (!keepStepSession) {
+      this.stepReadingSession = null;
+      this.renderChatStepBar();
+    }
+    this.clearSentenceHighlights();
+    if (this.speechPauseTimer) {
+      clearTimeout(this.speechPauseTimer);
+      this.speechPauseTimer = null;
+    }
     if (this.synth && typeof window !== 'undefined') {
       try {
         this.synth.cancel();
@@ -1255,6 +2759,9 @@ const VoiceAssistant = {
     } else {
       this.stopRobotVideoAnimation();
     }
+    if (typeof SyllabusEngine !== 'undefined' && SyllabusEngine.onVoicePlaybackStateChange) {
+      SyllabusEngine.onVoicePlaybackStateChange();
+    }
   },
 
   // Backward-compatible alias
@@ -1265,14 +2772,24 @@ const VoiceAssistant = {
   pause() {
     if (this.synth && this.synth.speaking && !this.synth.paused) {
       this.synth.pause();
+      if (this._wordSyncState) this._wordSyncState.paused = true;
       this.setState('paused');
+      this.updateSpeakingBannerState(true);
+      if (typeof SyllabusEngine !== 'undefined' && SyllabusEngine.onVoicePlaybackStateChange) {
+        SyllabusEngine.onVoicePlaybackStateChange();
+      }
     }
   },
 
   resume() {
     if (this.synth && this.synth.paused) {
       this.synth.resume();
+      if (this._wordSyncState) this._wordSyncState.paused = false;
       this.setState('speaking');
+      this.updateSpeakingBannerState(false);
+      if (typeof SyllabusEngine !== 'undefined' && SyllabusEngine.onVoicePlaybackStateChange) {
+        SyllabusEngine.onVoicePlaybackStateChange();
+      }
     }
   },
 
@@ -1287,21 +2804,33 @@ const VoiceAssistant = {
       return;
     }
 
-    if (this.lastAnswerText) {
+    const domItems = this.extractDomLessonItems(null);
+    if (domItems.length) {
+      this.readDomAloud(null, { items: domItems, autoScroll: true });
+      return;
+    }
+
+    if (this.lastAnswerText && this.lastAnswerText.trim()) {
       this.speak(this.lastAnswerText);
-    } else if (this.lastText) {
+    } else if (this.lastText && this.lastText.trim()) {
       this.speak(this.lastText);
-    } else if (typeof App !== 'undefined' && App.showToast) {
-      App.showToast("No previous answer to read aloud.", "ℹ️");
+    } else {
+      this.notifyNoContentAvailable();
     }
   },
 
   replayLastGeneratedAnswer() {
+    const domItems = this.extractDomLessonItems(null);
+    if (domItems.length) {
+      this.readDomAloud(null, { items: domItems, autoScroll: true });
+      return;
+    }
+
     const text = this.lastAnswerText || this.lastText;
-    if (text) {
+    if (text && text.trim()) {
       this.speak(text);
-    } else if (typeof App !== 'undefined' && App.showToast) {
-      App.showToast("No previous answer to read aloud.", "ℹ️");
+    } else {
+      this.notifyNoContentAvailable();
     }
   },
 
@@ -1313,15 +2842,36 @@ const VoiceAssistant = {
         ChatEngine.renderActiveMessages();
       }
     } else {
+      const msgBodyEl = typeof document !== 'undefined'
+        ? document.querySelector(`#chat-messages-feed .chat-bubble-row[data-msg-idx="${idx}"] .chat-message-bubble > div:first-child`)
+        : null;
       const msg = ChatEngine?.activeSession?.messages?.[idx];
-      const text = msg?.text || "";
-      if (!text) return;
-      this.speak(text, () => {
+      const onFinish = () => {
         this.activeSpeakingMessageId = null;
         if (typeof ChatEngine !== 'undefined' && ChatEngine.renderActiveMessages) {
           ChatEngine.renderActiveMessages();
         }
-      });
+      };
+
+      if (msgBodyEl) {
+        this.activeSpeakingMessageId = idx;
+        this.readDomAloud(msgBodyEl, {
+          autoScroll: false,
+          onComplete: onFinish,
+          onEmpty: () => { this.activeSpeakingMessageId = null; }
+        });
+        // Update Listen/Stop button label without rebuilding msgBodyEl spans
+        const btn = document.querySelector(`#chat-messages-feed .chat-bubble-row[data-msg-idx="${idx}"] .btn-chat-listen`);
+        if (btn) btn.textContent = '⏹ Stop';
+        return;
+      }
+
+      const text = msg?.text || "";
+      if (!text.trim()) {
+        this.notifyNoContentAvailable();
+        return;
+      }
+      this.speak(text, onFinish);
       this.activeSpeakingMessageId = idx;
       if (typeof ChatEngine !== 'undefined' && ChatEngine.renderActiveMessages) {
         ChatEngine.renderActiveMessages();
@@ -1346,40 +2896,215 @@ const VoiceAssistant = {
     }
   },
 
-  onTutorResponse(replyText) {
+  startStepByStepMessageIndex(idx) {
+    const msgBodyEl = typeof document !== 'undefined'
+      ? document.querySelector(`#chat-messages-feed .chat-bubble-row[data-msg-idx="${idx}"] .chat-message-bubble > div:first-child`)
+      : null;
+    if (msgBodyEl) {
+      return this.startStepByStepReading(msgBodyEl, { messageIdx: idx, autoScroll: false });
+    }
+    const msg = ChatEngine?.activeSession?.messages?.[idx];
+    const fallbackText = (msg?.text || '').trim();
+    if (!fallbackText) {
+      this.notifyNoContentAvailable();
+      return false;
+    }
+    const items = this.splitCombinedSentences(fallbackText).map(t => ({ el: null, text: t, sectionLabel: '' }));
+    return this.startStepByStepReading(null, { items, messageIdx: idx, autoScroll: false });
+  },
+
+  startStepByStepReading(targetSelectorOrEl = null, options = {}) {
+    const rawItems = Array.isArray(options.items)
+      ? options.items
+      : this.extractDomLessonItems(targetSelectorOrEl, options);
+    if (!rawItems || !rawItems.length) {
+      this.stopSpeaking();
+      return this.notifyNoContentAvailable(options);
+    }
+
+    const storedLang = typeof StorageManager !== 'undefined' ? StorageManager.getLang() : this.currentLanguage;
+    const targetLang = options.lang || (storedLang === 'te' ? 'te' : (this.currentLanguage === 'te' ? 'te' : 'en'));
+    const steps = rawItems.filter(it => {
+      const s = this.prepareSpeechText(it.text, targetLang);
+      return Boolean(s && !this.isCountingOrJunkText(s));
+    });
+
+    if (!steps.length) {
+      this.stopSpeaking();
+      return this.notifyNoContentAvailable(options);
+    }
+
+    this.stepReadingSession = {
+      items: steps,
+      currentIdx: Math.max(0, Math.min(steps.length - 1, options.startIndex || 0)),
+      lang: targetLang,
+      autoScroll: options.autoScroll !== false,
+      messageIdx: typeof options.messageIdx === 'number' ? options.messageIdx : null,
+      onStepChange: options.onStepChange || null
+    };
+    this.renderChatStepBar();
+    return this.readStepAt(this.stepReadingSession.currentIdx);
+  },
+
+  readStepAt(idx) {
+    const session = this.stepReadingSession;
+    if (!session || !session.items || !session.items.length) return false;
+    const safeIdx = Math.max(0, Math.min(session.items.length - 1, idx));
+    session.currentIdx = safeIdx;
+    const stepItem = session.items[safeIdx];
+    if (typeof session.messageIdx === 'number') {
+      this.activeSpeakingMessageId = session.messageIdx;
+    }
+    this.renderChatStepBar();
+    if (typeof session.onStepChange === 'function') {
+      session.onStepChange(safeIdx, stepItem, session.items.length);
+    }
+    return this.readDomAloud(null, {
+      items: session.items,
+      startIndex: safeIdx,
+      singleSentenceOnly: true,
+      keepStepSession: true,
+      lang: session.lang,
+      autoScroll: session.autoScroll,
+      onComplete: () => {
+        if (this.stepReadingSession === session) {
+          this.highlightSentenceElement(stepItem?.el);
+          this.renderChatStepBar(true);
+        }
+      }
+    });
+  },
+
+  nextStep() {
+    const session = this.stepReadingSession;
+    if (!session || !session.items.length) return false;
+    if (session.currentIdx + 1 >= session.items.length) {
+      this.renderChatStepBar(true);
+      return false;
+    }
+    return this.readStepAt(session.currentIdx + 1);
+  },
+
+  prevStep() {
+    const session = this.stepReadingSession;
+    if (!session || !session.items.length) return false;
+    return this.readStepAt(Math.max(0, session.currentIdx - 1));
+  },
+
+  repeatStep() {
+    const session = this.stepReadingSession;
+    if (!session || !session.items.length) return false;
+    return this.readStepAt(session.currentIdx);
+  },
+
+  exitStepByStep() {
+    this.stepReadingSession = null;
+    this.stopSpeaking();
+    this.renderChatStepBar();
+  },
+
+  renderChatStepBar(stepDone = false) {
+    if (typeof document === 'undefined') return;
+    const bar = document.getElementById('chat-step-reader-bar');
+    if (!bar) return;
+    const session = this.stepReadingSession;
+    if (!session || !session.items || !session.items.length) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    const idx = Math.max(0, Math.min(session.items.length - 1, session.currentIdx));
+    const total = session.items.length;
+    const isTe = session.lang === 'te';
+    const counterEl = document.getElementById('chat-step-counter');
+    const textEl = document.getElementById('chat-step-text');
+    const prevBtn = document.getElementById('btn-chat-step-prev');
+    const nextBtn = document.getElementById('btn-chat-step-next');
+
+    if (counterEl) {
+      counterEl.textContent = isTe
+        ? `దశ ${idx + 1} / ${total}${stepDone ? ' ✓' : ''}`
+        : `Step ${idx + 1} of ${total}${stepDone ? ' ✓' : ''}`;
+    }
+    if (textEl) {
+      textEl.textContent = session.items[idx]?.text || '';
+    }
+    if (prevBtn) prevBtn.disabled = idx <= 0;
+    if (nextBtn) nextBtn.disabled = idx >= total - 1;
+  },
+
+  onTutorResponse(replyText, messageIdx = null) {
     this.lastAnswerText = replyText;
     this.lastText = replyText;
+
+    const targetIdx = typeof messageIdx === 'number'
+      ? messageIdx
+      : (typeof ChatEngine !== 'undefined' && ChatEngine.activeSession?.messages?.length
+          ? ChatEngine.activeSession.messages.length - 1
+          : null);
+    const msgBodyEl = (typeof document !== 'undefined' && targetIdx !== null)
+      ? document.querySelector(`#chat-messages-feed .chat-bubble-row[data-msg-idx="${targetIdx}"] .chat-message-bubble > div:first-child`)
+      : null;
+
+    if (msgBodyEl && this.isElementVisible(msgBodyEl)) {
+      this.activeSpeakingMessageId = targetIdx;
+      const listenBtn = document.querySelector(`#chat-messages-feed .chat-bubble-row[data-msg-idx="${targetIdx}"] .btn-chat-listen`);
+      if (listenBtn) listenBtn.textContent = '⏹ Stop';
+      const started = this.readDomAloud(msgBodyEl, {
+        autoScroll: true,
+        onComplete: () => {
+          this.activeSpeakingMessageId = null;
+          if (typeof ChatEngine !== 'undefined' && ChatEngine.renderActiveMessages) {
+            ChatEngine.renderActiveMessages();
+          }
+        },
+        onEmpty: () => {
+          this.activeSpeakingMessageId = null;
+        }
+      });
+      if (started) return;
+    }
+
     this.speak(replyText);
   },
 
   setLanguage(lang) {
     const nextLanguage = lang === 'te' ? 'te' : 'en';
-    const switchedToEnglish = this.currentLanguage !== 'en' && nextLanguage === 'en';
-    if (nextLanguage !== 'en' && this.welcomeDubbingActive) {
+    const langChanged = this.currentLanguage !== nextLanguage;
+    if (langChanged && (this.isSpeaking || this.isPaused || this.welcomeDubbingActive || this.stepReadingSession)) {
       this.welcomeDubbingActive = false;
       this.stopSpeaking();
     }
     this.currentLanguage = nextLanguage;
-    if (StorageManager.getLang() !== this.currentLanguage) {
-      if (typeof App !== 'undefined' && App.setLanguage) {
-        App.setLanguage(this.currentLanguage, false);
-      } else {
-        StorageManager.setLang(this.currentLanguage);
-      }
+    const storedDiffers = typeof StorageManager !== 'undefined' && StorageManager.getLang && StorageManager.getLang() !== this.currentLanguage;
+    if (storedDiffers && typeof App !== 'undefined' && App.setLanguage && !App._settingLanguage) {
+      App.setLanguage(this.currentLanguage, true);
+    } else if (typeof StorageManager !== 'undefined' && StorageManager.setLang && StorageManager.getLang() !== this.currentLanguage) {
+      StorageManager.setLang(this.currentLanguage);
     }
+    const sylEng = typeof SyllabusEngine !== 'undefined'
+      ? SyllabusEngine
+      : (typeof window !== 'undefined' ? window.SyllabusEngine : null);
+    if (sylEng) sylEng.aiLang = this.currentLanguage;
     if (this.isListening) {
       this.stopListening();
       setTimeout(() => this.startListening(), 200);
     }
     this.syncControlsUI();
     this.updateUI();
-    if (switchedToEnglish) this.speakVideoWelcome();
   },
 
   setRate(val) {
-    this.rate = parseFloat(val) || 1.0;
-    const speedSelect = document.getElementById('chat-voice-speed');
-    if (speedSelect) speedSelect.value = String(this.rate);
+    const parsed = parseFloat(val);
+    this.rate = Number.isFinite(parsed)
+      ? Math.max(0.65, Math.min(1.25, parsed))
+      : this.REFERENCE_VOICE_PROFILE.rate;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(StorageManager.KEYS.VOICE_RATE, String(this.rate));
+      }
+    } catch (e) { /* ignore */ }
+    this.syncControlsUI();
   },
 
   setState(newState) {
@@ -1420,7 +3145,11 @@ const VoiceAssistant = {
     const liveVoiceStatus = document.getElementById('chat-live-voice-status');
     const pauseToggleButtons = [
       document.getElementById('btn-voice-pause-toggle'),
-      document.getElementById('btn-studio-pause-toggle')
+      document.getElementById('btn-studio-pause-toggle'),
+      document.getElementById('btn-hero-pause')
+    ].filter(Boolean);
+    const stopButtons = [
+      document.getElementById('btn-hero-stop')
     ].filter(Boolean);
     const playAnswerButtons = [
       document.getElementById('btn-voice-play-last'),
@@ -1445,9 +3174,11 @@ const VoiceAssistant = {
         ? (isTe ? '▶ కొనసాగించు' : '▶ Resume')
         : (isTe ? '⏸ విరామం' : '⏸ Pause');
     });
-    const hasAnswer = Boolean(this.lastAnswerText || this.lastText);
+    stopButtons.forEach(button => {
+      button.disabled = this.state !== 'speaking' && this.state !== 'paused';
+    });
     playAnswerButtons.concat(replayAnswerButtons).forEach(button => {
-      button.disabled = !hasAnswer || this.state === 'processing';
+      button.disabled = this.state === 'processing';
     });
 
     if (this.state === 'listening') {
@@ -1544,7 +3275,13 @@ const VoiceAssistant = {
         badge.className = 'voice-status-pill status-ready';
         badge.textContent = isTe ? 'సిద్ధంగా ఉంది' : 'READY';
       }
-      if (lbl) lbl.textContent = isTe ? 'వాయిస్ అసిస్టెంట్: సిద్ధంగా ఉంది' : 'Voice Assistant: Ready';
+      const teVoice = isTe ? this.selectBestVoice('te') : null;
+      const idleTeLabel = teVoice
+        ? `వాయిస్: ${teVoice.name}`
+        : (this.getAvailableVoices().length > 0
+            ? 'ఫొనెటిక్ తెలుగు (సహజ తెలుగు వాయిస్ కోసం Edge లేదా Windows Telugu Voice ఉపయోగించండి)'
+            : 'వాయిస్ అసిస్టెంట్: సిద్ధంగా ఉంది');
+      if (lbl) lbl.textContent = isTe ? idleTeLabel : 'Voice Assistant: Ready';
       if (studioStatus) studioStatus.textContent = isTe ? 'వాయిస్ అసిస్టెంట్: సిద్ధంగా ఉంది' : 'Voice Assistant: Ready';
       if (studioPrompt) studioPrompt.textContent = isTe ? 'పై మైక్ నొక్కి మీ సందేహాన్ని మాట్లాడండి' : 'Tap the microphone orb above and speak your doubt';
 
@@ -1603,6 +3340,25 @@ const VoiceAssistant = {
 
     const speedSelect = document.getElementById('chat-voice-speed');
     if (speedSelect) speedSelect.value = String(this.rate);
+
+    const sylSpeedSelect = document.getElementById('syl-reader-speed');
+    if (sylSpeedSelect) sylSpeedSelect.value = String(this.rate);
+
+    const genderSelect = document.getElementById('chat-voice-gender');
+    if (genderSelect) genderSelect.value = this.voiceGender;
+
+    const sylGenderSelect = document.getElementById('syl-reader-gender');
+    if (sylGenderSelect) sylGenderSelect.value = this.voiceGender;
+
+    const btnHeroBoy = document.getElementById('btn-hero-voice-boy');
+    const btnHeroGirl = document.getElementById('btn-hero-voice-girl');
+    btnHeroBoy?.classList?.toggle('active', this.voiceGender === 'boy');
+    btnHeroGirl?.classList?.toggle('active', this.voiceGender !== 'boy');
+
+    const btnStudioBoy = document.getElementById('btn-studio-voice-boy');
+    const btnStudioGirl = document.getElementById('btn-studio-voice-girl');
+    btnStudioBoy?.classList?.toggle('active', this.voiceGender === 'boy');
+    btnStudioGirl?.classList?.toggle('active', this.voiceGender !== 'boy');
   },
 
   toggleWaves(active, isSpeaking) {
@@ -1627,18 +3383,91 @@ const VoiceAssistant = {
     this.lastError = errCode;
     const isTe = this.currentLanguage === 'te';
 
-    if (errCode === 'not-allowed' || errCode === 'permission-denied') {
+    if (errCode === 'not-allowed' || errCode === 'permission-denied' || errCode === 'service-not-allowed') {
+      const isFileOrInsecure = typeof window !== 'undefined' && (
+        window.location?.protocol === 'file:' ||
+        (window.isSecureContext === false && window.location?.hostname !== 'localhost' && window.location?.hostname !== '127.0.0.1')
+      );
+      if (isFileOrInsecure) {
+        this.hidePermissionAlert();
+        this.setState('idle');
+        if (typeof App !== 'undefined' && App.showToast) {
+          App.showToast(
+            isTe
+              ? "ఈ పేజీలో మైక్రోఫోన్ ఇన్‌పుట్ కోసం స్థానిక సర్వర్ (localhost/HTTPS) అవసరం. టైపింగ్ & AI వాయిస్ రీడింగ్ పూర్తిగా పనిచేస్తాయి!"
+              : "Voice mic requires localhost/HTTPS, while AI Tutor typing & Read Aloud are fully active!",
+            "🎙️"
+          );
+        }
+        return;
+      }
+
+      // Verify genuine microphone permission via getUserMedia before showing any lock warning
+      if (typeof navigator !== 'undefined' && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) { /* ignore */ }
+          this.micPermissionState = 'granted';
+          this.lastError = null;
+          this.hidePermissionAlert();
+
+          // Mic IS available & permitted: retry recognition once cleanly if first attempt failed
+          if (!this._retriedMicStart && errCode !== 'service-not-allowed' && this.recognition) {
+            this._retriedMicStart = true;
+            try {
+              this.recognition.start();
+              return;
+            } catch (retryErr) { /* fall through */ }
+          }
+
+          this.setState('idle');
+          if (typeof App !== 'undefined' && App.showToast) {
+            App.showToast(
+              isTe
+                ? "మైక్రోఫోన్ అందుబాటులో ఉంది, కానీ బ్రౌజర్ వాయిస్ డిక్టేషన్ సేవ అందుబాటులో లేదు. మీరు టైప్ చేసి అడగవచ్చు!"
+                : "Microphone is allowed, but browser cloud speech dictation is unavailable right now. Typing & AI Voice Reading work normally!",
+              "ℹ️"
+            );
+          }
+        }).catch((gumErr) => {
+          const deniedName = gumErr && (gumErr.name === 'NotAllowedError' || gumErr.name === 'PermissionDeniedError');
+          if (deniedName) {
+            this.micPermissionState = 'denied';
+            const msg = isTe
+              ? "మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. దయచేసి బ్రౌజర్ అడ్రస్ బార్ లోని మైక్రోఫోన్ / సెట్టింగ్స్ చిహ్నాన్ని క్లిక్ చేసి మైక్ అనుమతించండి."
+              : "Microphone permission is blocked. Click the site settings / microphone icon in your browser address bar to allow access.";
+            this.showPermissionAlert(msg, true, '🔒');
+          } else {
+            this.hidePermissionAlert();
+            this.setState('idle');
+            if (typeof App !== 'undefined' && App.showToast) {
+              App.showToast(isTe ? "డివైస్‌లో మైక్రోఫోన్ కనుగొనబడలేదు. దయచేసి టైప్ చేసి అడగండి!" : "No active microphone found. You can type your doubt anytime!", "🎙️");
+            }
+          }
+        });
+        return;
+      }
+
+      if (this.micPermissionState === 'granted') {
+        this.hidePermissionAlert();
+        this.setState('idle');
+        return;
+      }
+
       const msg = isTe
-        ? "మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. దయచేసి బ్రౌజర్ అడ్రస్ బార్ లోని లాక్ (🔒) చిహ్నాన్ని క్లిక్ చేసి మైక్ అనుమతించండి."
-        : "Microphone permission was denied. Please allow microphone access in your browser settings (click the 🔒 icon in the address bar).";
-      this.showPermissionAlert(msg, true);
+        ? "మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. దయచేసి బ్రౌజర్ సెట్టింగ్స్‌లో మైక్ అనుమతించండి."
+        : "Microphone permission was denied. Please allow microphone access in your browser settings.";
+      this.showPermissionAlert(msg, true, '🔒');
     } else if (errCode === 'no-speech') {
       if (typeof App !== 'undefined' && App.showToast) {
         App.showToast(isTe ? "మాటలు వినిపించలేదు. మైక్ దగ్గరగా మాట్లాడండి." : "No speech detected. Please speak closer to your microphone.", "🎙️");
       }
       this.setState('idle');
     } else if (errCode === 'audio-capture') {
-      this.showPermissionAlert(isTe ? "మీ డివైస్‌లో మైక్రోఫోన్ కనిపించలేదు. దయచేసి మైక్ కనెక్ట్ చేయండి." : "No microphone detected on your device. Please connect a microphone.", true);
+      this.hidePermissionAlert();
+      this.setState('idle');
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast(isTe ? "మీ డివైస్‌లో మైక్రోఫోన్ కనిపించలేదు. దయచేసి మైక్ కనెక్ట్ చేయండి." : "No microphone detected on your device. Please connect a microphone or type your question.", "🎙️");
+      }
     } else if (errCode === 'network') {
       if (typeof App !== 'undefined' && App.showToast) {
         App.showToast(isTe ? "నెట్‌వర్క్ సమస్య ఏర్పడింది. దయచేసి ఇంటర్నెట్ చెక్ చేయండి." : "Speech network error. Please verify your internet connection.", "⚠️");
@@ -1649,7 +3478,7 @@ const VoiceAssistant = {
     }
   },
 
-  showPermissionAlert(msg, isError) {
+  showPermissionAlert(msg, isError, iconSymbol) {
     if (typeof document === 'undefined') return;
     const banner = document.getElementById('voice-fallback-banner');
     const msgEl = document.getElementById('voice-fallback-msg');
@@ -1660,16 +3489,16 @@ const VoiceAssistant = {
       if (banner.classList) {
         if (isError) {
           banner.classList.add('is-error');
-          if (iconEl) iconEl.textContent = '🔒';
+          if (iconEl) iconEl.textContent = iconSymbol || '🔒';
         } else {
           banner.classList.remove('is-error');
-          if (iconEl) iconEl.textContent = 'ℹ️';
+          if (iconEl) iconEl.textContent = iconSymbol || 'ℹ️';
         }
       }
     }
-    this.setState('error');
+    this.setState(isError ? 'error' : 'idle');
     if (typeof App !== 'undefined' && App.showToast) {
-      App.showToast(msg, "⚠️");
+      App.showToast(msg, iconSymbol || (isError ? "⚠️" : "ℹ️"));
     }
   },
 
@@ -1684,7 +3513,10 @@ const VoiceAssistant = {
   hidePermissionAlert() {
     if (typeof document === 'undefined') return;
     const banner = document.getElementById('voice-fallback-banner');
-    if (banner) banner.style.display = 'none';
+    if (banner) {
+      banner.style.display = 'none';
+      if (banner.classList) banner.classList.remove('is-error');
+    }
     if (this.state === 'error') this.setState('idle');
   },
 
@@ -2106,8 +3938,8 @@ const ChatEngine = {
         {
           sender: 'teacher',
           text: isTe
-            ? `నమస్కారం! నేను మీ AI రోబోట్ గురువును. తరగతి ${grade} (AP SCERT & CBSE) లో మీకు మ్యాథ్స్, సైన్స్, సోషల్, తెలుగు లేదా ఇంగ్లీష్‌లలో ఏ ప్రశ్న ఉన్నా అడగండి. 9 దశల్లో సులభంగా అర్థమయ్యేలా వివరిస్తాను!`
-            : `Hello! I am your AI Robot Tutor. I am here to help you master Class ${grade} (AP State Board & CBSE). Ask me any doubt in Mathematics, Science, Social Studies, English, or Telugu, and I'll explain step-by-step with real-life examples!`,
+            ? `నమస్కారం! నేను మీ కృత్రిమ మేధ రోబోట్ గురువును. ${grade}వ తరగతి పాఠ్యపుస్తకాలలోని గణితం, సైన్స్, సాంఘిక శాస్త్రం, తెలుగు లేదా ఆంగ్లంలో మీకు ఏ సందేహం ఉన్నా అడగండి. తొమ్మిది దశల్లో సులభంగా అర్థమయ్యేలా వివరిస్తాను!`
+            : `Hello! I am your AI Robot Tutor. I am here to help you master Class ${grade} (AP State Board - SCERT). Ask me any doubt in your AP SCERT subjects, and I'll explain step-by-step with real-life examples!`,
           isDemo: true,
           source: 'default'
         }
@@ -2217,6 +4049,7 @@ const ChatEngine = {
     msgs.forEach((msg, idx) => {
       const row = document.createElement('div');
       row.className = `chat-bubble-row ${msg.sender}`;
+      row.dataset.msgIdx = String(idx);
 
       const avatar = document.createElement('div');
       avatar.className = `chat-avatar-icon ${msg.sender}`;
@@ -2283,8 +4116,11 @@ const ChatEngine = {
             <button type="button" class="action-pill-btn" onclick="ChatEngine.regenerateAnswer(${idx})">
               🔄 Regenerate
             </button>
-            <button type="button" class="action-pill-btn" onclick="VoiceAssistant.toggleSpeakMessageIndex(${idx})">
+            <button type="button" class="action-pill-btn btn-chat-listen" onclick="VoiceAssistant.toggleSpeakMessageIndex(${idx})">
               ${(VoiceAssistant.isSpeaking && VoiceAssistant.activeSpeakingMessageId === idx) ? '⏹ Stop' : '🔊 Listen'}
+            </button>
+            <button type="button" class="action-pill-btn btn-chat-step" onclick="VoiceAssistant.startStepByStepMessageIndex(${idx})">
+              👣 Step-by-Step
             </button>
           </div>
         `;
@@ -2320,12 +4156,16 @@ const ChatEngine = {
         html += `<li>${escapeHtml(trimmed.substring(2))}</li>`;
       } else if (/^[0-9]+\.\s/.test(trimmed)) {
         if (inList) { html += '</ul>'; inList = false; }
-        html += `
-          <div class="chat-pedagogy-block">
-            <div class="chat-pedagogy-title">${escapeHtml(trimmed.split(':')[0] || 'Key Step')}</div>
-            <div>${escapeHtml(trimmed.split(':').slice(1).join(':') || trimmed)}</div>
-          </div>
-        `;
+        const colonIdx = trimmed.indexOf(':');
+        if (colonIdx !== -1 && colonIdx < 60) {
+          const headingPart = trimmed.slice(0, colonIdx).trim();
+          const bodyPart = trimmed.slice(colonIdx + 1).trim();
+          html += bodyPart
+            ? `<div class="chat-pedagogy-block"><div class="chat-pedagogy-title">${escapeHtml(headingPart)}</div><div>${escapeHtml(bodyPart)}</div></div>`
+            : `<div class="chat-pedagogy-block"><div class="chat-pedagogy-title">${escapeHtml(headingPart)}</div></div>`;
+        } else {
+          html += `<p class="chat-numbered-item" style="margin-bottom: 0.4rem;">${escapeHtml(trimmed)}</p>`;
+        }
       } else {
         if (inList) { html += '</ul>'; inList = false; }
         html += `<p style="margin-bottom: 0.4rem;">${escapeHtml(trimmed)}</p>`;
@@ -2419,9 +4259,10 @@ const ChatEngine = {
       source: 'local'
     });
 
+    const latestMsgIdx = this.activeSession.messages.length - 1;
     this.saveCurrentSession();
     this.renderActiveMessages();
-    VoiceAssistant.onTutorResponse(replyText);
+    VoiceAssistant.onTutorResponse(replyText, latestMsgIdx);
     StorageManager.addRecent(query, "AI Chat", `${subject} Doubt Solved`);
     App.renderDashboardData();
   },
@@ -2516,7 +4357,11 @@ const ChatEngine = {
         : `Suggested Questions for Class ${grade} ${sub}:`;
     }
 
-    container.innerHTML = list.map(c => `
+    const sentenceChip = isTe
+      ? "📖 ఈ పాఠంలోని ప్రతి వాక్యాన్ని ఒక్కొక్కటిగా చదివి సులభంగా వివరించండి"
+      : "📖 Read each sentence of this lesson one by one and explain simply";
+
+    container.innerHTML = [sentenceChip, ...list].map(c => `
       <button type="button" class="suggested-chip" onclick="ChatEngine.askSuggestedQuestion('${escapeQuotes(c)}')">
         ${c}
       </button>
@@ -3276,25 +5121,108 @@ const QuizEngine = {
   }
 };
 
+function explainLessonSentenceBySentence(query, grade, lang, subject) {
+  const isTe = lang === 'te';
+  // Check if user pasted a multi-sentence passage after a colon or directly
+  const cleaned = String(query || '')
+    .replace(/^(read each sentence.*?:|explain sentence by sentence.*?:|ప్రతి వాక్యాన్ని.*?:)/i, '')
+    .trim();
+  const pastedSentences = VoiceAssistant.splitCombinedSentences(cleaned)
+    .map(s => s.trim())
+    .filter(s => s.length > 10 && !/read each sentence|one by one|explain simply|ప్రతి వాక్యాన్ని|ఒక్కొక్కటిగా/i.test(s));
+
+  let pairs = [];
+  if (pastedSentences.length >= 2) {
+    pairs = pastedSentences.slice(0, 6).map((s, idx) => ({
+      s,
+      exp: isTe
+        ? `సులభంగా చెప్పాలంటే, ${idx + 1}వ వాక్యం చెబుతున్న ముఖ్యమైన విషయం ఏమిటంటే — ${s.replace(/[.!?।]$/, '')} అని అర్థం.`
+        : `In simple words, sentence ${idx + 1} means that ${s.charAt(0).toLowerCase() + s.slice(1).replace(/[.!?]$/, '')}, helping us understand the main idea step by step.`
+    }));
+  } else {
+    // Provide a tailored class & subject mini-lesson explained sentence by sentence
+    pairs = isTe
+      ? [
+          {
+            s: `మొక్కల ఆకులు సూర్యకాంతి సహాయంతో తమ ఆహారాన్ని స్వయంగా తయారు చేసుకుంటాయి.`,
+            exp: `ఆకుపచ్చని ఆకు ఒక చిన్న వంటగదిలా పనిచేసి మొక్కకు శక్తినిచ్చే ఆహారాన్ని వండుతుంది.`
+          },
+          {
+            s: `వేర్లు నేలలోని నీటిని పీల్చుకుని కాండం ద్వారా ఆకులకు అందిస్తాయి.`,
+            exp: `మనం స్ట్రాతో నీరు తాగినట్లుగా, మొక్క వేర్లు మట్టిలోని నీటిని పైకి లాగుతాయి.`
+          },
+          {
+            s: `ఆహారం తయారు చేసేటప్పుడు మొక్కలు మన శ్వాసకు అవసరమైన ఆక్సిజన్‌ను విడుదల చేస్తాయి.`,
+            exp: `అందుకే చెట్లు పెంచడం వల్ల మనకు స్వచ్ఛమైన గాలి మరియు ఆరోగ్యం లభిస్తాయి.`
+          }
+        ]
+      : [
+          {
+            s: `Green leaves use sunlight to prepare food for the plant.`,
+            exp: `Think of every green leaf like a tiny solar-powered kitchen cooking meals for the plant.`
+          },
+          {
+            s: `Roots absorb water from the soil and send it up through the stem.`,
+            exp: `Just like a drinking straw pulls water upward, roots carry water to the leaves.`
+          },
+          {
+            s: `While making food, plants release fresh oxygen into the air.`,
+            exp: `That is why growing trees keeps the air fresh and healthy for all living beings.`
+          }
+        ];
+  }
+
+  const header = isTe
+    ? `నమస్కారం! ${grade}వ తరగతి పాఠాన్ని వాక్యం వారీగా చదివి సులభంగా వివరిస్తున్నాను:`
+    : `Hello! Let us read this Class ${grade} ${subject} lesson one sentence at a time and understand each part simply:`;
+
+  const body = pairs
+    .map((p, i) =>
+      isTe
+        ? `వాక్యం ${i + 1}: ${p.s}\nసులభ వివరణ ${i + 1}: ${p.exp}`
+        : `Sentence ${i + 1}: ${p.s}\nSimple Explanation ${i + 1}: ${p.exp}`
+    )
+    .join('\n\n');
+
+  const footer = isTe
+    ? `మీరు మరేదైనా పాఠం పేరాను ఇక్కడ పేస్ట్ చేస్తే దానిని కూడా వాక్యం వారీగా చదివి వివరిస్తాను!`
+    : `Paste any paragraph from your textbook here anytime, and I will read and explain it sentence by sentence!`;
+
+  return `${header}\n\n${body}\n\n${footer}`;
+}
+
 function generateLocalOfflinePedagogicalAnswer(query, grade, lang, subject = "Mathematics") {
   const isTe = lang === 'te';
   const qLower = query.toLowerCase();
 
+  if (
+    qLower.includes("each sentence") ||
+    qLower.includes("sentence by sentence") ||
+    qLower.includes("step by step") ||
+    qLower.includes("step-by-step") ||
+    qLower.includes("one by one") ||
+    qLower.includes("ప్రతి వాక్యాన్ని") ||
+    qLower.includes("దశలవారీగా") ||
+    qLower.includes("ఒక్కొక్కటిగా")
+  ) {
+    return explainLessonSentenceBySentence(query, grade, lang, subject);
+  }
+
   // Science: Photosynthesis
   if (qLower.includes("photosynthesis") || qLower.includes("కిరణజన్య")) {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} సైన్స్: కిరణజన్య సంయోగక్రియ (Photosynthesis) వివరణ:
+      ? `నమస్కారం! ${grade}వ తరగతి సైన్స్: కిరణజన్య సంయోగక్రియ వివరణ:
 
-1. భావన (Concept):
+1. భావన:
 మొక్కలు తమ ఆహారాన్ని తామే స్వయంగా తయారుచేసుకునే అద్భుతమైన సహజ ప్రక్రియే కిరణజన్య సంయోగక్రియ.
 
-2. నిజ జీవిత ఉదాహరణ (Real-Life Analogy):
-ఆకు ఒక చిన్న వంటగది లాంటిది. సూర్యుని ఎండ స్టవ్ మంటలా, నేలలోని నీరు, గాలిలోని కార్బన్ డయాక్సైడ్ పదార్థాల్లా పనిచేస్తాయి.
+2. నిజ జీవిత ఉదాహరణ:
+ఆకు ఒక చిన్న వంటగది లాంటిది. సూర్యుని ఎండ పొయ్యి మంటలా, నేలలోని నీరు మరియు గాలిలోని కార్బన్ డయాక్సైడ్ వంట పదార్థాల్లా పనిచేస్తాయి.
 
-3. రసాయన సూత్రం (Chemical Equation):
-6CO₂ + 6H₂O + సూర్యకాంతి → C₆H₁₂O₆ (గ్లూకోజ్) + 6O₂ (ఆక్సిజన్).
+3. ప్రక్రియ ఫలితం:
+సూర్యకాంతి సమక్షంలో నీరు మరియు కార్బన్ డయాక్సైడ్ కలిసి గ్లూకోజ్ అనే ఆహారం మరియు ఆక్సిజన్ వాయువు తయారవుతాయి.
 
-4. అవగాహన ప్రశ్న (Check):
+4. అవగాహన ప్రశ్న:
 మొక్కలు మన శ్వాస కోసం విడుదల చేసే అత్యంత ముఖ్యమైన వాయువు ఏది?`
       : `Hello! Here is Photosynthesis explained step-by-step for Class ${grade}:
 
@@ -3313,46 +5241,114 @@ What essential gas do plants release during photosynthesis for humans to breathe
 
   if (subject === "Physics" || /\bphysics\b|\bgravity\b|\bforce\b|\bmotion\b|\brefraction\b|\breflection\b|\bspeed\b/.test(qLower)) {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} భౌతిక శాస్త్రం: "${query}" ను సులభంగా చూద్దాం.\n\n1. భావన: భౌతిక శాస్త్రం చలనం, బలాలు, కాంతి మరియు శక్తి ఎలా పనిచేస్తాయో వివరిస్తుంది.\n2. ఉదాహరణ: సైకిల్ తొక్కేటప్పుడు పెడల్ బలం చక్రాలను కదిలిస్తుంది; బ్రేకులు రాపిడి వల్ల సైకిల్‌ను నెమ్మదింపజేస్తాయి.\n3. ఆలోచించండి: వాలుపై వస్తువు మరింత వేగంగా ఎందుకు కదులుతుంది? గురుత్వాకర్షణ దానిని కిందికి లాగుతుంది.\n4. మీరు ప్రయత్నించండి: మీ చుట్టూ కనిపించే ఒక బలాన్ని గుర్తించగలరా?`
-      : `Hello! Let’s explore Class ${grade} Physics: “${query}”.\n\n1. The idea: Physics helps explain motion, forces, light, and energy.\n2. Everyday example: Pedalling pushes a bicycle forward. When you brake, friction between the brake pads and wheel slows it down.\n3. Think about it: Why does a ball roll faster down a slope? Gravity pulls it downhill.\n4. Your turn: Can you spot another force at work around you?`;
+      ? `నమస్కారం! ${grade}వ తరగతి భౌతిక శాస్త్రం లోని "${query}" గురించి సులభంగా తెలుసుకుందాం.
+
+1. భావన:
+భౌతిక శాస్త్రం చలనం, బలాలు, కాంతి మరియు శక్తి ఎలా పనిచేస్తాయో వివరిస్తుంది.
+
+2. నిజ జీవిత ఉదాహరణ:
+సైకిల్ తొక్కేటప్పుడు పాదాల బలం చక్రాలను కదిలిస్తుంది; బ్రేకులు వేసినప్పుడు ఘర్షణ బలం సైకిల్‌ను ఆపుతుంది.
+
+3. ఆలోచించండి:
+వాలుపై బంతి మరింత వేగంగా ఎందుకు దొర్లుతుంది? గురుత్వాకర్షణ బలం దానిని కిందికి లాగుతుంది.
+
+4. మీరు ప్రయత్నించండి:
+మీ చుట్టూ కనిపించే మరొక బలాన్ని గుర్తించగలరా?`
+      : `Hello! Let’s explore Class ${grade} Physics: “${query}”.
+
+1. The idea: Physics helps explain motion, forces, light, and energy.
+2. Everyday example: Pedalling pushes a bicycle forward. When you brake, friction between the brake pads and wheel slows it down.
+3. Think about it: Why does a ball roll faster down a slope? Gravity pulls it downhill.
+4. Your turn: Can you spot another force at work around you?`;
   }
 
   if (subject === "Chemistry" || /\bchemistry\b|\batom\b|\bmolecule\b|\bmixture\b|\bchemical reaction\b/.test(qLower)) {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} రసాయన శాస్త్రం: "${query}" గురించి చూద్దాం.\n\n1. భావన: రసాయన శాస్త్రం పదార్థాలు దేనితో తయారయ్యాయి, అవి ఎలా మారతాయి అనే విషయాలను అధ్యయనం చేస్తుంది.\n2. ఉదాహరణ: నీటిలో చక్కెర కలిపితే అది కరిగి మిశ్రమం ఏర్పడుతుంది. చక్కెరను వడకట్టి వేరు చేయలేం, కానీ నీటిని ఆవిరి చేస్తే చక్కెర మిగులుతుంది.\n3. గుర్తుంచుకోండి: కొత్త పదార్థం ఏర్పడితే అది రసాయన మార్పు కావచ్చు.\n4. మీరు ప్రయత్నించండి: ఉప్పునీటిని ఉప్పు, నీరుగా ఎలా వేరు చేస్తారు?`
-      : `Hello! Let’s explore Class ${grade} Chemistry: “${query}”.\n\n1. The idea: Chemistry studies what materials are made of and how they change.\n2. Everyday example: When sugar dissolves in water, it forms a mixture. You can’t filter the sugar out, but evaporating the water leaves the sugar behind.\n3. Remember: A chemical change can make a new substance; melting ice is only a change of state.\n4. Your turn: How might you separate salt from salt water?`;
+      ? `నమస్కారం! ${grade}వ తరగతి రసాయన శాస్త్రం లోని "${query}" గురించి చూద్దాం.
+
+1. భావన:
+రసాయన శాస్త్రం పదార్థాలు దేనితో తయారయ్యాయి, అవి ఎలా మారతాయి అనే విషయాలను వివరిస్తుంది.
+
+2. నిజ జీవిత ఉదాహరణ:
+నీటిలో చక్కెర కలిపితే అది కరిగి మిశ్రమం అవుతుంది. నీటిని ఆవిరి చేస్తే చక్కెరను తిరిగి వేరు చేయవచ్చు.
+
+3. గుర్తుంచుకోండి:
+కొత్త పదార్థం ఏర్పడితే అది రసాయన మార్పు; మంచు కరగడం కేవలం భౌతిక మార్పు మాత్రమే.
+
+4. మీరు ప్రయత్నించండి:
+ఉప్పునీటి నుంచి ఉప్పును ఎలా వేరు చేస్తారు?`
+      : `Hello! Let’s explore Class ${grade} Chemistry: “${query}”.
+
+1. The idea: Chemistry studies what materials are made of and how they change.
+2. Everyday example: When sugar dissolves in water, it forms a mixture. You can’t filter the sugar out, but evaporating the water leaves the sugar behind.
+3. Remember: A chemical change can make a new substance; melting ice is only a change of state.
+4. Your turn: How might you separate salt from salt water?`;
   }
 
   if (subject === "Biology" || /\bbiology\b|\bhabitat\b|\bcell\b|\borgan\b|\bfood chain\b/.test(qLower)) {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} జీవ శాస్త్రం: "${query}" ను అర్థం చేసుకుందాం.\n\n1. భావన: జీవ శాస్త్రం మొక్కలు, జంతువులు మరియు ఇతర జీవుల గురించి చెబుతుంది.\n2. ఉదాహరణ: మొక్క వేర్లు నీటిని పీల్చుకుంటాయి, ఆకులు సూర్యకాంతితో ఆహారాన్ని తయారు చేస్తాయి. ఇది ఒక చిన్న ప్రకృతి వంటగది లాంటిది.\n3. నివాస స్థలం: జీవులు ఆహారం, నీరు మరియు ఆశ్రయం పొందే చోటును ఆవాసం అంటారు.\n4. మీరు ప్రయత్నించండి: చెరువు ఆవాసంలో కనిపించే రెండు జీవులను చెప్పగలరా?`
-      : `Hello! Let’s explore Class ${grade} Biology: “${query}”.\n\n1. The idea: Biology is the study of living things, including plants, animals, and tiny organisms.\n2. Everyday example: A plant’s roots take in water, and its leaves use sunlight to make food—a little like a nature-powered kitchen.\n3. Habitat: A habitat is the place where a living thing finds food, water, and shelter.\n4. Your turn: Can you name two living things that might share a pond habitat?`;
+      ? `నమస్కారం! ${grade}వ తరగతి జీవ శాస్త్రం లోని "${query}" ను అర్థం చేసుకుందాం.
+
+1. భావన:
+జీవ శాస్త్రం మొక్కలు, జంతువులు మరియు ఇతర జీవుల గురించి వివరిస్తుంది.
+
+2. నిజ జీవిత ఉదాహరణ:
+మొక్క వేర్లు నీటిని పీల్చుకుంటాయి, ఆకులు సూర్యకాంతితో ఆహారాన్ని తయారు చేస్తాయి. ఇది ఒక చిన్న ప్రకృతి వంటగది లాంటిది.
+
+3. నివాస స్థలం:
+జీవులు ఆహారం, నీరు మరియు ఆశ్రయం పొందే చోటును ఆవాసం అంటారు.
+
+4. మీరు ప్రయత్నించండి:
+చెరువు ఆవాసంలో కనిపించే రెండు జీవుల పేర్లు చెప్పగలరా?`
+      : `Hello! Let’s explore Class ${grade} Biology: “${query}”.
+
+1. The idea: Biology is the study of living things, including plants, animals, and tiny organisms.
+2. Everyday example: A plant’s roots take in water, and its leaves use sunlight to make food—a little like a nature-powered kitchen.
+3. Habitat: A habitat is the place where a living thing finds food, water, and shelter.
+4. Your turn: Can you name two living things that might share a pond habitat?`;
   }
 
   if (subject === "Computer Science" || /\bcomputer science\b|\balgorithm\b|\bprogramming\b|\bpassword\b|\bloop\b/.test(qLower)) {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} కంప్యూటర్ సైన్స్: "${query}" గురించి చూద్దాం.\n\n1. భావన: కంప్యూటర్ సైన్స్ సమాచారాన్ని క్రమబద్ధం చేసి సమస్యలను దశలవారీగా పరిష్కరించడంలో సహాయపడుతుంది.\n2. ఉదాహరణ: టీ తయారీకి నీటిని మరిగించడం, టీ పొడి వేయడం, పాలు కలపడం అనే క్రమం ఒక అల్గారిథమ్‌లా ఉంటుంది.\n3. ఆన్‌లైన్ భద్రత: పాస్‌వర్డ్‌ను రహస్యంగా ఉంచండి; పేరు లేదా పుట్టిన తేదీ వంటి సులభమైన వివరాలను వాడవద్దు.\n4. మీరు ప్రయత్నించండి: పాఠశాలకు సిద్ధం కావడానికి మూడు క్రమబద్ధమైన దశలు చెప్పగలరా?`
-      : `Hello! Let’s explore Class ${grade} Computer Science: “${query}”.\n\n1. The idea: Computer science helps us organize information and solve problems with clear steps.\n2. Everyday example: A tea recipe—boil water, add tea, then add milk—is an algorithm because it gives instructions in order.\n3. Stay safe: Keep passwords private and avoid easy clues such as your name or birthday.\n4. Your turn: Can you write three ordered steps for getting ready for school?`;
+      ? `నమస్కారం! ${grade}వ తరగతి కంప్యూటర్ విజ్ఞానం లోని "${query}" గురించి చూద్దాం.
+
+1. భావన:
+సమాచారాన్ని క్రమపద్ధతిలో అమర్చి సమస్యలను దశలవారీగా పరిష్కరించే విధానాన్ని ఇది నేర్పుతుంది.
+
+2. నిజ జీవిత ఉదాహరణ:
+టీ తయారు చేసేటప్పుడు నీరు మరిగించడం, టీ పొడి వేయడం, పాలు కలపడం అనే క్రమం ఒక స్పష్టమైన దశల సూచిలా ఉంటుంది.
+
+3. ఆన్‌లైన్ భద్రత:
+రహస్య సంకేతాలను ఎవరితోనూ పంచుకోకూడదు.
+
+4. మీరు ప్రయత్నించండి:
+పాఠశాలకు సిద్ధం కావడానికి మూడు క్రమబద్ధమైన దశలు చెప్పగలరా?`
+      : `Hello! Let’s explore Class ${grade} Computer Science: “${query}”.
+
+1. The idea: Computer science helps us organize information and solve problems with clear steps.
+2. Everyday example: A tea recipe—boil water, add tea, then add milk—is an algorithm because it gives instructions in order.
+3. Stay safe: Keep passwords private and avoid easy clues such as your name or birthday.
+4. Your turn: Can you write three ordered steps for getting ready for school?`;
   }
 
   // Mathematics: Pythagoras Theorem
   if (qLower.includes("pythagoras") || qLower.includes("పైథాగరస్") || qLower.includes("triangle")) {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} గణితం: పైథాగరస్ సిద్ధాంతం (Pythagoras Theorem):
+      ? `నమస్కారం! ${grade}వ తరగతి గణితం: పైథాగరస్ సిద్ధాంతం వివరణ:
 
-1. భావన (Concept):
-లంబకోణ త్రిభుజంలో (90°), లంబకోణానికి ఎదురుగా ఉండే అతిపెద్ద భుజాన్ని 'కర్ణం' (Hypotenuse) అంటారు.
+1. భావన:
+లంబకోణ త్రిభుజంలో తొంభై డిగ్రీల కోణానికి ఎదురుగా ఉండే అతిపెద్ద భుజాన్ని కర్ణం అంటారు.
 
-2. సూత్రం (Formula):
-కర్ణం² = భుజం² + భుజం² (a² + b² = c²).
+2. సూత్రం:
+కర్ణం వర్గం, మిగిలిన రెండు భుజాల వర్గాల మొత్తానికి సమానం.
 
-3. ఉదాహరణ లెక్క (Step-by-Step):
-భుజాలు 3 cm, 4 cm అయితే:
-3² + 4² = 9 + 16 = 25.
-కర్ణం c = √25 = 5 cm!
+3. ఉదాహరణ లెక్క:
+భుజాలు 3 సెం.మీ., 4 సెం.మీ. అయితే:
+9 + 16 = 25.
+25 యొక్క వర్గమూలం 5 సెం.మీ. కాబట్టి కర్ణం పొడవు 5 సెం.మీ. అవుతుంది!
 
 4. చిన్న ప్రశ్న:
-భుజాలు 6 cm మరియు 8 cm అయితే కర్ణం పొడవు ఎంత?`
+భుజాలు 6 సెం.మీ. మరియు 8 సెం.మీ. అయితే కర్ణం పొడవు ఎంత?`
       : `Hello! Here is the Pythagorean Theorem for Class ${grade}:
 
 1. The Concept:
@@ -3373,20 +5369,20 @@ If legs are 6 cm and 8 cm, what is the hypotenuse?`;
   // Telugu Grammar & Poetry
   if (qLower.includes("సంధి") || qLower.includes("వ్యాకరణం") || qLower.includes("పద్యం") || qLower.includes("ఛందస్సు") || subject === "Telugu") {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} తెలుగు పాఠం / వ్యాకరణం:
+      ? `నమస్కారం! ${grade}వ తరగతి తెలుగు పాఠం మరియు వ్యాకరణం:
 
-1. ప్రాథమిక భావన (Concept):
+1. ప్రాథమిక భావన:
 భాషను తప్పులు లేకుండా మాట్లాడటానికి మరియు రాయడానికి తోడ్పడేదే వ్యాకరణం.
-ఉదాహరణకు సవర్ణదీర్ఘ సంధి: అ, ఇ, ఉ, ఋ లకు అవే అచ్చులు పరమైనప్పుడు వాని దీర్ఘము ఏకాదేశమగును.
+ఉదాహరణకు సవర్ణదీర్ఘ సంధి: అ, ఇ, ఉ, ఋ లకు అవే అచ్చులు కలిసినప్పుడు వాని దీర్ఘం వస్తుంది.
 
-2. ఉదాహరణ (Example):
-రామ + ఆలయము = రామాలయము (అ + ఆ = ఆ).
-భాను + ఉదయము = భానూదయము (ఉ + ఉ = ఊ).
+2. ఉదాహరణలు:
+రామ + ఆలయము = రామాలయము.
+భాను + ఉదయము = భానూదయము.
 
-3. పరీక్షల సూత్రం (Rule):
+3. పరీక్షల సూత్రం:
 సవర్ణ అచ్చులు కలిసినప్పుడు ఎల్లప్పుడూ దీర్ఘ రూపం వస్తుంది.
 
-4. మీకోసం ప్రశ్న (Check):
+4. మీకోసం ప్రశ్న:
 'దేవాలయం' మరియు 'రవీంద్రుడు' అనే పదాలను విడదీసి సంధి పేరు చెప్పండి!`
       : `Hello! Here is the Class ${grade} Telugu Grammar & Literature explanation:
 
@@ -3404,24 +5400,24 @@ Can you split the word 'Devari' (Deva + Ari) and identify the sandhi rule?`;
   // Social Studies: Constitution / History / Geography
   if (qLower.includes("రాజ్యాంగం") || qLower.includes("హక్కులు") || qLower.includes("constitution") || qLower.includes("rights") || qLower.includes("earth") || subject === "Social Studies") {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} సాంఘిక శాస్త్రం (Social Studies) వివరణ:
+      ? `నమస్కారం! ${grade}వ తరగతి సాంఘిక శాస్త్రం వివరణ:
 
-1. భావన (Concept):
+1. భావన:
 మన భారత రాజ్యాంగం పౌరులందరికీ స్వేచ్ఛ, సమానత్వం మరియు న్యాయాన్ని ప్రసాదిస్తుంది.
 
-2. ప్రాథమిక హక్కులు (Fundamental Rights):
-- సమానత్వపు హక్కు (Right to Equality)
-- స్వాతంత్ర్యపు హక్కు (Right to Freedom)
+2. ప్రాథమిక హక్కులు:
+- సమానత్వపు హక్కు
+- స్వాతంత్ర్యపు హక్కు
 - దోపిడీని నివారించే హక్కు
 - మత స్వాతంత్ర్యపు హక్కు
 - విద్యా, సాంస్కృతిక హక్కులు
 - రాజ్యాంగ పరిహారపు హక్కు
 
 3. నిజజీవితంలో ప్రాముఖ్యత:
-ఈ హక్కుల వల్లే భారతదేశంలో ప్రతి విద్యార్థికి బడికి వెళ్లి ఉచితంగా చదువుకునే హక్కు (RTE) లభించింది.
+ఈ హక్కుల వల్లే భారతదేశంలో ప్రతి విద్యార్థికి బడికి వెళ్లి ఉచితంగా చదువుకునే హక్కు లభించింది.
 
 4. మీకోసం ప్రశ్న:
-భారత రాజ్యాంగ నిర్మాతగా ఎవరిని గౌరవిస్తాము? (డాక్టర్ బి.ఆర్. అంబేద్కర్).`
+భారత రాజ్యాంగ నిర్మాతగా ఎవరిని గౌరవిస్తాము?`
       : `Hello! Here is the Class ${grade} Social Studies explanation on "${query}":
 
 1. The Concept:
@@ -3445,20 +5441,20 @@ Who is revered as the Chief Architect of the Indian Constitution?`;
   // English Grammar & Writing
   if (qLower.includes("grammar") || qLower.includes("voice") || qLower.includes("speech") || qLower.includes("noun") || qLower.includes("verb") || subject === "English") {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} ఆంగ్ల భాష (English Grammar) వివరణ:
+      ? `నమస్కారం! ${grade}వ తరగతి ఆంగ్ల భాషా వ్యాకరణ వివరణ:
 
-1. ప్రాథమిక భావన (Concept):
-భాషలో వాక్య నిర్మాణం మరియు సరైన టెన్సెస్ (Tenses) వాడకం వల్ల భావవ్యక్తీకరణ స్పష్టంగా ఉంటుంది.
+1. ప్రాథమిక భావన:
+భాషలో వాక్య నిర్మాణం మరియు సరైన కాలాల వాడకం వల్ల మన భావాలను స్పష్టంగా తెలియజేయవచ్చు.
 
-2. నియమాలు & ఉదాహరణ:
-- Active Voice: "Priya writes a neat essay." (Subject executes action)
-- Passive Voice: "A neat essay is written by Priya." (Object receives action)
+2. నియమాలు మరియు ఉదాహరణ:
+- కర్త ప్రధాన వాక్యం: కర్త పనిని నేరుగా చేసినప్పుడు ఉపయోగిస్తారు. ఉదాహరణకు "రాము ఒక మంచి వ్యాసం రాశాడు."
+- కర్మ ప్రధాన వాక్యం: జరిగిన పనికి ప్రాధాన్యత ఇచ్చినప్పుడు ఉపయోగిస్తారు. ఉదాహరణకు "రాముచే ఒక మంచి వ్యాసం రాయబడింది."
 
 3. పరీక్ష చిట్కా:
-Subject-Verb Agreement నిబంధనలు: ఏకవచన కర్తకు (He/She/Priya) క్రియకు 's' లేదా 'es' చేరాలి (Priya solves, not Priya solve).
+ఏకవచన కర్తకు తగిన ఏకవచన క్రియను, బహువచన కర్తకు బహువచన క్రియను జాగ్రత్తగా ఎంచుకోవాలి.
 
 4. మీకోసం ప్రశ్న:
-"The boy plays cricket" అనే వాక్యాన్ని పాసివ్ వాయిస్‌లోకి మార్చండి!`
+కర్త ప్రధాన వాక్యాన్ని కర్మ ప్రధాన వాక్యంగా ఎలా మారుస్తామో ఒక ఉదాహరణ చెప్పండి!`
       : `Hello! Here is Class ${grade} English Language & Grammar breakdown on "${query}":
 
 1. The Concept:
@@ -3478,22 +5474,22 @@ Convert this active sentence to passive voice: "Ravi solved the difficult math p
   // Mathematics General Fallback
   if (subject === "Mathematics") {
     return isTe
-      ? `నమస్కారం! తరగతి ${grade} గణితం (Mathematics): "${query}" పై దశలవారీ వివరణ:
+      ? `నమస్కారం! ${grade}వ తరగతి గణితంలోని "${query}" పై దశలవారీ వివరణ:
 
-1. భావన (Mathematical Logic):
+1. భావన:
 గణితంలో ప్రతి సమస్యకు ఒక స్పష్టమైన తార్కిక ఆధారం మరియు దశలవారీ ప్రక్రియ ఉంటుంది.
 
-2. దశలవారీ పరిష్కారం (Step-by-Step):
-- దశ 1: ఇచ్చిన విలువలను (Given Data) గుర్తించండి.
-- దశ 2: సంబంధిత పాఠ్యపుస్తక సూత్రాన్ని (Formula) ఎంచుకోండి.
-- దశ 3: విలువలను ప్రతిక్షేపించి క్రమపద్ధతిలో సాధించండి.
-- దశ 4: ఫలితాన్ని యూనిట్లతో (Units) స్పష్టంగా రాయండి.
+2. దశలవారీ పరిష్కారం:
+- దశ 1: ప్రశ్నలో ఇచ్చిన విలువలను గుర్తించండి.
+- దశ 2: సంబంధిత పాఠ్యపుస్తక సూత్రాన్ని ఎంచుకోండి.
+- దశ 3: విలువలను సరిగ్గా రాసి క్రమపద్ధతిలో సాధించండి.
+- దశ 4: ఫలితాన్ని తగిన ప్రమాణాలతో స్పష్టంగా రాయండి.
 
 3. పరీక్ష సూత్రం:
-సూత్రాలు + దశలవారీ అభ్యాసం = పబ్లిక్ పరీక్షలలో 100/100 మార్కులు!
+సూత్రాల అవగాహన మరియు దశలవారీ అభ్యాసం వల్ల పరీక్షల్లో పూర్తి మార్కులు సాధించవచ్చు!
 
 4. చిన్న ప్రశ్న:
-ఈ గణిత కాన్సెప్ట్‌పై ఒక నిర్దిష్ట లెక్కను సాధించి చూద్దామా?`
+ఈ గణిత అంశంపై ఒక నిర్దిష్ట లెక్కను సాధించి చూద్దామా?`
       : `Hello! Here is the Class ${grade} Mathematics breakdown for "${query}":
 
 1. Core Concept:
@@ -3514,22 +5510,22 @@ Would you like to solve a numerical practice problem together on this topic?`;
 
   // Default Adaptive Response
   return isTe
-    ? `నమస్కారం! తరగతి ${grade} (AP SCERT సిలబస్) లో "${query}" గురించి సరళమైన వివరణ:
+    ? `నమస్కారం! ${grade}వ తరగతి సిలబస్ లోని "${query}" గురించి సరళమైన వివరణ:
 
-1. ప్రాథమిక కాన్సెప్ట్ (Concept):
+1. ప్రాథమిక భావన:
 ఈ పాఠం ప్రాథమిక నియమాలను రోజూ ఇంట్లో చూసే వస్తువులతో సులభంగా అనుసంధానించి నేర్చుకోవచ్చు.
 
-2. దశలవారీగా (Step-by-Step):
+2. దశలవారీ విధానం:
 - దశ 1: ప్రశ్నను శ్రద్ధగా చదివి ముఖ్యాంశాలు గుర్తించడం.
 - దశ 2: పాఠ్యపుస్తక సూత్రాన్ని లేదా నిర్వచనాన్ని గుర్తుతెచ్చుకోవడం.
 - దశ 3: సరైన క్రమంలో పరిష్కరించడం.
 
-3. రివిజన్ సారాంశం (Summary):
+3. రివిజన్ సారాంశం:
 బట్టీ పట్టకుండా అర్థం చేసుకుంటే పరీక్షల్లో ఎక్కువ మార్కులు సులభంగా సాధించవచ్చు!
 
 4. మీకోసం ప్రశ్న:
 దీనిపై ఏదైనా చిన్న ఉదాహరణతో ప్రయత్నించి చూస్తారా?`
-    : `Hello! Here is a structured explanation for Class ${grade} (AP State Board & CBSE) on "${query}":
+    : `Hello! Here is a structured explanation for Class ${grade} (AP State Board - SCERT) on "${query}":
 
 1. Core Concept:
 Understanding the underlying logic is essential for school examinations and strong academic fundamentals.
@@ -5188,7 +7184,7 @@ const PlannerEngine = {
       duration: item.duration,
       priority: idx % 2 === 0 ? "high" : "medium",
       done: false,
-      notes: `AP SCERT & CBSE Class ${grade} Syllabus Target`
+      notes: `AP SCERT Class ${grade} Syllabus Target`
     }));
 
     StorageManager.savePlannerTasks(generated);
@@ -5486,13 +7482,13 @@ const HERO_PREVIEW_PROMPTS = {
   elementary: {
     en: [
       { key: "photosynthesis", q: "Can you explain Photosynthesis in simple words with a daily life example?", a: "Think of a green leaf as a mini kitchen! Sunlight gives the heat, water comes from roots, and carbon dioxide comes from air—together they make glucose (plant food) and release oxygen." },
-      { key: "telugu_science", q: "తెలుగులో కిరణజన్య సంయోగక్రియ అంటే ఏమిటి?", a: "మొక్కల ఆకులు సూర్యరశ్మి, నీరు, మరియు గాలిలోని కార్బన్ డయాక్సైడ్ సహాయంతో తమకు కావలసిన ఆహారాన్ని తయారు చేసుకునే ప్రక్రియనే కిరణజన్య సంయోగక్రియ (Photosynthesis) అంటారు." },
+      { key: "water_cycle", q: "How does rain form in the water cycle?", a: "The sun warms water in rivers and ponds so it rises as water vapour. High in the cool sky, it forms clouds and falls back to Earth as rain." },
       { key: "math_fraction", q: "Explain 1/2 + 1/4 with a pizza example.", a: "Imagine a pizza cut into 4 equal slices. 1/2 is 2 slices, and 1/4 is 1 slice. Together, 2 + 1 = 3 slices, which is 3/4 of the pizza!" }
     ],
     te: [
       { key: "photosynthesis", q: "కిరణజన్య సంయోగక్రియను రోజువారీ ఉదాహరణతో వివరించండి.", a: "ఒక ఆకుపచ్చ ఆకును చిన్న వంటగదిగా ఊహించుకోండి. సూర్యకాంతి, వేర్ల నుంచి వచ్చే నీరు, గాలిలోని కార్బన్ డయాక్సైడ్ కలిసి గ్లూకోజ్ అనే ఆహారాన్ని తయారు చేసి ఆక్సిజన్‌ను విడుదల చేస్తాయి." },
-      { key: "telugu_science", q: "తెలుగులో కిరణజన్య సంయోగక్రియ అంటే ఏమిటి?", a: "మొక్కల ఆకులు సూర్యరశ్మి, నీరు, మరియు గాలిలోని కార్బన్ డయాక్సైడ్ సహాయంతో తమకు కావలసిన ఆహారాన్ని తయారు చేసుకునే ప్రక్రియనే కిరణజన్య సంయోగక్రియ (Photosynthesis) అంటారు." },
-      { key: "math_fraction", q: "1/2 + 1/4 ను పిజ్జా ఉదాహరణతో వివరించండి.", a: "ఒక పిజ్జాను 4 సమాన ముక్కలుగా కట్ చేసినట్లు ఊహించుకోండి. 1/2 అంటే 2 ముక్కలు, 1/4 అంటే 1 ముక్క. కలిపితే 3 ముక్కలు, అంటే పిజ్జాలో 3/4 భాగం." }
+      { key: "water_cycle", q: "నీటి చక్రంలో వర్షం ఎలా కురుస్తుంది?", a: "సూర్యుని వేడికి నదులు మరియు చెరువులలోని నీరు ఆవిరిగా పైకి వెళుతుంది. ఆకాశంలో చల్లబడి మేఘాలుగా మారి వర్షంగా భూమిపై పడుతుంది." },
+      { key: "math_fraction", q: "1/2 + 1/4 ను పిజ్జా ఉదాహరణతో వివరించండి.", a: "ఒక పిజ్జాను 4 సమాన ముక్కలుగా కోసినట్లు ఊహించుకోండి. 1/2 అంటే 2 ముక్కలు, 1/4 అంటే 1 ముక్క. కలిపితే 3 ముక్కలు, అంటే మొత్తం 3/4 భాగం." }
     ]
   },
   middle: {
@@ -5543,6 +7539,7 @@ const App = {
     const savedGrade = StorageManager.getGrade();
     this.setLanguage(savedLang, false);
     this.selectGrade(savedGrade, false);
+    this.renderLandingSubjects(savedGrade);
     this.renderHeroPreviewChips();
 
     const currentUser = StorageManager.getUser();
@@ -5556,9 +7553,8 @@ const App = {
     VoiceAssistant.init();
     ChatEngine.init();
     QuizEngine.init();
-
-    if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    if (typeof SiteTimeAgent !== 'undefined' && SiteTimeAgent.init) {
+      SiteTimeAgent.init();
     }
 
     document.addEventListener('click', (e) => {
@@ -5621,9 +7617,17 @@ const App = {
 
     if (viewId === 'dashboard') {
       this.renderDashboardData();
+    } else if (viewId === 'syllabus') {
+      if (typeof SyllabusEngine !== 'undefined') SyllabusEngine.init();
     } else if (viewId === 'chat') {
       ChatEngine.renderActiveMessages();
       ChatEngine.renderSessionsList();
+      if (typeof VoiceAssistant !== 'undefined') {
+        VoiceAssistant.syncMicrophonePermissionState();
+        if (VoiceAssistant.micPermissionState !== 'denied') {
+          VoiceAssistant.hidePermissionAlert();
+        }
+      }
     } else if (viewId === 'quiz') {
       QuizEngine.init();
     } else if (viewId === 'analytics') {
@@ -5646,77 +7650,117 @@ const App = {
   },
 
   setLanguage(lang, syncUI = true) {
-    lang = lang === 'te' ? 'te' : 'en';
-    StorageManager.setLang(lang);
-    document.documentElement.setAttribute('lang', lang);
-
-    const btnEn = document.getElementById('btn-lang-en');
-    const btnTe = document.getElementById('btn-lang-te');
-
-    if (lang === 'te') {
-      btnTe?.classList.add('active');
-      btnEn?.classList.remove('active');
-      document.body.classList.add('telugu-text');
-    } else {
-      btnEn?.classList.add('active');
-      btnTe?.classList.remove('active');
-      document.body.classList.remove('telugu-text');
-    }
-
-    document.querySelectorAll('[data-en][data-te]').forEach(el => {
-      el.textContent = el.getAttribute(lang === 'te' ? 'data-te' : 'data-en') || '';
-    });
-    document.querySelectorAll('[data-en-aria-label][data-te-aria-label]').forEach(el => {
-      el.setAttribute('aria-label', el.getAttribute(lang === 'te' ? 'data-te-aria-label' : 'data-en-aria-label') || '');
-    });
-    const mobileMenuButton = document.getElementById('mobile-menu-btn');
-    if (mobileMenuButton?.getAttribute('aria-expanded') === 'true') {
-      mobileMenuButton.setAttribute('aria-label', lang === 'te' ? 'నావిగేషన్ మెనూని మూసివేయండి' : 'Close navigation menu');
-    }
-
-    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (dict[key]) el.setAttribute('placeholder', dict[key]);
-    });
-
-    this.updateUserBadgeUI();
-    this.renderHeroPreviewChips();
-    const heroBadge = document.getElementById('classModeBadge');
-    const selectedGrade = StorageManager.getGrade();
-    if (heroBadge) {
-      heroBadge.textContent = lang === 'te' ? `${selectedGrade}వ తరగతి మోడ్` : `Class ${selectedGrade} Mode`;
-    }
-    if (document.getElementById('micBtn')?.getAttribute('aria-pressed') === 'true') {
-      this.setHeroPreviewMicLabel(true);
-    }
-
-    if (syncUI) {
-      this.updateDemoQuestionForGrade(StorageManager.getGrade(), lang);
-      this.renderDashboardData();
-      ChatEngine.renderSuggestedChips();
-      if (typeof VoiceAssistant !== 'undefined' && VoiceAssistant.setLanguage) {
-        VoiceAssistant.setLanguage(lang);
+    if (this._settingLanguage) return;
+    this._settingLanguage = true;
+    try {
+      lang = lang === 'te' ? 'te' : 'en';
+      if (syncUI && typeof VoiceAssistant !== 'undefined' && (VoiceAssistant.isSpeaking || VoiceAssistant.isPaused || VoiceAssistant.stepReadingSession)) {
+        VoiceAssistant.stopSpeaking();
       }
-      if (document.getElementById('view-analytics')?.classList.contains('active')) {
-        AnalyticsEngine.render();
+      const sylEng = typeof SyllabusEngine !== 'undefined'
+        ? SyllabusEngine
+        : (typeof window !== 'undefined' ? window.SyllabusEngine : null);
+      if (syncUI && sylEng) {
+        sylEng.sentenceAutoPlaying = false;
+        sylEng.stepWaitingNext = false;
+        sylEng.aiLang = lang;
       }
-      if (document.getElementById('view-planner')?.classList.contains('active')) {
-        PlannerEngine.render();
+      if (typeof StorageManager !== 'undefined' && StorageManager.setLang) {
+        StorageManager.setLang(lang);
       }
-    }
+      if (typeof document !== 'undefined') {
+        document.documentElement?.setAttribute?.('lang', lang);
 
-    if (document.getElementById('quick-quiz-modal')?.classList.contains('active')) {
-      this.renderQuickQuiz();
+        const btnEn = document.getElementById('btn-lang-en');
+        const btnTe = document.getElementById('btn-lang-te');
+
+        if (lang === 'te') {
+          btnTe?.classList?.add('active');
+          btnEn?.classList?.remove('active');
+          document.body?.classList?.add('telugu-text');
+        } else {
+          btnEn?.classList?.add('active');
+          btnTe?.classList?.remove('active');
+          document.body?.classList?.remove('telugu-text');
+        }
+      }
+
+      if (typeof document !== 'undefined') {
+        document.querySelectorAll('[data-en][data-te]').forEach(el => {
+          const val = el.getAttribute?.(lang === 'te' ? 'data-te' : 'data-en');
+          if (val !== null && val !== undefined && val !== '') el.textContent = val;
+        });
+        document.querySelectorAll('[data-en-aria-label][data-te-aria-label]').forEach(el => {
+          const val = el.getAttribute?.(lang === 'te' ? 'data-te-aria-label' : 'data-en-aria-label');
+          if (val !== null && val !== undefined && val !== '') el.setAttribute('aria-label', val);
+        });
+        const mobileMenuButton = document.getElementById('mobile-menu-btn');
+        if (mobileMenuButton?.getAttribute?.('aria-expanded') === 'true') {
+          mobileMenuButton.setAttribute('aria-label', lang === 'te' ? 'నావిగేషన్ మెనూని మూసివేయండి' : 'Close navigation menu');
+        }
+
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute?.('data-i18n');
+          if (key && dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute?.('data-i18n-placeholder');
+          if (key && dict[key]) el.setAttribute('placeholder', dict[key]);
+        });
+      }
+
+      this.updateUserBadgeUI();
+      this.renderHeroPreviewChips();
+      const heroBadge = document.getElementById('classModeBadge');
+      const selectedGrade = StorageManager.getGrade();
+      if (heroBadge) {
+        heroBadge.textContent = lang === 'te' ? `${selectedGrade}వ తరగతి మోడ్` : `Class ${selectedGrade} Mode`;
+      }
+      if (document.getElementById('micBtn')?.getAttribute('aria-pressed') === 'true') {
+        this.setHeroPreviewMicLabel(true);
+      }
+
+      if (syncUI) {
+        this.updateDemoQuestionForGrade(StorageManager.getGrade(), lang);
+        this.renderLandingSubjects(StorageManager.getGrade());
+        this.renderDashboardData();
+        ChatEngine.renderSuggestedChips();
+        if (typeof VoiceAssistant !== 'undefined' && VoiceAssistant.setLanguage) {
+          VoiceAssistant.setLanguage(lang);
+        }
+        if (document.getElementById('view-syllabus')?.classList.contains('active') && typeof SyllabusEngine !== 'undefined') {
+          SyllabusEngine.render();
+        }
+        if (document.getElementById('view-analytics')?.classList.contains('active')) {
+          AnalyticsEngine.render();
+        }
+        if (document.getElementById('view-planner')?.classList.contains('active')) {
+          PlannerEngine.render();
+        }
+      }
+
+      if (syncUI && typeof SiteTimeAgent !== 'undefined' && SiteTimeAgent.updateUI) {
+        SiteTimeAgent.updateUI();
+      }
+      if (document.getElementById('quick-quiz-modal')?.classList.contains('active')) {
+        this.renderQuickQuiz();
+      }
+    } finally {
+      this._settingLanguage = false;
     }
   },
 
-  selectGrade(grade, syncUI = true) {
+  exploreClassFromHome(grade) {
+    this.selectGrade(grade, true);
+    const subjSec = document.getElementById('subjects');
+    if (subjSec && typeof subjSec.scrollIntoView === 'function') {
+      subjSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  },
+
+  selectGrade(grade, syncUI = true, fromSyllabus = false) {
     const val = StorageManager.setGrade(grade);
 
     document.querySelectorAll('.grade-pill').forEach(p => {
@@ -5747,10 +7791,61 @@ const App = {
     this.updateDemoQuestionForGrade(val, StorageManager.getLang());
 
     if (syncUI) {
+      this.renderLandingSubjects(val);
       this.renderDashboardSubjects(val);
       this.updateUserBadgeUI();
       ChatEngine.renderSuggestedChips();
+      if (!fromSyllabus && typeof SyllabusEngine !== 'undefined') {
+        SyllabusEngine.selectClass(val, false);
+      }
     }
+  },
+
+  renderLandingSubjects(grade) {
+    const grid = document.getElementById('landing-subjects-grid');
+    if (!grid || typeof AP_SCERT_SYLLABUS === 'undefined') return;
+    const cls = AP_SCERT_SYLLABUS[grade] || AP_SCERT_SYLLABUS[8];
+    if (!cls) return;
+
+    const lang = StorageManager.getLang();
+    const isTe = lang === 'te';
+    const badge = document.getElementById('landing-subjects-class-badge');
+    const title = document.getElementById('landing-subjects-title');
+    if (badge) {
+      badge.textContent = isTe
+        ? `ఆంధ్రప్రదేశ్ రాష్ట్ర బోర్డు • ${grade}వ తరగతి అధికారిక పాఠ్యాంశం`
+        : `AP SCERT • CLASS ${grade} OFFICIAL CURRICULUM`;
+    }
+    if (title) {
+      title.textContent = isTe
+        ? `${grade}వ తరగతి సబ్జెక్టులు (${cls.subjects.length})`
+        : `Class ${grade} AP SCERT Subjects (${cls.subjects.length})`;
+    }
+
+    grid.innerHTML = cls.subjects.map(s => {
+      const done = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubjectStats(s).done : 0;
+      const subName = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubName(s, lang) : s.name;
+      const subBook = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubBook(s, lang) : s.textbookTitle;
+      const subDesc = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubDesc(s, lang) : s.description;
+      const verBadge = s.verified
+        ? ''
+        : `<span class="badge" style="font-size:0.7rem; background:rgba(245,158,11,0.16); color:#f59e0b;">${isTe ? '⚠ ఇంకా ధృవీకరించబడలేదు' : '⚠ Not Verified Yet'}</span>`;
+      return `
+        <div class="subject-box" onclick="SyllabusEngine.openSubjectByName(${grade}, '${escapeQuotes(s.name)}')">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+            <div class="subject-icon">${s.icon}</div>
+            ${verBadge}
+          </div>
+          <div class="subject-name">${escapeHtml(subName)}</div>
+          <div class="subject-telugu-name">${escapeHtml(subBook)}</div>
+          <div class="subject-desc">${escapeHtml(subDesc)}</div>
+          <div style="margin-top:0.85rem; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:700; color:var(--color-primary);">
+            <span>📖 ${s.chapters.length} ${isTe ? 'అధ్యాయాలు' : 'Chapters'} (${done} ${isTe ? 'పూర్తి' : 'Done'})</span>
+            <span class="subject-explore-btn">${isTe ? 'అన్వేషించండి →' : 'Explore →'}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
   },
 
   renderDashboardSubjects(grade) {
@@ -5758,34 +7853,56 @@ const App = {
     const countLbl = document.getElementById('dash-subject-count-lbl');
     if (!container) return;
 
-    let subList = [];
-    if (grade <= 2) subList = SUBJECTS_DATABASE.primary;
-    else if (grade <= 5) subList = SUBJECTS_DATABASE.elementary;
-    else if (grade <= 8) subList = SUBJECTS_DATABASE.middle;
-    else subList = SUBJECTS_DATABASE.secondary;
+    const lang = StorageManager.getLang();
+    const isTe = lang === 'te';
+    const cls = typeof AP_SCERT_SYLLABUS !== 'undefined' ? AP_SCERT_SYLLABUS[grade] : null;
+    const subList = cls ? cls.subjects : [];
 
     if (countLbl) {
-      countLbl.textContent = `Showing ${subList.length} Core Subjects for Class ${grade} (AP SCERT & CBSE)`;
+      countLbl.textContent = isTe
+        ? `${grade}వ తరగతి కోసం ${subList.length} అధికారిక సబ్జెక్టులు`
+        : `Showing ${subList.length} Official AP SCERT Subjects for Class ${grade}`;
     }
 
-    container.innerHTML = subList.map(s => `
-      <div class="dash-subject-card" onclick="App.openSubjectInChat('${s.name}')">
-        <div class="dash-sub-top">
-          <div class="dash-sub-icon">${s.icon}</div>
-          <div>
-            <div class="dash-sub-name">${s.name}</div>
-            <div class="dash-sub-telugu">${s.telugu}</div>
+    if (typeof SyllabusEngine !== 'undefined') {
+      const stats = SyllabusEngine.getClassStats(grade);
+      const lessonsVal = document.getElementById('metric-lessons-val');
+      if (lessonsVal && stats.total > 0) {
+        lessonsVal.textContent = `${stats.done} / ${stats.total}`;
+      }
+    }
+
+    container.innerHTML = subList.map(s => {
+      const st = typeof SyllabusEngine !== 'undefined'
+        ? SyllabusEngine.getSubjectStats(s)
+        : { total: s.chapters.length, done: 0, pct: 0 };
+      const subName = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubName(s, lang) : s.name;
+      const subBook = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubBook(s, lang) : s.textbookTitle;
+      const subDesc = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubDesc(s, lang) : s.description;
+      return `
+        <div class="dash-subject-card" onclick="SyllabusEngine.openSubjectByName(${grade}, '${escapeQuotes(s.name)}')">
+          <div class="dash-sub-top">
+            <div class="dash-sub-icon">${s.icon}</div>
+            <div>
+              <div class="dash-sub-name">${escapeHtml(subName)}</div>
+              <div class="dash-sub-telugu">${escapeHtml(subBook)}</div>
+            </div>
+          </div>
+          <p class="dash-sub-desc">${escapeHtml(subDesc)}</p>
+          <div class="dash-sub-footer" style="flex-wrap:wrap; gap:0.5rem;">
+            <span>📖 ${st.done}/${st.total} ${isTe ? 'అధ్యాయాలు' : 'Chapters'} (${st.pct}%)</span>
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); SyllabusEngine.openSubjectByName(${grade}, '${escapeQuotes(s.name)}')">
+                ${isTe ? 'పాఠాలు 📖' : 'Chapters 📖'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); App.openSubjectInChat('${escapeQuotes(s.name)}')">
+                ${isTe ? 'గురువు 🚀' : 'AI Tutor 🚀'}
+              </button>
+            </div>
           </div>
         </div>
-        <p class="dash-sub-desc">${s.desc}</p>
-        <div class="dash-sub-footer">
-          <span>📖 ${s.chapters} Chapters Aligned</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); App.openSubjectInChat('${s.name}')">
-            Study with AI 🚀
-          </button>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   },
 
   openSubjectInChat(subjectName) {
@@ -5793,17 +7910,18 @@ const App = {
     let focusSub = subjectName;
     const sLower = subjectName.toLowerCase();
     if (sLower.includes("math") || sLower.includes("గణితం")) targetSub = "Mathematics";
-    else if (sLower.includes("physics") || sLower.includes("భౌతిక")) targetSub = "Physics";
+    else if (sLower.includes("physical") || sLower.includes("physics") || sLower.includes("భౌతిక")) targetSub = "Physics";
     else if (sLower.includes("chemistry") || sLower.includes("రసాయన")) targetSub = "Chemistry";
-    else if (sLower.includes("biology") || sLower.includes("జీవ శాస్త్రం")) targetSub = "Biology";
+    else if (sLower.includes("biolog") || sLower.includes("జీవ")) targetSub = "Biology";
     else if (sLower.includes("computer") || sLower.includes("coding") || sLower.includes("కంప్యూటర్")) targetSub = "Computer Science";
     else if (sLower.includes("science") || sLower.includes("evs") || sLower.includes("శాస్త్రం") || sLower.includes("పరిసరాల")) targetSub = "Science";
+    else if (sLower.includes("hindi") || sLower.includes("హిందీ")) targetSub = "Hindi";
     else if (sLower.includes("english") || sLower.includes("ఆంగ్ల")) targetSub = "English";
     else if (sLower.includes("telugu") || sLower.includes("తెలుగు")) targetSub = "Telugu";
     else if (sLower.includes("social") || sLower.includes("సాంఘిక")) targetSub = "Social Studies";
 
     focusSub = targetSub;
-    const chatSub = ["Physics", "Chemistry", "Biology"].includes(targetSub) ? "Science" : targetSub;
+    const chatSub = ["Physics", "Chemistry", "Biology"].includes(targetSub) ? "Science" : (targetSub === "Hindi" ? "English" : targetSub);
     ChatEngine.selectSubject(chatSub);
     this.navigate('chat');
     const isTe = StorageManager.getLang() === 'te';
@@ -5823,18 +7941,52 @@ const App = {
     } else if (key === 'my_subjects') {
       document.getElementById('dashboard-subjects-container')?.scrollIntoView({ behavior: 'smooth' });
     } else if (key === 'smart_notes') {
-      this.showToast("Smart Notes: Chapter revision formulas loaded!", "📝");
+      this.navigate('syllabus');
+      this.showToast(StorageManager.getLang() === 'te' ? "అధ్యాయాల సారాంశం మరియు ముఖ్య పాయింట్లు సిద్ధంగా ఉన్నాయి!" : "Chapter revision notes and important points loaded!", "📝");
     } else if (key === 'homework') {
-      this.navigate('chat');
-      const textarea = document.getElementById('chat-user-textarea');
-      if (textarea) textarea.value = "How do I solve this math problem step by step: ";
-      textarea?.focus();
+      this.openFeatureDemo('homework');
     } else if (key === 'quiz') {
       this.navigate('quiz');
     } else if (key === 'planner') {
       this.navigate('planner');
     } else if (key === 'progress') {
       this.navigate('analytics');
+    }
+  },
+
+  openFeatureDemo(featureKey) {
+    const lang = StorageManager.getLang();
+    const isTe = lang === 'te';
+    const grade = StorageManager.getGrade();
+
+    if (featureKey === 'teacher') {
+      this.navigate('chat');
+      ChatEngine.askSampleDemoQuestion();
+    } else if (featureKey === 'voice') {
+      this.navigate('chat');
+      if (typeof VoiceAssistant !== 'undefined') {
+        VoiceAssistant.openStudioModal();
+        const welcomeMsg = TRANSLATIONS[lang]?.video_welcome || TRANSLATIONS.en.video_welcome;
+        VoiceAssistant.speak(welcomeMsg, null, { lang });
+      }
+    } else if (featureKey === 'syllabus') {
+      this.navigate('syllabus');
+      if (typeof SyllabusEngine !== 'undefined') {
+        SyllabusEngine.selectClass(grade, false);
+      }
+    } else if (featureKey === 'quiz') {
+      this.navigate('quiz');
+    } else if (featureKey === 'homework') {
+      ChatEngine.selectSubject('Mathematics');
+      this.navigate('chat');
+      const demoQ = isTe
+        ? `${grade}వ తరగతి గణితం: పైథాగరస్ సిద్ధాంతం ప్రకారం భుజాలు 3 సెం.మీ. మరియు 4 సెం.మీ. అయితే కర్ణం ఎంత? దశలవారీగా వివరించండి.`
+        : `Class ${grade} Homework: Using the Pythagorean theorem, if two sides are 3 cm and 4 cm, find the hypotenuse step by step.`;
+      ChatEngine.askSuggestedQuestion(demoQ);
+      const textarea = document.getElementById('chat-user-textarea');
+      textarea?.focus();
+    } else if (featureKey === 'planner') {
+      this.navigate('planner');
     }
   },
 
@@ -5959,7 +8111,7 @@ const App = {
     const name = document.getElementById('nav-user-name');
     const authButton = document.getElementById('nav-auth-button');
     if (avatar) avatar.textContent = displayName.charAt(0).toUpperCase();
-    if (name) name.textContent = `${displayName.split(' ')[0]} (${classText})`;
+    if (name) name.textContent = isLoggedIn ? `${displayName} (${classText})` : `${displayName.split(' ')[0]} (${classText})`;
     document.querySelectorAll('.nav-grade-option').forEach(option => {
       const isSelected = Number(option.dataset.grade) === grade;
       option.classList.toggle('active', isSelected);
@@ -6077,6 +8229,7 @@ const App = {
     thinkingEl.append(thinkingText, thinkingDots);
 
     const answerEl = document.createElement('div');
+    answerEl.className = 'hero-dyn-answer';
     const listenButton = document.createElement('button');
     listenButton.type = 'button';
     listenButton.className = 'listen-pill';
@@ -6085,9 +8238,19 @@ const App = {
     const listenLabel = document.createElement('span');
     listenLabel.textContent = TRANSLATIONS[StorageManager.getLang() === 'te' ? 'te' : 'en'].preview_listen_btn;
     listenButton.appendChild(listenLabel);
-    listenButton.addEventListener('click', () => VoiceService.speak(answerEl.textContent));
+    listenButton.addEventListener('click', () => VoiceService.readDomAloud(answerEl, { autoScroll: false }));
 
-    aiMessage.append(thinkingEl, answerEl, listenButton);
+    const stopBtn = document.createElement('button');
+    stopBtn.type = 'button';
+    stopBtn.className = 'hero-voice-btn';
+    stopBtn.textContent = StorageManager.getLang() === 'te' ? '⏹ ఆపు' : '⏹ Stop';
+    stopBtn.addEventListener('click', () => VoiceService.stopSpeaking());
+
+    const dynVoiceRow = document.createElement('div');
+    dynVoiceRow.className = 'hero-voice-row';
+    dynVoiceRow.append(listenButton, stopBtn);
+
+    aiMessage.append(thinkingEl, answerEl, dynVoiceRow);
     chatBox.append(userMessage, aiMessage);
     chatBox.scrollTop = chatBox.scrollHeight;
     if (statusEl) statusEl.textContent = StorageManager.getLang() === 'te' ? 'AI టీచర్ ఆలోచిస్తోంది' : 'AI Teacher is thinking';
@@ -6134,8 +8297,15 @@ const App = {
   },
 
   speakHeroPreview() {
-    const aEl = document.getElementById('hero-preview-a');
-    if (aEl) VoiceService.speak(aEl.textContent);
+    const dynAnswers = document.querySelectorAll('#chatBox .bubble-teacher .hero-dyn-answer');
+    const aEl = dynAnswers.length ? dynAnswers[dynAnswers.length - 1] : document.getElementById('hero-preview-a');
+    if (VoiceService.isPaused) {
+      VoiceService.resume();
+      return;
+    }
+    if (!aEl || !VoiceService.readDomAloud(aEl, { autoScroll: false })) {
+      VoiceService.notifyNoContentAvailable();
+    }
   },
 
   askHeroPreview() {
@@ -6441,18 +8611,28 @@ const App = {
     const modal = document.getElementById('auth-modal');
     this.setAuthFormError('login', '');
     this.setAuthFormError('register', '');
+    const successPanel = document.getElementById('login-success-panel');
+    if (successPanel) successPanel.hidden = true;
     this.switchAuthTab(tab);
     if (modal) modal.classList.add('active');
   },
 
   closeAuthModal() {
+    if (this._loginRedirectTimer) {
+      clearTimeout(this._loginRedirectTimer);
+      this._loginRedirectTimer = null;
+    }
     const modal = document.getElementById('auth-modal');
     if (modal) modal.classList.remove('active');
+    const successPanel = document.getElementById('login-success-panel');
+    if (successPanel) successPanel.hidden = true;
   },
 
   switchAuthTab(tab) {
     this.setAuthFormError('login', '');
     this.setAuthFormError('register', '');
+    const successPanel = document.getElementById('login-success-panel');
+    if (successPanel) successPanel.hidden = true;
     const tabLogin = document.getElementById('tab-login');
     const tabRegister = document.getElementById('tab-register');
     const tabAdmin = document.getElementById('tab-admin');
@@ -6479,55 +8659,58 @@ const App = {
     }
   },
 
-  async handleLogin() {
+  handleLogin() {
     this.setAuthFormError('login', '');
-    const email = document.getElementById('login-username')?.value.trim().toLowerCase() || '';
+    const username = document.getElementById('login-username')?.value.trim() || '';
     const password = document.getElementById('login-password')?.value || '';
-    if (!email || !password) {
-      this.setAuthFormError('login', 'Enter your email and password.');
+
+    if (!username || !password.trim()) {
+      this.setAuthFormError('login', 'Please enter both username and password.');
       return;
     }
 
-    try {
-      const accounts = StorageManager.getStudentAccounts();
-      const account = accounts.find(item => item && typeof item.email === 'string' && item.email.toLowerCase() === email);
-      if (!account) {
-        this.setAuthFormError('login', 'Invalid email or password.');
-        return;
-      }
+    const grade = StorageManager.getGrade();
+    const lang = StorageManager.getLang();
+    const user = {
+      id: `demo_${Date.now()}`,
+      name: username,
+      email: username,
+      grade: grade,
+      board: 'AP State Board (SCERT)',
+      lang: lang,
+      role: 'student',
+      isLoggedIn: true,
+      isDemoLogin: true,
+      points: 100,
+      streak: 1
+    };
 
-      const passwordCheck = await this.hashStudentPassword(password, account.passwordSalt);
-      if (passwordCheck.hash !== account.passwordHash) {
-        this.setAuthFormError('login', 'Invalid email or password.');
-        return;
-      }
+    StorageManager.setUser(user);
+    const navAdmin = document.getElementById('nav-item-admin');
+    if (navAdmin) navAdmin.style.display = 'none';
 
-      const user = {
-        id: account.id,
-        name: account.name,
-        email: account.email,
-        grade: account.grade,
-        board: account.board,
-        lang: account.lang,
-        role: 'student',
-        isLoggedIn: true,
-        points: account.points,
-        streak: account.streak
-      };
-      StorageManager.setUser(user);
-      this.selectGrade(user.grade);
-      this.setLanguage(user.lang);
-      const navAdmin = document.getElementById('nav-item-admin');
-      if (navAdmin) navAdmin.style.display = 'none';
-      this.updateUserBadgeUI();
+    this.updateUserBadgeUI();
+    this.renderDashboardData();
+
+    const formLogin = document.getElementById('form-login');
+    const successPanel = document.getElementById('login-success-panel');
+    const successSub = document.getElementById('login-success-sub');
+    if (successSub) {
+      successSub.textContent = `Welcome, ${username}! Redirecting to your Dashboard...`;
+    }
+    if (formLogin && successPanel) {
+      formLogin.style.display = 'none';
+      successPanel.hidden = false;
+    }
+
+    if (this._loginRedirectTimer) clearTimeout(this._loginRedirectTimer);
+    this._loginRedirectTimer = setTimeout(() => {
+      this._loginRedirectTimer = null;
       this.closeAuthModal();
       document.getElementById('form-login')?.reset();
       this.navigate('dashboard');
-      this.showToast(`Welcome back, ${user.name}!`, "👋");
-    } catch (error) {
-      console.error('Student sign-in failed.', error);
-      this.setAuthFormError('login', error.message || 'Unable to sign in. Please try again.');
-    }
+      this.showToast(`Login Successful! Welcome, ${username}!`, "✅");
+    }, 950);
   },
 
   async handleAdminLogin() {
@@ -6590,7 +8773,7 @@ const App = {
         name,
         email,
         grade,
-        board: board === "AP" ? "AP State Board" : "CBSE",
+        board: "AP State Board (SCERT)",
         lang,
         passwordSalt: passwordData.salt,
         passwordHash: passwordData.hash,
@@ -6665,6 +8848,479 @@ function escapeQuotes(str) {
   return str.replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\n/g, ' ');
 }
 
+/* ==========================================================================
+   7. WEBSITE STUDY-TIME ALERT AGENT (15-MINUTE CHECK-IN)
+   ========================================================================== */
+const SiteTimeAgent = {
+  intervalSeconds: 900, // Alert strictly every 15 minutes (900 seconds)
+  sessionSeconds: 0,
+  todaySeconds: 0,
+  nextAlertAtSessionSec: 900,
+  isPaused: false,
+  alertsEnabled: true,
+  soundEnabled: true,
+  desktopNotify: true,
+  speakAlert: false,
+  browserPopupAlert: false,
+  alertHistory: [],
+  _tickTimer: null,
+  _lastTickMs: 0,
+  _initialized: false,
+
+  getTodayDateKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  },
+
+  init() {
+    this.loadState();
+    this._lastTickMs = Date.now();
+    this.startTicker();
+    if (!this._initialized && typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          this._lastTickMs = Date.now();
+        } else {
+          this.saveState();
+        }
+      });
+    }
+    if (!this._initialized && typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('pagehide', () => this.saveState());
+      window.addEventListener('beforeunload', () => this.saveState());
+    }
+    this._initialized = true;
+    this.updateUI();
+  },
+
+  loadState() {
+    const today = this.getTodayDateKey();
+    try {
+      if (typeof localStorage === 'undefined') return;
+      const raw = localStorage.getItem(StorageManager.KEYS.TIME_AGENT);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        this.todaySeconds = parsed.date === today ? Math.max(0, parseInt(parsed.todaySeconds, 10) || 0) : 0;
+        if (typeof parsed.alertsEnabled === 'boolean') this.alertsEnabled = parsed.alertsEnabled;
+        if (typeof parsed.soundEnabled === 'boolean') this.soundEnabled = parsed.soundEnabled;
+        if (typeof parsed.desktopNotify === 'boolean') this.desktopNotify = parsed.desktopNotify;
+        if (typeof parsed.speakAlert === 'boolean') this.speakAlert = parsed.speakAlert;
+        if (typeof parsed.browserPopupAlert === 'boolean') this.browserPopupAlert = parsed.browserPopupAlert;
+        if (parsed.date === today && Array.isArray(parsed.alertHistory)) {
+          this.alertHistory = parsed.alertHistory.slice(0, 12);
+        }
+      }
+    } catch (e) { /* ignore corrupt storage */ }
+  },
+
+  saveState() {
+    try {
+      if (typeof localStorage === 'undefined') return;
+      localStorage.setItem(StorageManager.KEYS.TIME_AGENT, JSON.stringify({
+        date: this.getTodayDateKey(),
+        todaySeconds: this.todaySeconds,
+        alertsEnabled: this.alertsEnabled,
+        soundEnabled: this.soundEnabled,
+        desktopNotify: this.desktopNotify,
+        speakAlert: this.speakAlert,
+        browserPopupAlert: this.browserPopupAlert,
+        alertHistory: this.alertHistory.slice(0, 12)
+      }));
+    } catch (e) { /* ignore quota errors */ }
+  },
+
+  startTicker() {
+    if (this._tickTimer) clearInterval(this._tickTimer);
+    this._tickTimer = setInterval(() => this.tick(), 1000);
+    if (this._tickTimer && typeof this._tickTimer.unref === 'function') {
+      this._tickTimer.unref();
+    }
+  },
+
+  stopTicker() {
+    if (this._tickTimer) {
+      clearInterval(this._tickTimer);
+      this._tickTimer = null;
+    }
+  },
+
+  tick() {
+    const now = Date.now();
+    if (this.isPaused) {
+      this._lastTickMs = now;
+      return;
+    }
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      this._lastTickMs = now;
+      return;
+    }
+    const rawDelta = Math.floor((now - (this._lastTickMs || now)) / 1000);
+    this._lastTickMs = now;
+    if (rawDelta <= 0) return;
+    // Cap per-tick jump so system sleep never inflates screen time
+    const delta = Math.min(10, rawDelta);
+    this.advanceSeconds(delta);
+  },
+
+  advanceSeconds(deltaSec) {
+    const inc = Math.max(0, Math.floor(deltaSec || 0));
+    if (!inc) return;
+    this.sessionSeconds += inc;
+    this.todaySeconds += inc;
+
+    while (this.sessionSeconds >= this.nextAlertAtSessionSec) {
+      if (this.alertsEnabled) {
+        this.triggerTimeAlert(this.nextAlertAtSessionSec, false);
+      }
+      this.nextAlertAtSessionSec += this.intervalSeconds;
+    }
+
+    if (this.sessionSeconds % 5 === 0) {
+      this.saveState();
+    }
+    this.updateUI();
+  },
+
+  formatClock(totalSec) {
+    const s = Math.max(0, Math.floor(totalSec || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    const mm = String(mins).padStart(2, '0');
+    const ss = String(secs).padStart(2, '0');
+    if (hrs > 0) return `${String(hrs).padStart(2, '0')}:${mm}:${ss}`;
+    return `${mm}:${ss}`;
+  },
+
+  formatReadableDuration(totalSec, lang = 'en') {
+    const s = Math.max(0, Math.floor(totalSec || 0));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    const isTe = lang === 'te';
+    if (hrs > 0) {
+      return isTe
+        ? `${hrs} గం ${mins} ని ${secs} సె`
+        : `${hrs}h ${mins}m ${String(secs).padStart(2, '0')}s`;
+    }
+    return isTe
+      ? `${mins} ని ${String(secs).padStart(2, '0')} సె`
+      : `${mins}m ${String(secs).padStart(2, '0')}s`;
+  },
+
+  getActiveSectionName(lang = 'en') {
+    const isTe = lang === 'te';
+    if (typeof document === 'undefined') return isTe ? 'హోమ్' : 'Home';
+    const activeView = document.querySelector('.view-section.active');
+    const vid = activeView?.id || 'view-landing';
+    const map = {
+      'view-landing': isTe ? 'హోమ్ పేజీ' : 'Home',
+      'view-dashboard': isTe ? 'స్టూడెంట్ డ్యాష్‌బోర్డ్' : 'Student Dashboard',
+      'view-chat': isTe ? 'AI రోబోట్ గురువు' : 'AI Robot Tutor',
+      'view-syllabus': isTe ? 'AP సిలబస్' : 'AP Syllabus',
+      'view-quiz': isTe ? 'AI క్విజ్' : 'AI Quiz',
+      'view-analytics': isTe ? 'విశ్లేషణ' : 'Analytics',
+      'view-planner': isTe ? 'స్టడీ ప్లానర్' : 'Study Planner'
+    };
+    return map[vid] || (isTe ? 'AI స్మార్ట్ లెర్న్' : 'AI SMART LEARN');
+  },
+
+  playChime() {
+    if (!this.soundEnabled || typeof window === 'undefined') return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [587.33, 880].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 0.3);
+      });
+    } catch (e) { /* audio autoplay may be blocked prior to gesture */ }
+  },
+
+  pushBellNotification(title, detailText) {
+    if (typeof document === 'undefined') return;
+    const dropdown = document.getElementById('notif-dropdown');
+    const countEl = document.getElementById('notif-count');
+    if (dropdown && typeof document.createElement === 'function') {
+      const item = document.createElement('div');
+      item.className = 'notif-item time-agent-notif-item';
+      item.innerHTML = `
+        <div class="notif-icon">⏱️</div>
+        <div>
+          <div style="font-weight: 700;">${escapeHtml(title)}</div>
+          <div style="color: var(--color-text-secondary); font-size: 0.78rem;">${escapeHtml(detailText)}</div>
+          <div class="notif-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+        </div>
+      `;
+      const header = dropdown.querySelector('.notif-header');
+      if (header && header.nextSibling) {
+        dropdown.insertBefore(item, header.nextSibling);
+      } else {
+        dropdown.appendChild(item);
+      }
+    }
+    if (countEl) {
+      const currentCount = parseInt(countEl.textContent, 10) || 0;
+      countEl.textContent = String(currentCount + 1);
+    }
+  },
+
+  triggerTimeAlert(milestoneSec = null, isManualTest = false) {
+    const lang = typeof StorageManager !== 'undefined' && StorageManager.getLang ? StorageManager.getLang() : 'en';
+    const isTe = lang === 'te';
+    const targetMilestone = typeof milestoneSec === 'number' ? milestoneSec : this.sessionSeconds;
+    const minsSpent = Math.max(1, Math.round(targetMilestone / 60));
+    const sessionStr = this.formatReadableDuration(this.sessionSeconds, lang);
+    const todayStr = this.formatReadableDuration(this.todaySeconds, lang);
+    const sectionStr = this.getActiveSectionName(lang);
+
+    const title = isManualTest
+      ? (isTe ? '⏱️ వెబ్‌సైట్ సమయ అలర్ట్ (పరీక్ష)' : '⏱️ Website Time Check-In (Preview)')
+      : (isTe ? `⏰ ${minsSpent} నిమిషాల వెబ్‌సైట్ సమయ అలర్ట్!` : `⏰ ${minsSpent}-Minute Website Time Alert!`);
+
+    const msg = isTe
+      ? `మీరు ఈ సెషన్‌లో ${sessionStr} (ఈరోజు మొత్తం: ${todayStr}) AI SMART LEARN వెబ్‌సైట్‌లో గడిపారు.`
+      : `You have spent ${sessionStr} on AI SMART LEARN in this session (Total today: ${todayStr}).`;
+
+    const tip = isTe
+      ? 'మీ కళ్లకు 1 నిమిషం విశ్రాంతి ఇచ్చి నీరు త్రాగి చదువు కొనసాగించండి!'
+      : 'Give your eyes a 1-minute rest, drink water, and keep up your great focus!';
+
+    this.alertHistory.unshift({
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      sessionText: sessionStr,
+      todayText: todayStr,
+      section: sectionStr,
+      isTest: Boolean(isManualTest)
+    });
+    this.alertHistory = this.alertHistory.slice(0, 12);
+    this.saveState();
+
+    // Update Alert Modal Popup
+    if (typeof document !== 'undefined') {
+      const alertModal = document.getElementById('time-agent-alert-modal');
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('ta-alert-title', title);
+      setTxt('ta-alert-message', msg);
+      setTxt('ta-alert-session-val', sessionStr);
+      setTxt('ta-alert-today-val', todayStr);
+      setTxt('ta-alert-view-val', sectionStr);
+      setTxt('ta-alert-tip', tip);
+      if (alertModal) {
+        alertModal.classList.add('active');
+        alertModal.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    this.pushBellNotification(title, msg);
+    if (typeof App !== 'undefined' && App.showToast) {
+      App.showToast(`${title} ${msg}`, '⏱️');
+    }
+    this.playChime();
+
+    if (this.desktopNotify && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      try {
+        new Notification(title, { body: msg });
+      } catch (e) { /* ignore notification restrictions */ }
+    }
+
+    if (this.speakAlert && typeof VoiceAssistant !== 'undefined' && !VoiceAssistant.isSpeaking) {
+      VoiceAssistant.speak(`${title}. ${msg}`, null, { lang });
+    }
+
+    if (this.browserPopupAlert && typeof window !== 'undefined' && typeof window.alert === 'function') {
+      try {
+        window.alert(`${title}\n\n${msg}\n${tip}`);
+      } catch (e) { /* ignore */ }
+    }
+
+    this.updateUI();
+  },
+
+  togglePause() {
+    this.isPaused = !this.isPaused;
+    this._lastTickMs = Date.now();
+    this.updateUI();
+    const isTe = typeof StorageManager !== 'undefined' && StorageManager.getLang() === 'te';
+    if (typeof App !== 'undefined' && App.showToast) {
+      App.showToast(
+        this.isPaused
+          ? (isTe ? 'సమయ గణన విరామంలో ఉంది.' : 'Website time tracker paused.')
+          : (isTe ? 'సమయ గణన తిరిగి ప్రారంభమైంది.' : 'Website time tracker resumed.'),
+        this.isPaused ? '⏸' : '▶'
+      );
+    }
+  },
+
+  pauseFromAlert() {
+    if (!this.isPaused) this.togglePause();
+    this.closeAlertModal();
+  },
+
+  resetSession() {
+    this.sessionSeconds = 0;
+    this.nextAlertAtSessionSec = this.intervalSeconds;
+    this._lastTickMs = Date.now();
+    this.updateUI();
+  },
+
+  testAlertNow() {
+    this.triggerTimeAlert(this.sessionSeconds || this.intervalSeconds, true);
+  },
+
+  openPanel() {
+    if (typeof document === 'undefined') return;
+    const modal = document.getElementById('time-agent-panel-modal');
+    if (modal) {
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    this.updateUI();
+  },
+
+  closePanel() {
+    if (typeof document === 'undefined') return;
+    const modal = document.getElementById('time-agent-panel-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  },
+
+  closeAlertModal() {
+    if (typeof document === 'undefined') return;
+    const modal = document.getElementById('time-agent-alert-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  },
+
+  requestBrowserPermission() {
+    if (typeof Notification === 'undefined' || typeof Notification.requestPermission !== 'function') {
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast('Browser notifications are not supported here; in-page alerts are active.', 'ℹ️');
+      }
+      return;
+    }
+    Notification.requestPermission().then((perm) => {
+      if (typeof App !== 'undefined' && App.showToast) {
+        App.showToast(
+          perm === 'granted' ? 'Browser 15-minute alerts enabled!' : `Notification status: ${perm}`,
+          perm === 'granted' ? '🔔' : 'ℹ️'
+        );
+      }
+    }).catch(() => {});
+  },
+
+  updatePrefsFromUI() {
+    if (typeof document === 'undefined') return;
+    const chk = (id, fallback) => {
+      const el = document.getElementById(id);
+      return el ? Boolean(el.checked) : fallback;
+    };
+    this.alertsEnabled = chk('ta-pref-enabled', this.alertsEnabled);
+    this.soundEnabled = chk('ta-pref-sound', this.soundEnabled);
+    this.desktopNotify = chk('ta-pref-notify', this.desktopNotify);
+    this.speakAlert = chk('ta-pref-speak', this.speakAlert);
+    this.browserPopupAlert = chk('ta-pref-popup', this.browserPopupAlert);
+    this.saveState();
+    this.updateUI();
+  },
+
+  updateUI() {
+    if (typeof document === 'undefined') return;
+    const lang = typeof StorageManager !== 'undefined' && StorageManager.getLang ? StorageManager.getLang() : 'en';
+    const isTe = lang === 'te';
+
+    const clockEl = document.getElementById('nav-time-agent-clock');
+    if (clockEl) clockEl.textContent = this.formatClock(this.sessionSeconds);
+
+    const dotEl = document.getElementById('nav-time-agent-dot');
+    if (dotEl && dotEl.classList) {
+      dotEl.classList.toggle('paused', this.isPaused || !this.alertsEnabled);
+    }
+
+    const remaining = Math.max(0, this.nextAlertAtSessionSec - this.sessionSeconds);
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setTxt('ta-val-session', this.formatClock(this.sessionSeconds));
+    setTxt('ta-val-today', this.formatClock(this.todaySeconds));
+    setTxt('ta-val-next', this.alertsEnabled ? this.formatReadableDuration(remaining, lang) : (isTe ? 'నిలిపివేయబడింది' : 'Muted'));
+
+    setTxt('time-agent-panel-title', isTe ? '⏱ వెబ్‌సైట్ సమయ అలర్ట్ ఏజెంట్' : '⏱ Website Time Alert Agent');
+    setTxt('time-agent-panel-subtitle', isTe
+      ? 'మీరు AI SMART LEARN లో గడిపిన సమయాన్ని లెక్కించి ప్రతి 15 నిమిషాలకు అలర్ట్ ఇస్తుంది.'
+      : 'Tracks how long you spend in AI SMART LEARN and alerts you every 15 minutes.');
+    setTxt('time-agent-status-badge', this.isPaused
+      ? (isTe ? 'విరామం' : 'PAUSED')
+      : (this.alertsEnabled ? (isTe ? 'సక్రియం • ప్రతి 15 ని' : 'ACTIVE • 15-MIN ALERTS') : (isTe ? 'అలర్ట్స్ ఆఫ్' : 'ALERTS MUTED')));
+    setTxt('ta-lbl-session', isTe ? 'ప్రస్తుత సెషన్' : 'Current Session');
+    setTxt('ta-lbl-today', isTe ? 'ఈరోజు మొత్తం సమయం' : 'Today on Website');
+    setTxt('ta-lbl-next', isTe ? 'తదుపరి 15 ని అలర్ట్' : 'Next 15-Min Alert');
+    setTxt('btn-ta-pause-toggle', this.isPaused ? (isTe ? '▶ కొనసాగించు' : '▶ Resume Timer') : (isTe ? '⏸ విరామం' : '⏸ Pause Timer'));
+    setTxt('btn-ta-test-alert', isTe ? '🔔 అలర్ట్ పరీక్షించు' : '🔔 Test 15-Min Alert');
+    setTxt('btn-ta-reset-session', isTe ? '↺ సెషన్ రీసెట్' : '↺ Reset Session');
+    setTxt('ta-pref-enabled-lbl', isTe ? 'ప్రతి 15 నిమిషాలకు మొత్తం సమయ అలర్ట్ ఇవ్వు' : 'Alert every 15 minutes with total time spent');
+    setTxt('ta-pref-sound-lbl', isTe ? 'ప్రతి 15 నిమిషాల అలర్ట్ వద్ద శబ్దం ప్లే చేయి' : 'Play soft chime on every 15-minute alert');
+    setTxt('ta-pref-notify-lbl', isTe ? 'బ్రౌజర్ డెస్క్‌టాప్ నోటిఫికేషన్ పంపించు' : 'Send browser desktop notification (when permitted)');
+    setTxt('ta-pref-speak-lbl', isTe ? '15 నిమిషాల సమయ అలర్ట్‌ను వాయిస్‌తో చదువు' : 'Speak 15-min time alert aloud using AI Tutor voice');
+    setTxt('ta-pref-popup-lbl', isTe ? 'బ్రౌజర్ popup alert() బాక్స్ కూడా చూపించు' : 'Also show browser native popup alert() box');
+    setTxt('ta-history-title', isTe ? '📋 ఇటీవలి 15-నిమిషాల అలర్ట్‌లు' : '📋 Recent 15-Minute Check-Ins');
+    setTxt('btn-ta-alert-continue', isTe ? '✓ చదువు కొనసాగించు' : '✓ Continue Learning');
+    setTxt('btn-ta-alert-pause', isTe ? '⏸ టైమర్ ఆపు' : '⏸ Pause Timer');
+
+    const syncChk = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.checked = Boolean(val);
+    };
+    syncChk('ta-pref-enabled', this.alertsEnabled);
+    syncChk('ta-pref-sound', this.soundEnabled);
+    syncChk('ta-pref-notify', this.desktopNotify);
+    syncChk('ta-pref-speak', this.speakAlert);
+    syncChk('ta-pref-popup', this.browserPopupAlert);
+
+    const histEl = document.getElementById('ta-alert-history-list');
+    if (histEl) {
+      if (!this.alertHistory.length) {
+        histEl.innerHTML = `<div class="time-agent-history-empty">${escapeHtml(
+          isTe ? 'ఇంకా 15-నిమిషాల అలర్ట్‌లు నమోదు కాలేదు.' : 'No 15-minute alerts triggered yet in this session.'
+        )}</div>`;
+      } else {
+        histEl.innerHTML = this.alertHistory
+          .map((item) => `
+            <div class="time-agent-history-row">
+              <span><strong>${escapeHtml(item.time)}</strong> • ${escapeHtml(item.section || '')}</span>
+              <span>${escapeHtml(item.sessionText)} (${escapeHtml(isTe ? 'మొత్తం' : 'Today')}: ${escapeHtml(item.todayText)})</span>
+            </div>
+          `)
+          .join('');
+      }
+    }
+  }
+};
+
 // Bootstrap on DOM ready
 if (typeof window !== 'undefined') {
   window.App = App;
@@ -6676,10 +9332,11 @@ if (typeof window !== 'undefined') {
   window.VoiceService = VoiceService;
   window.VoiceAssistant = VoiceAssistant;
   window.StorageManager = StorageManager;
+  window.SiteTimeAgent = SiteTimeAgent;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { App, ChatEngine, QuizEngine, AnalyticsEngine, PlannerEngine, AdminEngine, VoiceService, VoiceAssistant, StorageManager };
+  module.exports = { App, ChatEngine, QuizEngine, AnalyticsEngine, PlannerEngine, AdminEngine, VoiceService, VoiceAssistant, StorageManager, SiteTimeAgent };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
