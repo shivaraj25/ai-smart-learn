@@ -34,24 +34,23 @@
         </div>
 
         <!-- Navigation Links -->
-        <nav class="nav-links" id="main-nav-links">
+        <nav class="nav-links" id="main-nav-links" aria-label="Main Navigation">
           <span class="nav-item active" data-view="landing" onclick="App.navigate('landing')" data-i18n="nav_home">Home</span>
-          <span class="nav-item" data-view="syllabus" onclick="App.navigate('syllabus')" data-i18n="nav_syllabus">AP Syllabus</span>
-          <span class="nav-item" data-view="dashboard" onclick="App.navigate('dashboard')" data-i18n="nav_dashboard">Student Dashboard</span>
-          <span class="nav-item" data-view="chat" onclick="App.navigate('chat')" data-i18n="nav_ai_teacher">AI Teacher</span>
-          <button type="button" class="nav-item" id="nav-quick-quiz" onclick="App.openQuickQuiz()" data-i18n="nav_quiz">AI Quiz</button>
+          <span class="nav-item" data-view="syllabus" onclick="App.navigate('syllabus')" data-i18n="nav_subjects">Subjects</span>
+          <span class="nav-item" data-view="chat" onclick="App.navigate('chat')" data-i18n="nav_ai_tutor">AI Tutor</span>
+          <span class="nav-item" data-view="analytics" onclick="App.navigate('analytics')" data-i18n="nav_learning_progress">Learning Progress</span>
           <span class="nav-item" id="nav-item-admin" data-view="admin" onclick="App.navigate('admin')" style="display: none;">👑 Admin Portal</span>
           <div class="nav-explore-wrapper">
             <button type="button" class="nav-explore-btn" id="nav-explore-toggle" aria-haspopup="true" aria-expanded="false" onclick="App.toggleExploreMenu(event)">
-              <span class="nav-explore-label" data-en="Explore" data-te="మరిన్ని">Explore</span>
+              <span class="nav-explore-label" data-en="Resources" data-te="వనరులు" data-i18n="nav_resources">Resources</span>
               <span class="nav-explore-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="nav-explore-menu" id="nav-explore-menu" role="menu" aria-labelledby="nav-explore-toggle">
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="dashboard" onclick="App.navigate('dashboard')" data-i18n="nav_dashboard">Student Dashboard</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="syllabus" onclick="App.navigate('syllabus')" data-i18n="nav_syllabus">AP SCERT Syllabus</button>
-              <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="analytics" onclick="App.navigate('analytics')" data-i18n="nav_analytics">Progress & Analytics</button>
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" id="nav-quick-quiz" onclick="App.openQuickQuiz()" data-i18n="nav_quiz">AI Quiz</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="planner" onclick="App.navigate('planner')" data-i18n="nav_planner">Study Planner</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('features')" data-i18n="nav_features">Features</button>
-              <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('subjects')" data-i18n="nav_subjects">Subjects</button>
               <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('pedagogy')" data-i18n="nav_how_it_works">9-Step Method</button>
             </div>
           </div>
@@ -192,7 +191,8 @@
 
           <!-- Hero Right Illustration with Floating Educational Icons -->
           <div class="hero-visual">
-            <div class="hero-illustration-stage">
+            <div class="hero-illustration-stage" id="hero-media-stage">
+              <button type="button" class="media-fs-btn" onclick="App.toggleMediaFullscreen(this)" aria-label="Toggle full screen media view" data-en-aria-label="Toggle full screen media view" data-te-aria-label="పూర్తి స్క్రీన్ వీక్షణ">⛶ Full Screen</button>
               <span class="floating-edu-icon icon-math" aria-hidden="true" title="Mathematics">📐</span>
               <span class="floating-edu-icon icon-science" aria-hidden="true" title="Science">⚛️</span>
               <span class="floating-edu-icon icon-bio" aria-hidden="true" title="Biology">🧬</span>
@@ -219,7 +219,8 @@
 
           <div class="tutor-showcase-grid">
             <aside class="hero-video-showcase glass-card">
-              <div class="hero-video-card" aria-label="AI Smart Learn robot video">
+              <div class="hero-video-card" id="hero-video-stage" aria-label="AI Smart Learn robot video">
+                <button type="button" class="media-fs-btn" onclick="App.toggleMediaFullscreen(this)" aria-label="Toggle full screen video view" data-en-aria-label="Toggle full screen video view" data-te-aria-label="వీడియో పూర్తి స్క్రీన్">⛶ Full Screen</button>
                 <video id="hero-robot-video" controls playsinline preload="metadata" poster="assets/hero-banner.png" aria-label="Learn With AI Smart Learn robot video">
                   <source src="assets/intro.mp4" type="video/mp4">
                   Your browser does not support HTML video.
@@ -422,49 +423,112 @@
 
           <div class="pedagogy-grid">
             <div class="pedagogy-card">
-              <div class="step-num">1</div>
+              <div class="step-card-head">
+                <div class="step-num">1</div>
+                <span class="step-card-icon" aria-hidden="true">🔍</span>
+              </div>
               <h4 data-i18n="step1_title">1. Understand Question</h4>
               <p data-i18n="step1_desc">Extracts core inquiry and intent.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 1 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">2</div>
+              <div class="step-card-head">
+                <div class="step-num">2</div>
+                <span class="step-card-icon" aria-hidden="true">🎯</span>
+              </div>
               <h4 data-i18n="step2_title">2. Detect Class Level</h4>
               <p data-i18n="step2_desc">Tunes depth for Class 1 to 10.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 2 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">3</div>
+              <div class="step-card-head">
+                <div class="step-num">3</div>
+                <span class="step-card-icon" aria-hidden="true">💬</span>
+              </div>
               <h4 data-i18n="step3_title">3. Simple Language</h4>
               <p data-i18n="step3_desc">Delivers clean, jargon-free explanations in EN or TE.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 3 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">4</div>
+              <div class="step-card-head">
+                <div class="step-num">4</div>
+                <span class="step-card-icon" aria-hidden="true">🌍</span>
+              </div>
               <h4 data-i18n="step4_title">4. Real-life Analogy</h4>
               <p data-i18n="step4_desc">Connects abstract ideas to daily familiar objects.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 4 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">5</div>
+              <div class="step-card-head">
+                <div class="step-num">5</div>
+                <span class="step-card-icon" aria-hidden="true">🧩</span>
+              </div>
               <h4 data-i18n="step5_title">5. Step-by-Step Breakdown</h4>
               <p data-i18n="step5_desc">Divides heavy calculations or theorems into bite-sized units.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 5 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">6</div>
+              <div class="step-card-head">
+                <div class="step-num">6</div>
+                <span class="step-card-icon" aria-hidden="true">📐</span>
+              </div>
               <h4 data-i18n="step6_title">6. Formulas & Diagrams</h4>
               <p data-i18n="step6_desc">Provides clear formulas and structural diagrams.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 6 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">7</div>
+              <div class="step-card-head">
+                <div class="step-num">7</div>
+                <span class="step-card-icon" aria-hidden="true">❓</span>
+              </div>
               <h4 data-i18n="step7_title">7. Check Understanding</h4>
               <p data-i18n="step7_desc">Asks 2 gentle follow-up questions to check grasp.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 7 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">8</div>
+              <div class="step-card-head">
+                <div class="step-num">8</div>
+                <span class="step-card-icon" aria-hidden="true">✨</span>
+              </div>
               <h4 data-i18n="step8_title">8. Polite Correction</h4>
               <p data-i18n="step8_desc">Encourages students and explains misconceptions warmly.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 8 with AI Teacher">→</button>
+              </div>
             </div>
             <div class="pedagogy-card">
-              <div class="step-num">9</div>
+              <div class="step-card-head">
+                <div class="step-num">9</div>
+                <span class="step-card-icon" aria-hidden="true">📝</span>
+              </div>
               <h4 data-i18n="step9_title">9. Summary Revision</h4>
               <p data-i18n="step9_desc">Gives quick bullet points for final exam revision.</p>
+              <div class="step-card-footer">
+                <span class="step-card-track" aria-hidden="true"></span>
+                <button type="button" class="step-arrow-btn" onclick="App.navigate('chat')" aria-label="Try step 9 with AI Teacher">→</button>
+              </div>
             </div>
           </div>
         </div>
@@ -707,56 +771,56 @@
 
           <div class="quick-access-grid">
             <div class="quick-card" onclick="App.navigate('chat')">
-              <div class="quick-icon-wrap" style="background: #eff6ff; color: #2563eb;">👩‍🏫</div>
+              <div class="quick-icon-wrap asl-icon-blue">👩‍🏫</div>
               <h4 data-i18n="qa_ai_teacher">AI Personal Teacher</h4>
               <p data-i18n="qa_ai_teacher_desc">Clear any doubt step-by-step with real-life examples in simple words.</p>
               <span class="quick-badge-tag badge-blue">Chat Online</span>
             </div>
 
             <div class="quick-card" onclick="App.navigate('chat')">
-              <div class="quick-icon-wrap" style="background: #faf5ff; color: #7c3aed;">🎙️</div>
+              <div class="quick-icon-wrap asl-icon-purple">🎙️</div>
               <h4 data-i18n="qa_voice_teacher">Voice AI Teacher</h4>
               <p data-i18n="qa_voice_teacher_desc">Speak in Telugu or English and listen to answers naturally.</p>
               <span class="quick-badge-tag badge-ai">Bilingual Speech</span>
             </div>
 
             <div class="quick-card" onclick="App.handleQuickAction('my_subjects')">
-              <div class="quick-icon-wrap" style="background: #ecfdf5; color: #059669;">📚</div>
+              <div class="quick-icon-wrap asl-icon-green">📚</div>
               <h4 data-i18n="qa_my_subjects">My Subjects</h4>
               <p data-i18n="qa_my_subjects_desc">Explore curriculum chapters, diagrams, and textbook concepts.</p>
               <span class="quick-badge-tag badge-green">AP SCERT</span>
             </div>
 
             <div class="quick-card" onclick="App.handleQuickAction('smart_notes')">
-              <div class="quick-icon-wrap" style="background: #fffbeb; color: #d97706;">📝</div>
+              <div class="quick-icon-wrap asl-icon-amber">📝</div>
               <h4 data-i18n="qa_smart_notes">Smart Notes</h4>
               <p data-i18n="qa_smart_notes_desc">Quick revision bullet points, formulas, and board exam summaries.</p>
-              <span class="quick-badge-tag" style="background: #fef3c7; color: #b45309;">Exam Ready</span>
+              <span class="quick-badge-tag badge-amber">Exam Ready</span>
             </div>
 
             <div class="quick-card" onclick="App.handleQuickAction('homework')">
-              <div class="quick-icon-wrap" style="background: #fff1f2; color: #e11d48;">💡</div>
+              <div class="quick-icon-wrap asl-icon-rose">💡</div>
               <h4 data-i18n="qa_homework">Homework Helper</h4>
               <p data-i18n="qa_homework_desc">Step-by-step problem solver for Math and Science exercises.</p>
-              <span class="quick-badge-tag" style="background: #ffe4e6; color: #be123c;">Step-by-Step</span>
+              <span class="quick-badge-tag badge-rose">Step-by-Step</span>
             </div>
 
             <div class="quick-card" onclick="App.handleQuickAction('quiz')">
-              <div class="quick-icon-wrap" style="background: #e0e7ff; color: #4338ca;">🎯</div>
+              <div class="quick-icon-wrap asl-icon-indigo">🎯</div>
               <h4 data-i18n="qa_quiz">AI Quiz Generator</h4>
               <p data-i18n="qa_quiz_desc">Generate 5-minute practice tests with instant polite feedback.</p>
-              <span class="quick-badge-tag" style="background: #e0e7ff; color: #4338ca;">Points & Badges</span>
+              <span class="quick-badge-tag badge-ai">Points & Badges</span>
             </div>
 
             <div class="quick-card" onclick="App.handleQuickAction('planner')">
-              <div class="quick-icon-wrap" style="background: #f0fdf4; color: #15803d;">📅</div>
+              <div class="quick-icon-wrap asl-icon-green">📅</div>
               <h4 data-i18n="qa_planner">Study Planner</h4>
               <p data-i18n="qa_planner_desc">Daily goals checklist and study timetable tracker.</p>
               <span class="quick-badge-tag badge-green">Streak Alive</span>
             </div>
 
             <div class="quick-card" onclick="App.handleQuickAction('progress')">
-              <div class="quick-icon-wrap" style="background: #f5f3ff; color: #6d28d9;">📈</div>
+              <div class="quick-icon-wrap asl-icon-purple">📈</div>
               <h4 data-i18n="qa_progress">My Progress</h4>
               <p data-i18n="qa_progress_desc">Visual learning history, chapter completion, and weak topic alerts.</p>
               <span class="quick-badge-tag badge-ai">Detailed Analytics</span>
@@ -777,7 +841,7 @@
 
           <div class="metrics-grid-4">
             <div class="metric-card">
-              <div class="metric-icon-box" style="background: #eff6ff; color: #2563eb;">📚</div>
+              <div class="metric-icon-box asl-icon-blue">📚</div>
               <div>
                 <div class="metric-val" id="metric-lessons-val">24 / 32</div>
                 <div class="metric-lbl" data-i18n="metric_lessons">Lessons Completed (75%)</div>
@@ -788,7 +852,7 @@
             </div>
 
             <div class="metric-card">
-              <div class="metric-icon-box" style="background: #ecfdf5; color: #059669;">🎯</div>
+              <div class="metric-icon-box asl-icon-green">🎯</div>
               <div>
                 <div class="metric-val" id="metric-quiz-val">88%</div>
                 <div class="metric-lbl" data-i18n="metric_quiz">Avg Quiz Score (Grade A)</div>
@@ -799,7 +863,7 @@
             </div>
 
             <div class="metric-card">
-              <div class="metric-icon-box" style="background: #fffbeb; color: #d97706;">⏱️</div>
+              <div class="metric-icon-box asl-icon-amber">⏱️</div>
               <div>
                 <div class="metric-val" id="metric-hours-val">18.5 Hrs</div>
                 <div class="metric-lbl" data-i18n="metric_hours">Study Hours This Week</div>
@@ -810,11 +874,11 @@
             </div>
 
             <div class="metric-card">
-              <div class="metric-icon-box" style="background: #faf5ff; color: #7c3aed;">🔥</div>
+              <div class="metric-icon-box asl-icon-purple">🔥</div>
               <div>
                 <div class="metric-val" id="metric-streak-val">4 Days</div>
                 <div class="metric-lbl" data-i18n="metric_streak">Active Learning Streak</div>
-                <div style="font-size: 0.75rem; color: #059669; font-weight: 700; margin-top: 0.35rem;">● Goal: Reach 7 Days!</div>
+                <div class="asl-streak-goal">● Goal: Reach 7 Days!</div>
               </div>
             </div>
           </div>
@@ -1085,6 +1149,10 @@
               <button type="button" class="chat-subject-pill" data-subject="Telugu" onclick="ChatEngine.selectSubject('Telugu')">
                 <span class="pill-emoji">✍️</span>
                 <span class="pill-name" data-i18n="sub_telugu">Telugu</span>
+              </button>
+              <button type="button" class="chat-subject-pill" data-subject="Hindi" onclick="ChatEngine.selectSubject('Hindi')">
+                <span class="pill-emoji">📝</span>
+                <span class="pill-name">हिन्दी</span>
               </button>
               <button type="button" class="chat-subject-pill" data-subject="Social Studies" onclick="ChatEngine.selectSubject('Social Studies')">
                 <span class="pill-emoji">🌍</span>
@@ -1515,7 +1583,7 @@
         <!-- 2. Top 4 KPI Metrics Row -->
         <div class="analytics-kpi-grid">
           <div class="analytics-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">🎯</div>
+            <div class="kpi-icon-wrap asl-icon-blue">🎯</div>
             <div>
               <div class="kpi-num" id="an-total-quizzes">0</div>
               <div class="kpi-lbl" data-i18n="kpi_quizzes_attempted">Total Quizzes Attempted</div>
@@ -1524,7 +1592,7 @@
           </div>
 
           <div class="analytics-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #ecfdf5; color: #059669;">🏆</div>
+            <div class="kpi-icon-wrap asl-icon-green">🏆</div>
             <div>
               <div class="kpi-num" id="an-avg-score">--%</div>
               <div class="kpi-lbl" data-i18n="kpi_avg_score">Average Quiz Score</div>
@@ -1533,7 +1601,7 @@
           </div>
 
           <div class="analytics-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">⏱️</div>
+            <div class="kpi-icon-wrap asl-icon-amber">⏱️</div>
             <div>
               <div class="kpi-num" id="an-total-hours">14.5 Hrs</div>
               <div class="kpi-lbl" data-i18n="kpi_learning_hours">Total Learning Hours</div>
@@ -1542,7 +1610,7 @@
           </div>
 
           <div class="analytics-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #fff1f2; color: #e11d48;">🔥</div>
+            <div class="kpi-icon-wrap asl-icon-rose">🔥</div>
             <div>
               <div class="kpi-num" id="an-streak-days">4 Days</div>
               <div class="kpi-lbl" data-i18n="kpi_active_streak">Active Learning Streak</div>
@@ -1777,7 +1845,7 @@
         <!-- 3. Top 4 Daily Progress KPI Cards -->
         <div class="planner-kpi-grid">
           <div class="planner-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">🎯</div>
+            <div class="kpi-icon-wrap asl-icon-blue">🎯</div>
             <div style="flex: 1;">
               <div class="kpi-num" id="pl-tasks-completed-num">0 / 0</div>
               <div class="kpi-lbl" data-i18n="kpi_daily_tasks">Daily Goal Completion</div>
@@ -1789,7 +1857,7 @@
           </div>
 
           <div class="planner-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #f0fdf4; color: #16a34a;">⏱️</div>
+            <div class="kpi-icon-wrap asl-icon-green">⏱️</div>
             <div>
               <div class="kpi-num" id="pl-time-logged-num">0 / 120 Mins</div>
               <div class="kpi-lbl" data-i18n="kpi_study_time_today">Study Time Target</div>
@@ -1798,7 +1866,7 @@
           </div>
 
           <div class="planner-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">📝</div>
+            <div class="kpi-icon-wrap asl-icon-amber">📝</div>
             <div>
               <div class="kpi-num" id="pl-pending-tasks-num">0 Tasks</div>
               <div class="kpi-lbl" data-i18n="kpi_pending_tasks">Pending Revision Tasks</div>
@@ -1807,7 +1875,7 @@
           </div>
 
           <div class="planner-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #fff1f2; color: #e11d48;">🔥</div>
+            <div class="kpi-icon-wrap asl-icon-rose">🔥</div>
             <div>
               <div class="kpi-num" id="pl-streak-num">4 Days</div>
               <div class="kpi-lbl" data-i18n="kpi_learning_streak">Active Study Streak</div>
@@ -1959,7 +2027,7 @@
         <!-- 4 Top System KPI Cards -->
         <div class="admin-kpi-grid">
           <div class="admin-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">👥</div>
+            <div class="kpi-icon-wrap asl-icon-blue">👥</div>
             <div>
               <div class="kpi-num" id="admin-kpi-students">0</div>
               <div class="kpi-lbl">Total Registered Students</div>
@@ -1968,7 +2036,7 @@
           </div>
 
           <div class="admin-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #f0fdf4; color: #16a34a;">🎯</div>
+            <div class="kpi-icon-wrap asl-icon-green">🎯</div>
             <div>
               <div class="kpi-num" id="admin-kpi-quizzes">0</div>
               <div class="kpi-lbl">Total Quizzes Attempted</div>
@@ -1977,7 +2045,7 @@
           </div>
 
           <div class="admin-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">🏆</div>
+            <div class="kpi-icon-wrap asl-icon-amber">🏆</div>
             <div>
               <div class="kpi-num" id="admin-kpi-avg-score">--%</div>
               <div class="kpi-lbl">Platform Average Score</div>
@@ -1986,7 +2054,7 @@
           </div>
 
           <div class="admin-kpi-card">
-            <div class="kpi-icon-wrap" style="background: #fdf4ff; color: #9333ea;">🤖</div>
+            <div class="kpi-icon-wrap asl-icon-purple">🤖</div>
             <div>
               <div class="kpi-num" style="font-size: 1.15rem;" id="admin-kpi-ai-status">Checking...</div>
               <div class="kpi-lbl">AI Gateway Status</div>
@@ -2277,9 +2345,9 @@
           </select>
         </div>
 
-        <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; margin-bottom: 1.25rem;">
+        <div class="asl-modal-subcard">
           <strong style="font-size: 0.85rem; color: var(--color-text-main);">🔔 Notification Status:</strong>
-          <p style="font-size: 0.8rem; color: var(--color-text-muted); margin: 4px 0 8px 0;">
+          <p style="font-size: 0.8rem; color: var(--color-text-secondary); margin: 4px 0 8px 0;">
             Desktop notifications keep your daily streak alive. Test a simulated alert now:
           </p>
           <button type="button" class="btn btn-outline btn-sm" onclick="PlannerEngine.testReminderAlert()">
@@ -2391,7 +2459,7 @@
 
         <!-- Admin Login Form -->
         <form id="form-admin" style="display: none;" onsubmit="event.preventDefault(); App.handleAdminLogin();">
-          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; margin-bottom: 1rem; font-size: 0.8rem; color: #1e40af;">
+          <div class="asl-admin-info-box">
             🔒 <strong>Administrator Operations Portal:</strong> Access role-protected platform analytics, student records management, and audit logs.
           </div>
           <div class="form-group">
@@ -2403,7 +2471,7 @@
             <input type="password" class="form-input" id="admin-login-password" value="Admin@12345" required>
             <span style="font-size: 0.75rem; color: var(--color-text-muted);">Default admin credentials pre-filled</span>
           </div>
-          <button type="submit" class="btn btn-primary w-full btn-lg" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">Log In to Admin Operations 👑</button>
+          <button type="submit" class="btn btn-ai w-full btn-lg">Log In to Admin Operations 👑</button>
         </form>
       </div>
     </div>
@@ -2631,6 +2699,19 @@
     <script src="ap-scert-syllabus.js"></script>
     <script src="ap-scert-syllabus-6-10.js"></script>
     <script src="ap-scert-chapter-details.js"></script>
+    <script src="ap-scert-class5-10-packs.js"></script>
+    <script src="data/content-enhancer.js"></script>
+    <script src="data/svg-diagrams.js"></script>
+    <script src="data/class1/index.js"></script>
+    <script src="data/class2/index.js"></script>
+    <script src="data/class3/index.js"></script>
+    <script src="data/class4/index.js"></script>
+    <script src="data/class5/index.js"></script>
+    <script src="data/class6/index.js"></script>
+    <script src="data/class7/index.js"></script>
+    <script src="data/class8/index.js"></script>
+    <script src="data/class9/index.js"></script>
+    <script src="data/class10/index.js"></script>
     <script src="syllabus-engine.js"></script>
 
     <!-- Master JavaScript Controller (Phase 1, 2, 3 & 4) -->

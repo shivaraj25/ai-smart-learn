@@ -21,6 +21,9 @@ const TRANSLATIONS = {
     nav_syllabus: "AP Syllabus",
     nav_dashboard: "Student Dashboard",
     nav_ai_teacher: "AI Teacher",
+    nav_ai_tutor: "AI Tutor",
+    nav_learning_progress: "Learning Progress",
+    nav_resources: "Resources",
     nav_features: "Features",
     nav_subjects: "Subjects",
     nav_how_it_works: "9-Step Method",
@@ -255,6 +258,9 @@ const TRANSLATIONS = {
     nav_syllabus: "AP సిలబస్",
     nav_dashboard: "విద్యార్థి డ్యాష్‌బోర్డ్",
     nav_ai_teacher: "AI టీచర్",
+    nav_ai_tutor: "AI గురువు",
+    nav_learning_progress: "అభ్యాస పురోగతి",
+    nav_resources: "వనరులు",
     nav_features: "ఫీచర్లు",
     nav_subjects: "సబ్జెక్టులు",
     nav_how_it_works: "9-దశల విధానం",
@@ -1900,6 +1906,30 @@ const VoiceAssistant = {
           return;
         }
 
+        if (sec.id === 'syl-sec-detailed' || sec.classList.contains('syl-detailed-section')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-detailed-p, .syl-domain-box h4, .syl-domain-box p, .syl-domain-box li, .syl-padartha-row').forEach(node => pushFromBlock(node, secLabel || 'Detailed Lesson Explanation'));
+          return;
+        }
+
+        if (sec.id === 'syl-sec-vocabulary' || sec.classList.contains('syl-vocabulary-section')) {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-vocab-card .syl-vocab-word, .syl-vocab-card .syl-vocab-meaning, .syl-vocab-card .syl-vocab-simple, .syl-vocab-card .syl-vocab-example').forEach(node => pushFromBlock(node, secLabel || 'Vocabulary & Meanings'));
+          return;
+        }
+
+        if (sec.id === 'syl-sec-diagram') {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-diagram-caption, .syl-diagram-desc, .syl-diagram-part-item').forEach(node => pushFromBlock(node, secLabel || 'Diagrams & Key Parts'));
+          return;
+        }
+
+        if (sec.id === 'syl-sec-applications') {
+          if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
+          sec.querySelectorAll('.syl-apps-list li').forEach(li => pushFromBlock(li, secLabel || 'Real-Life Applications'));
+          return;
+        }
+
         if (sec.querySelector('.syl-intro-text')) {
           if (secTitleEl) pushFromBlock(secTitleEl, secLabel);
           const introP = sec.querySelector('.syl-intro-text');
@@ -2020,10 +2050,12 @@ const VoiceAssistant = {
     const storedLang = typeof StorageManager !== 'undefined' ? StorageManager.getLang() : this.currentLanguage;
     const targetLang = options.lang || (storedLang === 'te' ? 'te' : (this.currentLanguage === 'te' ? 'te' : 'en'));
 
-    // Build exact spoken items (preserve both standalone numbers and numbered content, auto-routing Telugu script)
+    // Build exact spoken items (preserve both standalone numbers and numbered content, auto-routing Hindi & Telugu script)
     const playableItems = [];
     items.forEach(item => {
-      const itemLang = this.containsTeluguScript(item.text) ? 'te' : targetLang;
+      const itemLang = this.containsHindiScript(item.text)
+        ? 'hi'
+        : (this.containsTeluguScript(item.text) ? 'te' : targetLang);
       const speechText = this.prepareSpeechText(item.text, itemLang);
       if (speechText && !this.isCountingOrJunkText(speechText)) {
         playableItems.push({
@@ -2150,7 +2182,9 @@ const VoiceAssistant = {
           this.lastSpeechDebugLog.speechQueue.push(textToSpeak);
         }
         console.log('Speaking text:', textToSpeak);
-        const chunkLang = this.containsTeluguScript(textToSpeak) ? 'te' : (currentItem.lang || targetLang);
+        const chunkLang = this.containsHindiScript(textToSpeak)
+          ? 'hi'
+          : (this.containsTeluguScript(textToSpeak) ? 'te' : (currentItem.lang || targetLang));
         const chunkMod = chunkLang === targetLang
           ? { chosenVoice, utteranceRate, utterancePitch, langTag, usingTeluguFallback }
           : this.getVoiceModulation(chunkLang, options);
@@ -2217,8 +2251,8 @@ const VoiceAssistant = {
 
   prepareSpeechText(rawText, targetLang = 'en') {
     if (!rawText || typeof rawText !== 'string') return '';
-    const isTe = targetLang === 'te';
-    const isTeluguContent = isTe || this.containsTeluguScript(rawText);
+    const isTeluguContent = targetLang === 'te' || this.containsTeluguScript(rawText);
+    const isHindiContent = !isTeluguContent && (targetLang === 'hi' || this.containsHindiScript(rawText));
     const teOrdinalWords = {
       '1': 'మొదటి', '2': 'రెండవ', '3': 'మూడవ', '4': 'నాల్గవ', '5': 'అయిదవ',
       '6': 'ఆరవ', '7': 'ఏడవ', '8': 'ఎనిమిదవ', '9': 'తొమ్మిదవ', '10': 'పదవ'
@@ -2232,38 +2266,42 @@ const VoiceAssistant = {
       // Strip emojis and decorative pictographs so TTS never reads them literally
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0E\uFE0F]/gu, ' ')
       // Normalize common chemistry/math notations into clear spoken phrases
-      .replace(/C₆H₁₂O₆/g, isTeluguContent ? 'గ్లూకోజ్' : 'glucose C 6 H 12 O 6')
-      .replace(/6CO₂/g, isTeluguContent ? '6 కార్బన్ డయాక్సైడ్' : '6 C O 2')
-      .replace(/CO₂/g, isTeluguContent ? 'కార్బన్ డయాక్సైడ్' : 'C O 2')
-      .replace(/6H₂O/g, isTeluguContent ? '6 నీరు' : '6 H 2 O')
-      .replace(/H₂O/g, isTeluguContent ? 'నీరు' : 'H 2 O')
-      .replace(/6O₂/g, isTeluguContent ? '6 ఆక్సిజన్' : '6 O 2')
-      .replace(/O₂/g, isTeluguContent ? 'ఆక్సిజన్' : 'O 2')
+      .replace(/C₆H₁₂O₆/g, isTeluguContent ? 'గ్లూకోజ్' : (isHindiContent ? 'ग्लूकोज़' : 'glucose C 6 H 12 O 6'))
+      .replace(/6CO₂/g, isTeluguContent ? '6 కార్బన్ డయాక్సైడ్' : (isHindiContent ? '6 कार्बन डाइऑक्साइड' : '6 C O 2'))
+      .replace(/CO₂/g, isTeluguContent ? 'కార్బన్ డయాక్సైడ్' : (isHindiContent ? 'कार्बन डाइऑक्साइड' : 'C O 2'))
+      .replace(/6H₂O/g, isTeluguContent ? '6 నీరు' : (isHindiContent ? '6 जल' : '6 H 2 O'))
+      .replace(/H₂O/g, isTeluguContent ? 'నీరు' : (isHindiContent ? 'जल' : 'H 2 O'))
+      .replace(/6O₂/g, isTeluguContent ? '6 ఆక్సిజన్' : (isHindiContent ? '6 ऑक्सीजन' : '6 O 2'))
+      .replace(/O₂/g, isTeluguContent ? 'ఆక్సిజన్' : (isHindiContent ? 'ऑक्सीजन' : 'O 2'))
       .replace(/₁/g, ' 1')
       .replace(/₂/g, ' 2')
       .replace(/₃/g, ' 3')
       .replace(/₆/g, ' 6')
-      .replace(/²/g, isTeluguContent ? ' స్క్వేర్ ' : ' squared ')
-      .replace(/³/g, isTeluguContent ? ' క్యూబ్ ' : ' cubed ')
-      .replace(/→/g, isTeluguContent ? ', అవుతుంది ' : ', gives ')
-      .replace(/≠/g, isTeluguContent ? ' సమానం కాదు ' : ' is not equal to ')
-      .replace(/≤/g, isTeluguContent ? ' కంటే తక్కువ లేదా సమానం ' : ' less than or equal to ')
-      .replace(/≥/g, isTeluguContent ? ' కంటే ఎక్కువ లేదా సమానం ' : ' greater than or equal to ')
-      .replace(/×/g, isTeluguContent ? ' గుణకారం ' : ' times ')
-      .replace(/÷/g, isTeluguContent ? ' భాగహారం ' : ' divided by ')
-      .replace(/±/g, isTeluguContent ? ' ప్లస్ లేదా మైనస్ ' : ' plus or minus ')
-      .replace(/√/g, isTeluguContent ? ' వర్గమూలం ' : ' square root of ')
-      .replace(/°/g, isTeluguContent ? ' డిగ్రీలు' : ' degrees')
-      .replace(/%/g, isTeluguContent ? ' శాతం' : ' percent')
-      .replace(/=/g, isTeluguContent ? ' సమానం ' : ' equals ')
+      .replace(/²/g, isTeluguContent ? ' స్క్వేర్ ' : (isHindiContent ? ' वर्ग ' : ' squared '))
+      .replace(/³/g, isTeluguContent ? ' క్యూబ్ ' : (isHindiContent ? ' घन ' : ' cubed '))
+      .replace(/→/g, isTeluguContent ? ', అవుతుంది ' : (isHindiContent ? ', बनता है ' : ', gives '))
+      .replace(/≠/g, isTeluguContent ? ' సమానం కాదు ' : (isHindiContent ? ' बराबर नहीं ' : ' is not equal to '))
+      .replace(/≤/g, isTeluguContent ? ' కంటే తక్కువ లేదా సమానం ' : (isHindiContent ? ' से कम या बराबर ' : ' less than or equal to '))
+      .replace(/≥/g, isTeluguContent ? ' కంటే ఎక్కువ లేదా సమానం ' : (isHindiContent ? ' से अधिक या बराबर ' : ' greater than or equal to '))
+      .replace(/×/g, isTeluguContent ? ' గుణకారం ' : (isHindiContent ? ' गुणा ' : ' times '))
+      .replace(/÷/g, isTeluguContent ? ' భాగహారం ' : (isHindiContent ? ' भाग ' : ' divided by '))
+      .replace(/±/g, isTeluguContent ? ' ప్లస్ లేదా మైనస్ ' : (isHindiContent ? ' धन या ऋण ' : ' plus or minus '))
+      .replace(/√/g, isTeluguContent ? ' వర్గమూలం ' : (isHindiContent ? ' वर्गमूल ' : ' square root of '))
+      .replace(/°/g, isTeluguContent ? ' డిగ్రీలు' : (isHindiContent ? ' डिग्री' : ' degrees'))
+      .replace(/%/g, isTeluguContent ? ' శాతం' : (isHindiContent ? ' प्रतिशत' : ' percent'))
+      .replace(/=/g, isTeluguContent ? ' సమానం ' : (isHindiContent ? ' बराबर ' : ' equals '))
       // Convert bullets, semicolons, non-numeric slashes, colons after labels, dashes, and line breaks into clear pauses
-      .replace(/(?<!\d)\/(?!\d)/g, isTeluguContent ? ' లేదా ' : ' or ');
+      .replace(/(?<!\d)\/(?!\d)/g, isTeluguContent ? ' లేదా ' : (isHindiContent ? ' या ' : ' or '));
 
     if (isTeluguContent) {
       cleanedText = cleanedText
         .replace(/["“”‘’']/g, ' ')
         .replace(/\(([^)]+)\)/g, ', $1, ')
         .replace(/\b(\d+)వ(?=\s|$|[,.!?])/g, (_, num) => teOrdinalWords[num] || `${num} వ`);
+    } else if (isHindiContent) {
+      cleanedText = cleanedText
+        .replace(/["“”‘’']/g, ' ')
+        .replace(/\(([^)]+)\)/g, ', $1, ');
     }
 
     cleanedText = cleanedText
@@ -2288,6 +2326,10 @@ const VoiceAssistant = {
 
   containsTeluguScript(text) {
     return /[\u0C00-\u0C7F]/.test(String(text || ''));
+  },
+
+  containsHindiScript(text) {
+    return /[\u0900-\u097F]/.test(String(text || ''));
   },
 
   getAvailableVoices() {
@@ -2512,6 +2554,25 @@ const VoiceAssistant = {
       })[0] || null;
     }
 
+    if (targetLang === 'hi') {
+      const hiVoices = voices.filter(v =>
+        (v.lang && v.lang.toLowerCase().replace(/_/g, '-').startsWith('hi')) ||
+        (v.name && /hindi|हिन्दी|हिंदी|madhur|swara|kalpana|hemant/i.test(v.name))
+      );
+      if (!hiVoices.length) return null;
+      return [...hiVoices].sort((a, b) => {
+        const scoreHi = (v) => {
+          const n = (v.name || '').toLowerCase();
+          let s = scoreBaseQuality(v);
+          if (/natural|neural|online/.test(n)) s += 100;
+          if (/madhur|swara|google हिन्दी|google hindi|hemant|kalpana/.test(n)) s += 70;
+          if (/madhur|hemant/.test(n) && isBoy) s += 50;
+          return s;
+        };
+        return scoreHi(b) - scoreHi(a);
+      })[0] || null;
+    }
+
     const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
     if (!enVoices.length) return null;
 
@@ -2532,7 +2593,7 @@ const VoiceAssistant = {
   },
 
   getVoiceModulation(targetLang, options = {}) {
-    const lang = targetLang === 'te' ? 'te' : 'en';
+    const lang = targetLang === 'te' ? 'te' : (targetLang === 'hi' ? 'hi' : 'en');
     const reqGender = options.voiceGender || options.gender;
     const activeGender = reqGender === 'boy' || reqGender === 'girl'
       ? reqGender
@@ -2543,7 +2604,8 @@ const VoiceAssistant = {
     });
     const rawVoices = this.getAvailableVoices();
     const usingTeluguFallback = lang === 'te' && !chosenVoice && rawVoices.length > 0;
-    if (usingTeluguFallback) {
+    const usingHindiFallback = lang === 'hi' && !chosenVoice && rawVoices.length > 0;
+    if (usingTeluguFallback || usingHindiFallback) {
       chosenVoice = this.selectBestVoice('en', {
         voiceGender: activeGender,
         preferIndianEnglish: true
@@ -2553,20 +2615,20 @@ const VoiceAssistant = {
     const preferredRate = Number.isFinite(rawRate) ? rawRate : (parseFloat(this.rate) || this.REFERENCE_VOICE_PROFILE.rate);
     let utteranceRate = Math.max(0.65, Math.min(1.25, preferredRate));
 
-    if (lang === 'te' && !usingTeluguFallback) {
-      // Native Telugu AI voices sound clearer and less slurred at ~0.85x than 0.72x
+    if ((lang === 'te' || lang === 'hi') && !usingTeluguFallback && !usingHindiFallback) {
+      // Native Telugu & Hindi neural AI voices sound clearest at ~0.85x rather than slow 0.72x
       utteranceRate = Math.max(0.80, Math.min(1.15, Number.isFinite(rawRate) ? rawRate : (preferredRate <= 0.78 ? 0.85 : preferredRate)));
-    } else if (usingTeluguFallback) {
+    } else if (usingTeluguFallback || usingHindiFallback) {
       utteranceRate = Math.max(0.75, Math.min(0.92, preferredRate + 0.06));
     }
 
     const chosenName = (chosenVoice?.name || '').toLowerCase();
-    const isFemaleVoice = /\bfemale\b|shruti|neerja|heera|raveena|veena|aditi|kajal|kalpana|aria|jenny|sonia|libby|samantha|zira|emma|ava/i.test(chosenName);
-    const isMaleVoice = /\bmale\b|mohan|prabhat|ravi|rishi|hemant|david|mark|george|daniel|ryan|guy|alex/i.test(chosenName);
+    const isFemaleVoice = /\bfemale\b|shruti|swara|kalpana|neerja|heera|raveena|veena|aditi|kajal|aria|jenny|sonia|libby|samantha|zira|emma|ava/i.test(chosenName);
+    const isMaleVoice = /\bmale\b|mohan|madhur|hemant|prabhat|ravi|rishi|david|mark|george|daniel|ryan|guy|alex/i.test(chosenName);
 
     let defaultPitch = this.REFERENCE_VOICE_PROFILE.pitchNativeMale;
-    if (lang === 'te' && !usingTeluguFallback) {
-      // Keep native Telugu neural voice pitch at pure 1.0 to avoid vocal artifacts or muffling
+    if ((lang === 'te' || lang === 'hi') && !usingTeluguFallback && !usingHindiFallback) {
+      // Keep native Telugu & Hindi neural voices at pure 1.0 pitch for crisp pronunciation
       defaultPitch = 1.0;
     } else if (activeGender === 'boy') {
       defaultPitch = isFemaleVoice
@@ -2576,8 +2638,8 @@ const VoiceAssistant = {
       defaultPitch = isMaleVoice ? 1.1 : 1.0;
     }
     const utterancePitch = Number.isFinite(options.pitch) ? options.pitch : defaultPitch;
-    const langTag = chosenVoice?.lang || (usingTeluguFallback ? 'en-IN' : (lang === 'te' ? 'te-IN' : 'en-IN'));
-    return { chosenVoice, utteranceRate, utterancePitch, langTag, activeGender, usingTeluguFallback };
+    const langTag = chosenVoice?.lang || ((usingTeluguFallback || usingHindiFallback) ? 'en-IN' : (lang === 'te' ? 'te-IN' : (lang === 'hi' ? 'hi-IN' : 'en-IN')));
+    return { chosenVoice, utteranceRate, utterancePitch, langTag, activeGender, usingTeluguFallback, usingHindiFallback };
   },
 
   setVoiceGender(gender) {
@@ -2619,7 +2681,9 @@ const VoiceAssistant = {
     this.lastText = text;
 
     const targetLang = options.lang || this.currentLanguage;
-    const effectiveLang = this.containsTeluguScript(text) ? 'te' : targetLang;
+    const effectiveLang = this.containsHindiScript(text)
+      ? 'hi'
+      : (this.containsTeluguScript(text) ? 'te' : targetLang);
     const cleanText = this.prepareSpeechText(text, effectiveLang);
     if (!cleanText || this.isCountingOrJunkText(cleanText)) {
       if (!options.silentEmpty) this.notifyNoContentAvailable(options);
@@ -2665,7 +2729,9 @@ const VoiceAssistant = {
 
       const textToSpeak = this.speechQueue[idx];
       console.log('Speaking text:', textToSpeak);
-      const chunkLang = this.containsTeluguScript(textToSpeak) ? 'te' : effectiveLang;
+      const chunkLang = this.containsHindiScript(textToSpeak)
+        ? 'hi'
+        : (this.containsTeluguScript(textToSpeak) ? 'te' : effectiveLang);
       const chunkMod = chunkLang === effectiveLang
         ? { chosenVoice, utteranceRate, utterancePitch, langTag }
         : this.getVoiceModulation(chunkLang, options);
@@ -3864,9 +3930,17 @@ const ChatEngine = {
       else pill.classList.remove('active');
     });
     this.renderSuggestedChips();
-    const isTe = StorageManager.getLang() === 'te';
-    const subLabel = isTe ? this.getTeluguSubjectName(subjectName) : subjectName;
-    App.showToast(`Selected Subject: ${subLabel} 📚`, "🎯");
+    const grade = StorageManager.getGrade();
+    const isFixedHi = subjectName === 'Hindi' && grade >= 6 && grade <= 10;
+    const isFixedTe = subjectName === 'Telugu';
+    const isTe = isFixedTe || StorageManager.getLang() === 'te';
+    const subLabel = isFixedHi ? 'हिन्दी (द्वितीय भाषा)' : (isTe ? this.getTeluguSubjectName(subjectName) : subjectName);
+    App.showToast(
+      isFixedHi
+        ? `चयनित विषय: ${subLabel} 📚`
+        : (isFixedTe ? `ఎంచుకున్న సబ్జెక్టు: ${subLabel} 📚` : `Selected Subject: ${subLabel} 📚`),
+      "🎯"
+    );
   },
 
   getTeluguSubjectName(sub) {
@@ -3879,6 +3953,7 @@ const ChatEngine = {
       'Computer Science': 'కంప్యూటర్ సైన్స్ (Computer Science)',
       'English': 'ఆంగ్లం (English)',
       'Telugu': 'తెలుగు (Telugu)',
+      'Hindi': 'हिन्दी (द्वितीय भाषा)',
       'Social Studies': 'సాంఘిక శాస్త్రం (Social Studies)'
     };
     return map[sub] || sub;
@@ -4237,8 +4312,9 @@ const ChatEngine = {
     }
 
     const grade = StorageManager.getGrade();
-    const lang = StorageManager.getLang();
+    const uiLang = StorageManager.getLang();
     const subject = this.currentSubject || "Mathematics";
+    const lang = subject === 'Hindi' && grade >= 6 && grade <= 10 ? 'hi' : (subject === 'Telugu' ? 'te' : uiLang);
 
     await new Promise(resolve => setTimeout(resolve, 350));
 
@@ -4269,11 +4345,13 @@ const ChatEngine = {
 
   askSampleDemoQuestion() {
     const grade = StorageManager.getGrade();
-    const isTe = StorageManager.getLang() === 'te';
     const subject = this.currentSubject || "Science";
-    const sampleQ = isTe
-      ? `తరగతి ${grade} ${this.getTeluguSubjectName(subject)} లో కిరణజన్య సంయోగక్రియ లేదా ముఖ్యమైన అంశాన్ని వివరించండి`
-      : `Explain an important Class ${grade} ${subject} topic step by step with real life examples`;
+    const isTe = subject === 'Telugu' || StorageManager.getLang() === 'te';
+    const sampleQ = subject === 'Hindi' && grade >= 6 && grade <= 10
+      ? `कक्षा ${grade} हिन्दी के किसी महत्वपूर्ण पाठ और उसके व्याकरण को सरल उदाहरणों के साथ समझाइए।`
+      : (isTe
+        ? `తరగతి ${grade} ${this.getTeluguSubjectName(subject)} లో ముఖ్యమైన అంశాన్ని వివరించండి`
+        : `Explain an important Class ${grade} ${subject} topic step by step with real life examples`);
     this.sendMessage(sampleQ, 'sample_demo');
   },
 
@@ -4325,8 +4403,9 @@ const ChatEngine = {
     if (!container) return;
 
     const grade = StorageManager.getGrade();
-    const isTe = StorageManager.getLang() === 'te';
     const sub = this.currentSubject || 'Mathematics';
+    const isFixedHi = sub === 'Hindi' && grade >= 6 && grade <= 10;
+    const isTe = sub === 'Telugu' || StorageManager.getLang() === 'te';
 
     let stage = 'middle';
     if (grade <= 2) stage = 'primary';
@@ -4349,17 +4428,26 @@ const ChatEngine = {
     else if (sub === 'Computer Science') list = isTe
       ? ['💻 అల్గారిథమ్ అంటే ఏమిటి? రోజువారీ ఉదాహరణ చెప్పండి', '🔐 బలమైన పాస్‌వర్డ్‌ను ఎలా ఎంచుకోవాలి?', '🔁 ప్రోగ్రామింగ్‌లో లూప్ ఎలా పనిచేస్తుంది?']
       : ['💻 What is an algorithm? Give an everyday example.', '🔐 How can I choose a strong password?', '🔁 How does a loop work in programming?'];
+    else if (isFixedHi) list = [
+      '📝 संज्ञा, सर्वनाम और विशेषण को सरल उदाहरणों सहित समझाइए',
+      '📖 किसी प्रसिद्ध कविता या दोहे का सरल भावार्थ बताइए',
+      '✍️ औपचारिक व अनौपचारिक पत्र लेखन का सही प्रारूप क्या है?'
+    ];
 
     if (label) {
-      const subName = isTe ? this.getTeluguSubjectName(sub) : sub;
-      label.textContent = isTe
-        ? `తరగతి ${grade} ${subName} కొరకు ప్రశ్నల సూచనలు:`
-        : `Suggested Questions for Class ${grade} ${sub}:`;
+      const subName = isFixedHi ? 'हिन्दी' : (isTe ? this.getTeluguSubjectName(sub) : sub);
+      label.textContent = isFixedHi
+        ? `कक्षा ${grade} ${subName} के लिए सुझाए गए प्रश्न:`
+        : (isTe
+          ? `తరగతి ${grade} ${subName} కొరకు ప్రశ్నల సూచనలు:`
+          : `Suggested Questions for Class ${grade} ${sub}:`);
     }
 
-    const sentenceChip = isTe
-      ? "📖 ఈ పాఠంలోని ప్రతి వాక్యాన్ని ఒక్కొక్కటిగా చదివి సులభంగా వివరించండి"
-      : "📖 Read each sentence of this lesson one by one and explain simply";
+    const sentenceChip = isFixedHi
+      ? "📖 इस पाठ के प्रत्येक वाक्य को एक-एक करके सरल हिंदी में समझाइए"
+      : (isTe
+        ? "📖 ఈ పాఠంలోని ప్రతి వాక్యాన్ని ఒక్కొక్కటిగా చదివి సులభంగా వివరించండి"
+        : "📖 Read each sentence of this lesson one by one and explain simply");
 
     container.innerHTML = [sentenceChip, ...list].map(c => `
       <button type="button" class="suggested-chip" onclick="ChatEngine.askSuggestedQuestion('${escapeQuotes(c)}')">
@@ -5193,7 +5281,22 @@ function explainLessonSentenceBySentence(query, grade, lang, subject) {
 
 function generateLocalOfflinePedagogicalAnswer(query, grade, lang, subject = "Mathematics") {
   const isTe = lang === 'te';
+  const isFixedHi = (subject === "Hindi" || /[\u0900-\u097F]/.test(query)) && Number(grade) >= 6 && Number(grade) <= 10;
   const qLower = query.toLowerCase();
+
+  if (isFixedHi) {
+    return `नमस्ते! कक्षा ${grade} हिन्दी (द्वितीय भाषा) — "${query}" की सरल व्याख्या:
+
+1. मुख्य भाव एवं व्याकरण बिंदु:
+पाठ्यपुस्तक के पाठ को ध्यान से पढ़ने पर शब्दार्थ, भावार्थ, संज्ञा-सर्वनाम-विशेषण, मुहावरे तथा वाक्य-रचना की स्पष्ट समझ विकसित होती है।
+
+2. सरल उदाहरण:
+• पाठ के मुख्य अनुच्छेद या पद्यांश का अर्थ अपने सरल शब्दों में लिखें।
+• किसी एक नए शब्द का वाक्य में प्रयोग कीजिए (जैसे: परिश्रम — परिश्रम करने वाले विद्यार्थी सदैव सफल होते हैं)।
+
+3. अभ्यास सुझाव:
+पाठ से जुड़े दो प्रश्नोत्तर और विलोम/पर्यायवाची शब्दों का अभ्यास अवश्य करें।`;
+  }
 
   if (
     qLower.includes("each sentence") ||
@@ -7615,6 +7718,10 @@ const App = {
     const navLinks = document.getElementById('main-nav-links');
     if (navLinks) navLinks.style.display = '';
 
+    if (viewId !== 'syllabus' && typeof document !== 'undefined' && document.body && document.body.classList) {
+      document.body.classList.remove('c9-learning-active');
+    }
+
     if (viewId === 'dashboard') {
       this.renderDashboardData();
     } else if (viewId === 'syllabus') {
@@ -7823,13 +7930,21 @@ const App = {
     }
 
     grid.innerHTML = cls.subjects.map(s => {
+      const sLang = typeof SyllabusEngine !== 'undefined' && SyllabusEngine.resolveSubjectLang
+        ? SyllabusEngine.resolveSubjectLang(s, grade, lang)
+        : lang;
+      const isSubTe = sLang === 'te';
+      const isSubHi = sLang === 'hi';
       const done = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubjectStats(s).done : 0;
-      const subName = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubName(s, lang) : s.name;
-      const subBook = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubBook(s, lang) : s.textbookTitle;
-      const subDesc = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubDesc(s, lang) : s.description;
+      const subName = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubName(s, sLang) : s.name;
+      const subBook = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubBook(s, sLang) : s.textbookTitle;
+      const subDesc = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubDesc(s, sLang) : s.description;
       const verBadge = s.verified
         ? ''
-        : `<span class="badge" style="font-size:0.7rem; background:rgba(245,158,11,0.16); color:#f59e0b;">${isTe ? '⚠ ఇంకా ధృవీకరించబడలేదు' : '⚠ Not Verified Yet'}</span>`;
+        : `<span class="badge" style="font-size:0.7rem; background:rgba(245,158,11,0.16); color:#f59e0b;">${isSubHi ? '⚠ विषय सत्यापन लंबित' : (isSubTe ? '⚠ ఇంకా ధృవీకరించబడలేదు' : '⚠ Not Verified Yet')}</span>`;
+      const chaptersLbl = isSubHi ? 'अध्याय' : (isSubTe ? 'అధ్యాయాలు' : 'Chapters');
+      const doneLbl = isSubHi ? 'पूर्ण' : (isSubTe ? 'పూర్తి' : 'Done');
+      const exploreLbl = isSubHi ? 'अन्वेषण करें →' : (isSubTe ? 'అన్వేషించండి →' : 'Explore →');
       return `
         <div class="subject-box" onclick="SyllabusEngine.openSubjectByName(${grade}, '${escapeQuotes(s.name)}')">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
@@ -7840,8 +7955,8 @@ const App = {
           <div class="subject-telugu-name">${escapeHtml(subBook)}</div>
           <div class="subject-desc">${escapeHtml(subDesc)}</div>
           <div style="margin-top:0.85rem; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:700; color:var(--color-primary);">
-            <span>📖 ${s.chapters.length} ${isTe ? 'అధ్యాయాలు' : 'Chapters'} (${done} ${isTe ? 'పూర్తి' : 'Done'})</span>
-            <span class="subject-explore-btn">${isTe ? 'అన్వేషించండి →' : 'Explore →'}</span>
+            <span>📖 ${s.chapters.length} ${chaptersLbl} (${done} ${doneLbl})</span>
+            <span class="subject-explore-btn">${exploreLbl}</span>
           </div>
         </div>
       `;
@@ -7873,12 +7988,20 @@ const App = {
     }
 
     container.innerHTML = subList.map(s => {
+      const sLang = typeof SyllabusEngine !== 'undefined' && SyllabusEngine.resolveSubjectLang
+        ? SyllabusEngine.resolveSubjectLang(s, grade, lang)
+        : lang;
+      const isSubTe = sLang === 'te';
+      const isSubHi = sLang === 'hi';
       const st = typeof SyllabusEngine !== 'undefined'
         ? SyllabusEngine.getSubjectStats(s)
         : { total: s.chapters.length, done: 0, pct: 0 };
-      const subName = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubName(s, lang) : s.name;
-      const subBook = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubBook(s, lang) : s.textbookTitle;
-      const subDesc = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubDesc(s, lang) : s.description;
+      const subName = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubName(s, sLang) : s.name;
+      const subBook = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubBook(s, sLang) : s.textbookTitle;
+      const subDesc = typeof SyllabusEngine !== 'undefined' ? SyllabusEngine.getSubDesc(s, sLang) : s.description;
+      const chapLbl = isSubHi ? 'अध्याय' : (isSubTe ? 'అధ్యాయాలు' : 'Chapters');
+      const btnChapLbl = isSubHi ? 'अध्याय 📖' : (isSubTe ? 'పాఠాలు 📖' : 'Chapters 📖');
+      const btnAiLbl = isSubHi ? 'एआई शिक्षक 🚀' : (isSubTe ? 'గురువు 🚀' : 'AI Tutor 🚀');
       return `
         <div class="dash-subject-card" onclick="SyllabusEngine.openSubjectByName(${grade}, '${escapeQuotes(s.name)}')">
           <div class="dash-sub-top">
@@ -7890,13 +8013,13 @@ const App = {
           </div>
           <p class="dash-sub-desc">${escapeHtml(subDesc)}</p>
           <div class="dash-sub-footer" style="flex-wrap:wrap; gap:0.5rem;">
-            <span>📖 ${st.done}/${st.total} ${isTe ? 'అధ్యాయాలు' : 'Chapters'} (${st.pct}%)</span>
+            <span>📖 ${st.done}/${st.total} ${chapLbl} (${st.pct}%)</span>
             <div style="display:flex; gap:0.4rem;">
               <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); SyllabusEngine.openSubjectByName(${grade}, '${escapeQuotes(s.name)}')">
-                ${isTe ? 'పాఠాలు 📖' : 'Chapters 📖'}
+                ${btnChapLbl}
               </button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); App.openSubjectInChat('${escapeQuotes(s.name)}')">
-                ${isTe ? 'గురువు 🚀' : 'AI Tutor 🚀'}
+                ${btnAiLbl}
               </button>
             </div>
           </div>
@@ -7915,20 +8038,26 @@ const App = {
     else if (sLower.includes("biolog") || sLower.includes("జీవ")) targetSub = "Biology";
     else if (sLower.includes("computer") || sLower.includes("coding") || sLower.includes("కంప్యూటర్")) targetSub = "Computer Science";
     else if (sLower.includes("science") || sLower.includes("evs") || sLower.includes("శాస్త్రం") || sLower.includes("పరిసరాల")) targetSub = "Science";
-    else if (sLower.includes("hindi") || sLower.includes("హిందీ")) targetSub = "Hindi";
+    else if (sLower.includes("hindi") || sLower.includes("हिन्द") || sLower.includes("हिंदी") || sLower.includes("హిందీ")) targetSub = "Hindi";
     else if (sLower.includes("english") || sLower.includes("ఆంగ్ల")) targetSub = "English";
     else if (sLower.includes("telugu") || sLower.includes("తెలుగు")) targetSub = "Telugu";
     else if (sLower.includes("social") || sLower.includes("సాంఘిక")) targetSub = "Social Studies";
 
     focusSub = targetSub;
-    const chatSub = ["Physics", "Chemistry", "Biology"].includes(targetSub) ? "Science" : (targetSub === "Hindi" ? "English" : targetSub);
+    const grade = StorageManager.getGrade();
+    const isFixedHindi = targetSub === "Hindi" && Number(grade) >= 6 && Number(grade) <= 10;
+    const isFixedTelugu = targetSub === "Telugu";
+    const chatSub = ["Physics", "Chemistry", "Biology"].includes(targetSub)
+      ? "Science"
+      : (targetSub === "Hindi" && !isFixedHindi ? "English" : targetSub);
     ChatEngine.selectSubject(chatSub);
     this.navigate('chat');
-    const isTe = StorageManager.getLang() === 'te';
-    const grade = StorageManager.getGrade();
-    const prompt = isTe
-      ? `నాకు తరగతి ${grade} ${ChatEngine.getTeluguSubjectName(focusSub)} లో ముఖ్యమైన అంశాన్ని దశలవారీగా, నిజజీవిత ఉదాహరణతో వివరించండి.`
-      : `Please explain an important Class ${grade} topic in ${focusSub} step-by-step with a real-world example.`;
+    const isTe = isFixedTelugu || StorageManager.getLang() === 'te';
+    const prompt = isFixedHindi
+      ? `कृपया कक्षा ${grade} हिन्दी (द्वितीय भाषा) के एक महत्वपूर्ण पाठ और मुख्य व्याकरण बिंदु को सरल उदाहरणों के साथ चरणबद्ध रूप से समझाइए।`
+      : (isTe
+        ? `నాకు తరగతి ${grade} ${ChatEngine.getTeluguSubjectName(focusSub)} లో ముఖ్యమైన అంశాన్ని దశలవారీగా, నిజజీవిత ఉదాహరణతో వివరించండి.`
+        : `Please explain an important Class ${grade} topic in ${focusSub} step-by-step with a real-world example.`);
     ChatEngine.askSuggestedQuestion(prompt);
   },
 
@@ -8835,6 +8964,73 @@ const App = {
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-label', StorageManager.getLang() === 'te' ? 'నావిగేషన్ మెనూని తెరవండి' : 'Open navigation menu');
     button.textContent = '☰';
+  },
+
+  toggleMediaFullscreen(triggerBtn) {
+    if (!triggerBtn || typeof document === 'undefined') return;
+    const target = triggerBtn.closest('.hero-illustration-stage, .hero-video-card, .syl-diagram-frame') || triggerBtn.parentElement;
+    if (!target) return;
+
+    const syncButtons = (active) => {
+      const lang = (typeof StorageManager !== 'undefined' && StorageManager.getLang) ? StorageManager.getLang() : 'en';
+      const isHiContext = target.closest('#view-syllabus') && typeof SyllabusEngine !== 'undefined' && SyllabusEngine.resolveChapterLang && (() => {
+        const ch = SyllabusEngine.getChapter(SyllabusEngine.selectedGrade, SyllabusEngine.selectedSubjectId, SyllabusEngine.selectedChapterId);
+        const sub = SyllabusEngine.getSubject(SyllabusEngine.selectedGrade, SyllabusEngine.selectedSubjectId);
+        return SyllabusEngine.resolveChapterLang(ch, sub) === 'hi';
+      })();
+      if (isHiContext) {
+        triggerBtn.textContent = active ? '✕ बाहर निकलें' : '⛶ पूर्ण स्क्रीन';
+      } else if (lang === 'te') {
+        triggerBtn.textContent = active ? '✕ మూసివేయండి' : '⛶ పూర్తి స్క్రీన్';
+      } else {
+        triggerBtn.textContent = active ? '✕ Exit Full Screen' : '⛶ Full Screen';
+      }
+      triggerBtn.setAttribute('aria-pressed', String(Boolean(active)));
+    };
+
+    const exitFallback = () => {
+      target.classList.remove('is-media-fullscreen');
+      syncButtons(false);
+    };
+
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl === target) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(exitFallback);
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      exitFallback();
+      return;
+    }
+
+    if (target.classList.contains('is-media-fullscreen')) {
+      exitFallback();
+      return;
+    }
+
+    target.classList.add('is-media-fullscreen');
+    syncButtons(true);
+
+    const onEsc = (e) => {
+      if (e.key === 'Escape') {
+        exitFallback();
+        document.removeEventListener('keydown', onEsc);
+      }
+    };
+    document.addEventListener('keydown', onEsc);
+
+    if (target.requestFullscreen) {
+      target.requestFullscreen().catch(() => {
+        // Keep responsive CSS fullscreen fallback active cleanly
+      });
+      const onFsChange = () => {
+        if (!document.fullscreenElement) {
+          exitFallback();
+          document.removeEventListener('fullscreenchange', onFsChange);
+        }
+      };
+      document.addEventListener('fullscreenchange', onFsChange);
+    } else if (target.webkitRequestFullscreen) {
+      target.webkitRequestFullscreen();
+    }
   }
 };
 

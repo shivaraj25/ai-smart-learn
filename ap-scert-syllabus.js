@@ -32,23 +32,54 @@
     if (s.includes("math")) return "math";
     if (s.includes("phy") || s.includes("bio") || s.includes("science") || s.includes("evs")) return "science";
     if (s.includes("social")) return "social";
-    if (s.includes("telugu")) return "telugu";
-    if (s.includes("hindi")) return "hindi";
+    if (s.includes("telugu") || s.includes("తెలుగు")) return "telugu";
+    if (s.includes("hindi") || s.includes("हिन्द") || s.includes("हिंदी")) return "hindi";
     return "english";
+  }
+
+  function isFixedHindiConfig(cat, grade) {
+    return cat === "hindi" && Number(grade) >= 6 && Number(grade) <= 10;
+  }
+
+  function getTeluguCategoryName(cat) {
+    if (cat === "telugu") return "తెలుగు";
+    if (cat === "math") return "గణితం";
+    if (cat === "science") return "సైన్స్";
+    if (cat === "social") return "సాంఘిక శాస్త్రం";
+    return "ఆంగ్లం";
+  }
+
+  function toHindiSemester(sem) {
+    const s = String(sem || "").trim();
+    if (/semester\s*1|first/i.test(s)) return "प्रथम सेमेस्टर";
+    if (/semester\s*2|second/i.test(s)) return "द्वितीय सेमेस्टर";
+    if (!s || /annual/i.test(s)) return "वार्षिक";
+    return s;
   }
 
   function buildSubjectTopicBundle(cfg, sub1List, sub2List) {
     const { title, titleTe, grade, subjectLabel, concept1, concept1Te, simpleEx1, realEx1, concept2, concept2Te, simpleEx2, realEx2 } = cfg;
     const cat = detectSubjectCategory(subjectLabel);
+    const isFixedHindi = isFixedHindiConfig(cat, grade);
+    const subjTeName = getTeluguCategoryName(cat);
     const primarySub = sub1List[0] || title;
     const secondarySub = sub1List[1] || sub2List[0] || title;
     const thirdSub = sub2List[0] || sub1List[sub1List.length - 1] || title;
-    const fourthSub = sub2List[1] || sub1List[1] || `${title} Practice`;
+    const fourthSub = sub2List[1] || sub1List[1] || (isFixedHindi ? `${title} अभ्यास` : `${title} Practice`);
+    const primarySubTe = /[\u0C00-\u0C7F]/.test(primarySub) ? primarySub : titleTe;
 
-    const c1Base = concept1 || `In Class ${grade} AP SCERT ${subjectLabel}, "${title}" examines ${sub1List.join(", ")} using textbook activities and guided examples.`;
-    const c1TeBase = concept1Te || `${grade}వ తరగతి AP SCERT ${subjectLabel} లోని "${titleTe}" పాఠం ${sub1List[0] || titleTe} గురించి స్పష్టంగా మరియు ఉదాహరణలతో వివరిస్తుంది.`;
-    const exBase = simpleEx1 || `Review how ${primarySub} works step by step in "${title}".`;
-    const rxBase = realEx1 || `Observe ${title} in everyday school and home life in Andhra Pradesh.`;
+    const c1Base = concept1 || (isFixedHindi
+      ? `कक्षा ${grade} की हिंदी पाठ्यपुस्तक के पाठ "${title}" में ${sub1List.join(", ")} के माध्यम से विषय की मुख्य भावना और भाषा-कौशल को समझाया गया है।`
+      : `In Class ${grade} AP SCERT ${subjectLabel}, "${title}" examines ${sub1List.join(", ")} using textbook activities and guided examples.`);
+    const c1TeBase = concept1Te || (isFixedHindi
+      ? c1Base
+      : `${grade}వ తరగతి ${subjTeName} పాఠ్యపుస్తకంలోని "${titleTe}" పాఠం "${primarySubTe}" గురించి స్పష్టంగా మరియు ఉదాహరణలతో వివరిస్తుంది.`);
+    const exBase = simpleEx1 || (isFixedHindi
+      ? `"${title}" पाठ से "${primarySub}" का सरल हिंदी उदाहरण एवं भावार्थ समझें।`
+      : `Review how ${primarySub} works step by step in "${title}".`);
+    const rxBase = realEx1 || (isFixedHindi
+      ? `दैनिक जीवन, परिवार और विद्यालय के अनुभवों से "${title}" पाठ के संदेश को जोड़कर देखें।`
+      : `Observe ${title} in everyday school and home life in Andhra Pradesh.`);
 
     if (cat === "math") {
       return [
@@ -168,7 +199,45 @@
       ];
     }
 
-    // Languages: Telugu, English, Hindi
+    if (isFixedHindi) {
+      const hiConcept1 = `${c1Base} "${title}" पाठ को ध्यानपूर्वक पढ़ने से कक्षा ${grade} के विद्यार्थियों को मुख्य भाव, पात्रों की भावनाएँ, काव्य-सौंदर्य तथा नैतिक संदेश सहज एवं शुद्ध हिंदी में समझ में आते हैं।`;
+      const hiConcept2 = `"${secondarySub}" के अंतर्गत पाठ के प्रमुख वाक्यों, पद्यांशों और संवादों का सरल भावार्थ समझाया गया है, जिससे बोधात्मक प्रश्नों के उत्तर शुद्ध और स्पष्ट हिंदी में लिखे जा सकें।`;
+      const hiGrammar = concept2 || `"${thirdSub}" से संबंधित भाषिक अभ्यास कक्षा ${grade} की हिंदी पाठ्यपुस्तक के अनुसार शब्द-भंडार, वाक्य-रचना, व्याकरण नियमों और रचनात्मक लेखन को सुदृढ़ बनाते हैं।`;
+      return [
+        makeTopic(`${title} — पाठ का भाव और सारांश (${primarySub})`, `${title} — पाठ का भाव और सारांश (${primarySub})`, sub1List, [
+          makeConcept(
+            primarySub,
+            `${title} — ${primarySub}`,
+            hiConcept1,
+            hiConcept1,
+            exBase,
+            rxBase,
+            { grammarNote: `शब्दार्थ एवं भाषा बोध: "${primarySub}" से नए शब्द, पर्यायवाची, विलोम शब्द तथा भावपूर्ण अभिव्यक्तियों का अभ्यास करें।` }
+          ),
+          makeConcept(
+            secondarySub,
+            `${title} — ${secondarySub}`,
+            hiConcept2,
+            hiConcept2,
+            simpleEx2 || `"${title}" की एक प्रमुख पंक्ति या संवाद को सरल हिंदी शब्दों में लिखकर उसका अर्थ स्पष्ट कीजिए।`,
+            realEx2 || rxBase
+          )
+        ]),
+        makeTopic(`${title} — भाषा-कौशल एवं व्याकरण (${thirdSub})`, `${title} — भाषा-कौशल एवं व्याकरण (${thirdSub})`, sub2List, [
+          makeConcept(
+            thirdSub,
+            `${title} — ${thirdSub}`,
+            hiGrammar,
+            hiGrammar,
+            exBase,
+            rxBase,
+            { grammarNote: `व्याकरण प्रयोग: सार्थक हिंदी वाक्यों में "${thirdSub}" की पहचान और सही प्रयोग का अभ्यास करें।` }
+          )
+        ])
+      ];
+    }
+
+    // Languages: Telugu, English, Hindi (Class 1-5)
     const langDisplay = cat === "telugu" ? "Telugu" : cat === "hindi" ? "Hindi" : "English";
     return [
       makeTopic(`${title} — Lesson Meaning & Theme (${primarySub})`, `${titleTe} — పాఠ్య భావం & సారాంశం`, sub1List, [
@@ -210,59 +279,85 @@
   function ch(cfg) {
     const isVerified = cfg.verified !== false;
     const title = cfg.title;
-    const titleTe = cfg.titleTe || cfg.title;
     const subjectLabel = cfg.subjectLabel || "";
     const grade = cfg.grade || 1;
     const cat = detectSubjectCategory(subjectLabel);
-    const unverifiedNote = "Content Verification Pending: Exact official AP SCERT textbook chapter details for this unit need verification against the latest cse.ap.gov.in PDF.";
-    const unverifiedNoteTe = "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది: అధికారిక cse.ap.gov.in పాఠ్యపుస్తకం ద్వారా ఈ పాఠం వివరాలు నిర్ధారించబడాలి.";
+    const isFixedHindi = isFixedHindiConfig(cat, grade);
+    const titleTe = isFixedHindi ? title : (cfg.titleTe || cfg.title);
+    const unverifiedNote = isFixedHindi
+      ? "विषय सत्यापन लंबित: इस इकाई के सटीक आधिकारिक एपी एससीईआरटी (AP SCERT) पाठ्यपुस्तक विवरणों का नवीनतम आधिकारिक पाठ्यपुस्तक पीडीएफ से सत्यापन किया जाना शेष है।"
+      : "Content Verification Pending: Exact official AP SCERT textbook chapter details for this unit need verification against the latest cse.ap.gov.in PDF.";
+    const unverifiedNoteTe = isFixedHindi
+      ? unverifiedNote
+      : "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది: అధికారిక cse.ap.gov.in పాఠ్యపుస్తకం ద్వారా ఈ పాఠం వివరాలు నిర్ధారించబడాలి.";
 
     const sub1List = cfg.subTopics1 && cfg.subTopics1.length
       ? cfg.subTopics1
-      : ["Key Textbook Concept", "Core Rules & Definitions"];
+      : (isFixedHindi ? ["मुख्य पाठ्य बिंदु", "मूल नियम एवं शब्दार्थ"] : ["Key Textbook Concept", "Core Rules & Definitions"]);
     const sub2List = cfg.subTopics2 && cfg.subTopics2.length
       ? cfg.subTopics2
-      : ["Worked Examples & Practice", "Real-Life Application"];
+      : (isFixedHindi ? ["उदाहरण एवं अभ्यास", "दैनिक जीवन में उपयोग"] : ["Worked Examples & Practice", "Real-Life Application"]);
 
     const defaultTopics = cfg.topics || (isVerified
       ? buildSubjectTopicBundle(cfg, sub1List, sub2List)
       : [
           makeTopic(
-            "Verification Status: Content Verification Pending",
-            "ధృవీకరణ స్థితి: విషయ ధృవీకరణ పెండింగ్‌లో ఉంది",
-            ["Official AP SCERT Textbook Verification Pending"],
+            isFixedHindi ? "सत्यापन स्थिति: विषय सत्यापन लंबित" : "Verification Status: Content Verification Pending",
+            isFixedHindi ? "सत्यापन स्थिति: विषय सत्यापन लंबित" : "ధృవీకరణ స్థితి: విషయ ధృవీకరణ పెండింగ్‌లో ఉంది",
+            [isFixedHindi ? "आधिकारिक पाठ्यपुस्तक सत्यापन लंबित" : "Official AP SCERT Textbook Verification Pending"],
             [
               makeConcept(
-                "Content Verification Pending",
-                "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది",
+                isFixedHindi ? "विषय सत्यापन लंबित" : "Content Verification Pending",
+                isFixedHindi ? "विषय सत्यापन लंबित" : "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది",
                 unverifiedNote,
                 unverifiedNoteTe,
-                "Content Verification Pending",
-                "Content Verification Pending"
+                isFixedHindi ? "विषय सत्यापन लंबित" : "Content Verification Pending",
+                isFixedHindi ? "विषय सत्यापन लंबित" : "Content Verification Pending"
               )
             ]
           )
         ]);
 
-    const c1Clean = cfg.concept1 || `${title} (${sub1List.join(", ")}) in Class ${grade} AP SCERT ${subjectLabel}.`;
-    const exClean = cfg.simpleEx1 || `Study the worked textbook illustration for ${sub1List[0] || title}.`;
-    const rxClean = cfg.realEx1 || `Relate "${title}" to everyday activities in Andhra Pradesh.`;
+    const c1Clean = cfg.concept1 || (isFixedHindi
+      ? `कक्षा ${grade} की हिंदी पाठ्यपुस्तक के पाठ "${title}" में ${sub1List.join(", ")} को सरल उदाहरणों और अभ्यासों सहित समझाया गया है।`
+      : `${title} (${sub1List.join(", ")}) in Class ${grade} AP SCERT ${subjectLabel}.`);
+    const exClean = cfg.simpleEx1 || (isFixedHindi
+      ? `"${title}" पाठ से "${sub1List[0] || title}" का पाठ्यपुस्तक उदाहरण ध्यान से समझिए।`
+      : `Study the worked textbook illustration for ${sub1List[0] || title}.`);
+    const rxClean = cfg.realEx1 || (isFixedHindi
+      ? `"${title}" की सीख और भाषा-प्रयोग को आंध्र प्रदेश के विद्यार्थियों के दैनिक जीवन से जोड़कर देखिए।`
+      : `Relate "${title}" to everyday activities in Andhra Pradesh.`);
 
     const defaultDefinitions = cfg.definitions || (isVerified
-      ? [
-          {
-            term: sub1List[0] || title,
-            termTe: `${titleTe} — ${sub1List[0] || "ప్రధాన పదం"}`,
-            definition: c1Clean,
-            definitionTe: cfg.concept1Te || `${titleTe} పాఠంలో "${sub1List[0] || titleTe}" ఒక ప్రధాన పాఠ్యాంశం.`
-          },
-          ...(sub1List[1] ? [{
-            term: sub1List[1],
-            termTe: sub1List[1],
-            definition: `Key textbook concept in "${title}" building directly on ${sub1List[0]} (${exClean}).`,
-            definitionTe: `"${titleTe}" లో ${sub1List[0]} తో అనుసంధానమై ఉండే ముఖ్యమైన భావన.`
-          }] : [])
-        ]
+      ? (isFixedHindi
+          ? [
+              {
+                term: sub1List[0] || title,
+                termTe: `${title} — ${sub1List[0] || "प्रमुख बिंदु"}`,
+                definition: c1Clean,
+                definitionTe: c1Clean
+              },
+              ...(sub1List[1] ? [{
+                term: sub1List[1],
+                termTe: sub1List[1],
+                definition: `"${title}" पाठ की प्रमुख अवधारणा, जो सीधे ${sub1List[0]} से जुड़ी हुई है (${exClean})।`,
+                definitionTe: `"${title}" पाठ की प्रमुख अवधारणा, जो सीधे ${sub1List[0]} से जुड़ी हुई है।`
+              }] : [])
+            ]
+          : [
+              {
+                term: sub1List[0] || title,
+                termTe: `${titleTe} — ${sub1List[0] || "ప్రధాన పదం"}`,
+                definition: c1Clean,
+                definitionTe: cfg.concept1Te || `${titleTe} పాఠంలో "${sub1List[0] || titleTe}" ఒక ప్రధాన పాఠ్యాంశం.`
+              },
+              ...(sub1List[1] ? [{
+                term: sub1List[1],
+                termTe: sub1List[1],
+                definition: `Key textbook concept in "${title}" building directly on ${sub1List[0]} (${exClean}).`,
+                definitionTe: `"${titleTe}" లో ${sub1List[0]} తో అనుసంధానమై ఉండే ముఖ్యమైన భావన.`
+              }] : [])
+            ])
       : []);
 
     const defaultFormulas = cfg.formulas || (isVerified && (cat === "math" || cat === "science")
@@ -278,57 +373,115 @@
       : []);
 
     const defaultWorkedExamples = cfg.stepByStepExamples || (isVerified
-      ? [
-          {
-            title: `Worked Example: ${sub1List[0] || title}`,
-            titleTe: `దశలవారీ ఉదాహరణ: ${titleTe}`,
-            problem: exClean,
-            problemTe: `${titleTe} లోని ముఖ్య అంశంపై నమూనా అభ్యాసం.`,
-            steps: [
-              `Step 1 — Identify the main idea or given data from "${title}" (${sub1List[0] || title}).`,
-              `Step 2 — Apply the textbook rule/principle: ${c1Clean}`,
-              `Step 3 — Check the worked outcome: ${exClean}`
-            ],
-            stepsTe: [
-              `దశ 1 — "${titleTe}" పాఠంలోని ముఖ్య సమాచారం మరియు నియమాన్ని గుర్తించండి.`,
-              `దశ 2 — పాఠ్యపుస్తక సూత్రాన్ని/భావాన్ని వర్తింపజేయండి: ${exClean}`,
-              `దశ 3 — వచ్చిన ఫలితాన్ని ఉదాహరణతో సరిచూసుకోండి.`
-            ],
-            finalAnswer: exClean,
-            finalAnswerTe: exClean
-          }
-        ]
+      ? (isFixedHindi
+          ? [
+              {
+                title: `अभ्यास उदाहरण: ${sub1List[0] || title}`,
+                titleTe: `अभ्यास उदाहरण: ${sub1List[0] || title}`,
+                problem: exClean,
+                problemTe: exClean,
+                steps: [
+                  `चरण 1 — "${title}" (${sub1List[0] || title}) से मुख्य भाव तथा संदर्भ को पहचानिए।`,
+                  `चरण 2 — पाठ के नियम और मूल अर्थ को समझकर लागू कीजिए: ${c1Clean}`,
+                  `चरण 3 — प्राप्त उत्तर या भावार्थ को उदाहरण से मिलाइए: ${exClean}`
+                ],
+                stepsTe: [
+                  `चरण 1 — "${title}" (${sub1List[0] || title}) से मुख्य भाव तथा संदर्भ को पहचानिए।`,
+                  `चरण 2 — पाठ के नियम और मूल अर्थ को समझकर लागू कीजिए: ${c1Clean}`,
+                  `चरण 3 — प्राप्त उत्तर या भावार्थ को उदाहरण से मिलाइए: ${exClean}`
+                ],
+                finalAnswer: exClean,
+                finalAnswerTe: exClean
+              }
+            ]
+          : [
+              {
+                title: `Worked Example: ${sub1List[0] || title}`,
+                titleTe: `దశలవారీ ఉదాహరణ: ${titleTe}`,
+                problem: exClean,
+                problemTe: `${titleTe} లోని ముఖ్య అంశంపై నమూనా అభ్యాసం.`,
+                steps: [
+                  `Step 1 — Identify the main idea or given data from "${title}" (${sub1List[0] || title}).`,
+                  `Step 2 — Apply the textbook rule/principle: ${c1Clean}`,
+                  `Step 3 — Check the worked outcome: ${exClean}`
+                ],
+                stepsTe: [
+                  `దశ 1 — "${titleTe}" పాఠంలోని ముఖ్య సమాచారం మరియు నియమాన్ని గుర్తించండి.`,
+                  `దశ 2 — పాఠ్యపుస్తక సూత్రాన్ని/భావాన్ని వర్తింపజేయండి: ${exClean}`,
+                  `దశ 3 — వచ్చిన ఫలితాన్ని ఉదాహరణతో సరిచూసుకోండి.`
+                ],
+                finalAnswer: exClean,
+                finalAnswerTe: exClean
+              }
+            ])
       : []);
 
     const defaultRevisionNotes = cfg.revisionNotes || (isVerified
-      ? [
-          `Core Idea: ${c1Clean}`,
-          `Key Topics Covered: ${[...sub1List, ...sub2List].join(" • ")}`,
-          `Remember Example: ${exClean}`,
-          `Daily Life Link: ${rxClean}`
-        ]
+      ? (isFixedHindi
+          ? [
+              `मुख्य विचार: ${c1Clean}`,
+              `शामिल प्रमुख बिंदु: ${[...sub1List, ...sub2List].join(" • ")}`,
+              `महत्वपूर्ण उदाहरण: ${exClean}`,
+              `दैनिक जीवन से संबंध: ${rxClean}`
+            ]
+          : [
+              `Core Idea: ${c1Clean}`,
+              `Key Topics Covered: ${[...sub1List, ...sub2List].join(" • ")}`,
+              `Remember Example: ${exClean}`,
+              `Daily Life Link: ${rxClean}`
+            ])
       : [unverifiedNote]);
 
     const defaultShortAnswers = cfg.shortAnswers || (isVerified
-      ? [
-          {
-            question: `What are the main concepts taught in Chapter ${cfg.number}: ${title}?`,
-            answer: c1Clean,
-            explanation: `Chapter ${cfg.number} ("${title}") systematically teaches ${sub1List.join(", ")} and connects them to ${sub2List.join(", ")} in Class ${grade} AP SCERT ${subjectLabel}.`
-          },
-          {
-            question: `Give a worked example or real-life application for "${title}".`,
-            answer: `${exClean} (${rxClean})`,
-            explanation: `Textbook example shows the concept clearly (${exClean}), while its everyday application (${rxClean}) reinforces understanding.`
-          }
-        ]
+      ? (isFixedHindi
+          ? [
+              {
+                question: `अध्याय ${cfg.number}: "${title}" में किन मुख्य बिंदुओं की शिक्षा दी गई है?`,
+                answer: c1Clean,
+                explanation: `कक्षा ${grade} की हिंदी पाठ्यपुस्तक का अध्याय ${cfg.number} ("${title}") विद्यार्थियों को ${sub1List.join(", ")} तथा ${sub2List.join(", ")} का क्रमबद्ध ज्ञान कराता है।`
+              },
+              {
+                question: `"${title}" पाठ का एक सरल उदाहरण या दैनिक जीवन में उपयोग बताइए।`,
+                answer: `${exClean} (${rxClean})`,
+                explanation: `पाठ्यपुस्तक का उदाहरण विषय को स्पष्ट करता है (${exClean}), और व्यावहारिक उपयोग (${rxClean}) समझ को पक्का बनाता है।`
+              }
+            ]
+          : [
+              {
+                question: `What are the main concepts taught in Chapter ${cfg.number}: ${title}?`,
+                answer: c1Clean,
+                explanation: `Chapter ${cfg.number} ("${title}") systematically teaches ${sub1List.join(", ")} and connects them to ${sub2List.join(", ")} in Class ${grade} AP SCERT ${subjectLabel}.`
+              },
+              {
+                question: `Give a worked example or real-life application for "${title}".`,
+                answer: `${exClean} (${rxClean})`,
+                explanation: `Textbook example shows the concept clearly (${exClean}), while its everyday application (${rxClean}) reinforces understanding.`
+              }
+            ])
       : [
           {
-            question: `Verification status of "${title}"`,
+            question: isFixedHindi ? `"${title}" की सत्यापन स्थिति क्या है?` : `Verification status of "${title}"`,
             answer: unverifiedNote,
             explanation: unverifiedNote
           }
         ]);
+
+    const chapterSemester = isFixedHindi ? toHindiSemester(cfg.semester || "Annual") : (cfg.semester || "Annual");
+    const isFixedTelugu = cat === "telugu";
+    const subjTeName = getTeluguCategoryName(cat);
+    const sub1TeSafe = /[\u0C00-\u0C7F]/.test(sub1List[0] || "") ? sub1List[0] : titleTe;
+    const sub2TeSafe = /[\u0C00-\u0C7F]/.test(sub2List[0] || "") ? sub2List[0] : "అభ్యాసాలు";
+
+    if (isFixedHindi || isFixedTelugu) {
+      defaultTopics.forEach((tp) => {
+        if (isFixedHindi) tp.forceHindi = true;
+        if (isFixedTelugu) tp.forceTelugu = true;
+        (tp.concepts || []).forEach((co) => {
+          if (isFixedHindi) co.forceHindi = true;
+          if (isFixedTelugu) co.forceTelugu = true;
+        });
+      });
+    }
 
     return {
       id: cfg.id,
@@ -336,79 +489,160 @@
       subjectId: cfg.subjectId || "",
       chapterId: cfg.id,
       number: cfg.number,
-      title: isVerified ? title : `${title} (Content Verification Pending)`,
-      titleTe: isVerified ? titleTe : `${titleTe} (విషయ ధృవీకరణ పెండింగ్‌లో ఉంది)`,
-      semester: cfg.semester || "Annual",
+      forceHindi: isFixedHindi,
+      forceTelugu: isFixedTelugu,
+      title: isVerified ? title : (isFixedHindi ? `${title} (विषय सत्यापन लंबित)` : `${title} (Content Verification Pending)`),
+      titleTe: isVerified ? titleTe : (isFixedHindi ? `${title} (विषय सत्यापन लंबित)` : `${titleTe} (విషయ ధృవీకరణ పెండింగ్‌లో ఉంది)`),
+      semester: chapterSemester,
       verified: isVerified,
       verificationLabel: isVerified ? "Verified AP SCERT" : "Content Verification Pending",
+      verificationLabelHi: isFixedHindi
+        ? (isVerified ? "सत्यापित एपी एससीईआरटी (AP SCERT)" : "विषय सत्यापन लंबित")
+        : undefined,
       learningObjectives: cfg.objectives || (isVerified
-        ? [
-            `Understand ${sub1List[0] || title} and key terminology in "${title}".`,
-            `Apply textbook concepts (${sub1List.slice(0, 2).join(", ")}) to worked examples.`,
-            `Relate "${title}" to practical daily-life situations (${sub2List[0] || "AP SCERT activities"}).`,
-            `Answer textbook exercises, definitions, and MCQs with clear reasoning.`
-          ]
+        ? (isFixedHindi
+            ? [
+                `"${title}" पाठ में आए "${sub1List[0] || title}" और प्रमुख शब्दों का अर्थ समझना।`,
+                `पाठ की मुख्य अवधारणाओं (${sub1List.slice(0, 2).join(", ")}) को उदाहरणों में लागू करना।`,
+                `"${title}" की सीख को व्यावहारिक व दैनिक जीवन से जोड़ना (${sub2List[0] || "पाठ्य अभ्यास"})।`,
+                `पाठ के प्रश्नों, परिभाषाओं और बहुविकल्पीय प्रश्नों के उत्तर स्पष्ट तर्क के साथ देना।`
+              ]
+            : [
+                `Understand ${sub1List[0] || title} and key terminology in "${title}".`,
+                `Apply textbook concepts (${sub1List.slice(0, 2).join(", ")}) to worked examples.`,
+                `Relate "${title}" to practical daily-life situations (${sub2List[0] || "AP SCERT activities"}).`,
+                `Answer textbook exercises, definitions, and MCQs with clear reasoning.`
+              ])
         : [unverifiedNote]),
       introduction: cfg.intro || (isVerified
-        ? `Chapter ${cfg.number}, "${title}", is a prescribed lesson in the Class ${grade} AP SCERT ${subjectLabel} textbook (${cfg.semester || "Annual"}). It explores ${sub1List.join(", ")} alongside ${sub2List.join(", ")}. ${c1Clean}`
+        ? (isFixedHindi
+            ? `अध्याय ${cfg.number} "${title}" कक्षा ${grade} की एपी एससीईआरटी (AP SCERT) हिंदी (द्वितीय भाषा) पाठ्यपुस्तक (${chapterSemester}) का एक निर्धारित पाठ है। इस पाठ में ${sub1List.join(", ")} के साथ-साथ ${sub2List.join(", ")} का अभ्यास कराया गया है। ${c1Clean}`
+            : `Chapter ${cfg.number}, "${title}", is a prescribed lesson in the Class ${grade} AP SCERT ${subjectLabel} textbook (${cfg.semester || "Annual"}). It explores ${sub1List.join(", ")} alongside ${sub2List.join(", ")}. ${c1Clean}`)
         : unverifiedNote),
-      introductionTe: cfg.introTe || (isVerified
-        ? `అధ్యాయం ${cfg.number} ("${titleTe}") ${grade}వ తరగతి AP SCERT ${subjectLabel} పాఠ్యపుస్తకంలోనిది. ఈ పాఠం ${sub1List[0] || titleTe} మరియు ${sub2List[0] || "అభ్యాసాల"}ను వివరిస్తుంది.`
-        : unverifiedNoteTe),
+      introductionTe: isFixedHindi
+        ? (cfg.intro || (isVerified
+            ? `अध्याय ${cfg.number} "${title}" कक्षा ${grade} की एपी एससीईआरटी (AP SCERT) हिंदी (द्वितीय भाषा) पाठ्यपुस्तक (${chapterSemester}) का एक निर्धारित पाठ है। इस पाठ में ${sub1List.join(", ")} के साथ-साथ ${sub2List.join(", ")} का अभ्यास कराया गया है। ${c1Clean}`
+            : unverifiedNote))
+        : (cfg.introTe || (isVerified
+            ? `అధ్యాయం ${cfg.number} ("${titleTe}") ${grade}వ తరగతి ${subjTeName} పాఠ్యపుస్తకంలోనిది. ఈ పాఠం "${sub1TeSafe}" మరియు ${sub2TeSafe} గురించి స్పష్టంగా వివరిస్తుంది.`
+            : unverifiedNoteTe)),
       topics: defaultTopics,
       definitions: defaultDefinitions,
       formulas: defaultFormulas,
       stepByStepExamples: defaultWorkedExamples,
       realLifeApplications: cfg.realLifeApplications || (isVerified ? [rxClean] : []),
       importantPoints: cfg.points || (isVerified
-        ? [
-            `${sub1List[0] || title}: ${c1Clean}`,
-            `Master key sub-topics: ${sub1List.join(", ")}.`,
-            `Practise worked example: ${exClean}`,
-            `Real-life connection: ${rxClean}`
-          ]
-        : ["Content Verification Pending — verify against official cse.ap.gov.in textbook PDF."]),
+        ? (isFixedHindi
+            ? [
+                `${sub1List[0] || title}: ${c1Clean}`,
+                `मुख्य उप-विषयों का अभ्यास: ${sub1List.join(", ")}।`,
+                `पाठ्य उदाहरण समझें: ${exClean}`,
+                `जीवन से जुड़ाव: ${rxClean}`
+              ]
+            : [
+                `${sub1List[0] || title}: ${c1Clean}`,
+                `Master key sub-topics: ${sub1List.join(", ")}.`,
+                `Practise worked example: ${exClean}`,
+                `Real-life connection: ${rxClean}`
+              ])
+        : [isFixedHindi
+            ? "विषय सत्यापन लंबित — आधिकारिक एपी एससीईआरटी पाठ्यपुस्तक से मिलान शेष है।"
+            : "Content Verification Pending — verify against official cse.ap.gov.in textbook PDF."]),
       practiceQuestions: cfg.practice || (isVerified
-        ? [
-            `Define and explain "${sub1List[0] || title}" in 3–4 clear sentences.`,
-            `Work through the example from "${title}" (${exClean}) step by step.`,
-            `Describe one real-life application of "${title}" seen around your home or school (${rxClean}).`
-          ]
+        ? (isFixedHindi
+            ? [
+                `"${sub1List[0] || title}" का अर्थ और मुख्य भाव 3–4 स्पष्ट हिंदी वाक्यों में लिखिए।`,
+                `"${title}" पाठ के उदाहरण (${exClean}) को क्रमबद्ध रूप से समझाइए।`,
+                `अपने घर या विद्यालय के परिवेश से "${title}" का एक व्यावहारिक उदाहरण (${rxClean}) लिखिए।`
+              ]
+            : [
+                `Define and explain "${sub1List[0] || title}" in 3–4 clear sentences.`,
+                `Work through the example from "${title}" (${exClean}) step by step.`,
+                `Describe one real-life application of "${title}" seen around your home or school (${rxClean}).`
+              ])
         : [unverifiedNote]),
       mcqs: cfg.mcqs || (isVerified
-        ? [
-            {
-              question: `Which core topic is taught in Class ${grade} ${subjectLabel} Chapter ${cfg.number}: "${title}"?`,
-              options: [
-                sub1List[0],
-                "Unrelated college-level astrophysics",
-                "Foreign state curriculum only",
-                "None of the above"
-              ],
-              correctIndex: 0,
-              explanation: `"${sub1List[0]}" is a verified key sub-topic in Class ${grade} AP SCERT ${subjectLabel} Chapter ${cfg.number} ("${title}").`
-            },
-            {
-              question: `Which worked insight best reflects "${title}"?`,
-              options: [
-                "It has no connection to school learning",
-                exClean.slice(0, 120),
-                "It is omitted from AP SCERT textbooks",
-                "It skips definitions and examples"
-              ],
-              correctIndex: 1,
-              explanation: `Chapter ${cfg.number} explains ${sub1List.join(", ")} using clear worked examples such as: ${exClean}`
-            }
-          ]
+        ? (isFixedHindi
+            ? [
+                {
+                  question: `कक्षा ${grade} हिंदी अध्याय ${cfg.number} "${title}" में कौन-सा प्रमुख विषय पढ़ाया गया है?`,
+                  options: [
+                    sub1List[0],
+                    "असंबंधित उच्च गणितीय प्रमेय",
+                    "अन्य राज्य का बाहरी पाठ्यक्रम",
+                    "इनमें से कोई नहीं"
+                  ],
+                  correctIndex: 0,
+                  explanation: `"${sub1List[0]}" कक्षा ${grade} की हिंदी पाठ्यपुस्तक के अध्याय ${cfg.number} ("${title}") का मुख्य उप-विषय है।`
+                },
+                {
+                  question: `"${title}" पाठ के लिए इनमें से कौन-सा कथन या उदाहरण सबसे उपयुक्त है?`,
+                  options: [
+                    "इसका विद्यालयी अध्ययन से कोई संबंध नहीं है",
+                    exClean.slice(0, 120),
+                    "यह पाठ्यपुस्तक में शामिल नहीं है",
+                    "इसमें शब्दार्थ और अभ्यास छोड़ दिए गए हैं"
+                  ],
+                  correctIndex: 1,
+                  explanation: `अध्याय ${cfg.number} में ${sub1List.join(", ")} को इस स्पष्ट उदाहरण के माध्यम से समझाया गया है: ${exClean}`
+                }
+              ]
+            : [
+                {
+                  question: `Which core topic is taught in Class ${grade} ${subjectLabel} Chapter ${cfg.number}: "${title}"?`,
+                  options: [
+                    sub1List[0],
+                    "Unrelated college-level astrophysics",
+                    "Foreign state curriculum only",
+                    "None of the above"
+                  ],
+                  correctIndex: 0,
+                  explanation: `"${sub1List[0]}" is a verified key sub-topic in Class ${grade} AP SCERT ${subjectLabel} Chapter ${cfg.number} ("${title}").`
+                },
+                {
+                  question: `Which worked insight best reflects "${title}"?`,
+                  options: [
+                    "It has no connection to school learning",
+                    exClean.slice(0, 120),
+                    "It is omitted from AP SCERT textbooks",
+                    "It skips definitions and examples"
+                  ],
+                  correctIndex: 1,
+                  explanation: `Chapter ${cfg.number} explains ${sub1List.join(", ")} using clear worked examples such as: ${exClean}`
+                }
+              ])
         : []),
       shortAnswers: defaultShortAnswers,
+      longAnswers: cfg.longAnswers || [],
+      importantQuestions: cfg.importantQuestions || [],
+      detailedExplanation: cfg.detailedExplanation || "",
+      detailedExplanationTe: cfg.detailedExplanationTe || "",
+      learningObjectivesTe: cfg.learningObjectivesTe || [],
+      importantPointsTe: cfg.importantPointsTe || [],
+      realLifeApplicationsTe: cfg.realLifeApplicationsTe || [],
+      practiceExercises: cfg.practiceExercises || [],
+      wordMeanings: cfg.wordMeanings || [],
+      grammarFocus: cfg.grammarFocus || null,
+      readingComprehension: cfg.readingComprehension || null,
+      writingExercise: cfg.writingExercise || null,
+      experimentNote: cfg.experimentNote || null,
+      timelineEvents: cfg.timelineEvents || [],
+      diagramSpec: cfg.diagramSpec || null,
+      bilingualHelper: cfg.bilingualHelper || null,
       quickRevisionNotes: defaultRevisionNotes,
+      quickRevisionNotesTe: cfg.revisionNotesTe || [],
       summary: cfg.summary || (isVerified
-        ? `Chapter ${cfg.number} ("${title}") gives Class ${grade} students structured command over ${sub1List.join(", ")} and ${sub2List.join(", ")}, linking textbook concepts (${exClean}) with everyday life (${rxClean}).`
+        ? (isFixedHindi
+            ? `अध्याय ${cfg.number} ("${title}") कक्षा ${grade} के विद्यार्थियों को ${sub1List.join(", ")} तथा ${sub2List.join(", ")} का सुव्यवस्थित अभ्यास कराता है और पाठ्य उदाहरणों (${exClean}) को दैनिक जीवन (${rxClean}) से जोड़ता है।`
+            : `Chapter ${cfg.number} ("${title}") gives Class ${grade} students structured command over ${sub1List.join(", ")} and ${sub2List.join(", ")}, linking textbook concepts (${exClean}) with everyday life (${rxClean}).`)
         : unverifiedNote),
-      summaryTe: cfg.summaryTe || (isVerified
-        ? `అధ్యాయం ${cfg.number} ("${titleTe}") ${grade}వ తరగతి విద్యార్థులకు ${titleTe} లోని ప్రధాన భావనలు, ఉదాహరణలు మరియు అభ్యాస ప్రశ్నలను స్పష్టంగా అందిస్తుంది.`
-        : "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది.")
+      summaryTe: isFixedHindi
+        ? (cfg.summary || (isVerified
+            ? `अध्याय ${cfg.number} ("${title}") कक्षा ${grade} के विद्यार्थियों को ${sub1List.join(", ")} तथा ${sub2List.join(", ")} का सुव्यवस्थित अभ्यास कराता है और पाठ्य उदाहरणों (${exClean}) को दैनिक जीवन (${rxClean}) से जोड़ता है।`
+            : unverifiedNote))
+        : (cfg.summaryTe || (isVerified
+            ? `అధ్యాయం ${cfg.number} ("${titleTe}") ${grade}వ తరగతి విద్యార్థులకు ${titleTe} లోని ప్రధాన భావనలు, ఉదాహరణలు మరియు అభ్యాస ప్రశ్నలను స్పష్టంగా అందిస్తుంది.`
+            : "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది."))
     };
   }
 
@@ -461,7 +695,24 @@
         shortAnswers: item.sa,
         revisionNotes: item.rev,
         summary: item.sum,
-        summaryTe: item.sumTe
+        summaryTe: item.sumTe,
+        detailedExplanation: item.detailed,
+        detailedExplanationTe: item.detailedTe,
+        learningObjectivesTe: item.objTe,
+        importantPointsTe: item.ptsTe,
+        realLifeApplicationsTe: item.appsTe,
+        longAnswers: item.la,
+        importantQuestions: item.iq,
+        practiceExercises: item.pracEx,
+        revisionNotesTe: item.revTe,
+        wordMeanings: item.meanings,
+        grammarFocus: item.grammar,
+        readingComprehension: item.comprehension,
+        writingExercise: item.writing,
+        experimentNote: item.experiment,
+        timelineEvents: item.timeline,
+        diagramSpec: item.diagram,
+        bilingualHelper: item.helper
       });
     });
   }
@@ -484,6 +735,7 @@
         id: "c1-telugu",
         name: "Telugu",
         nameTe: "తెలుగు తోట - 1",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు తోట - 1 (Telugu Thota - 1)",
         textbookTitleTe: "తెలుగు తోట - 1",
@@ -537,18 +789,18 @@
               }
             ]
           },
-          { title: "అమ్మ చిత్రం (Mother's Picture)", titleTe: "అమ్మ చిత్రం", sem: "Semester 1", sub1: ["Picture Reading", "Family Conversation"], sub2: ["Identifying 'అ' Sound", "Speaking About Home"], c1: "Observing the picture of mother and family helps children connect spoken words with feelings and letter shapes.", ex1: "Looking at the mother picture and describing what she is doing.", rx1: "Talking kindly with mother and family members at home." },
-          { title: "అక్షర గేయాలు (Alphabet Songs)", titleTe: "అక్షర గేయాలు", sem: "Semester 1", sub1: ["Vowel Sounds", "Consonant Sounds"], sub2: ["Matching Sound to Letter"], c1: "Alphabet songs pair each Telugu letter with an easy rhythmic line so children remember the sound naturally.", ex1: "Reciting 'అ అంటే అమ్మ' while tracing the shape of అ.", rx1: "Spotting Telugu letters on school boards and storybooks." },
-          { title: "వర్ణమాల (Telugu Varnamala)", titleTe: "వర్ణమాల", sem: "Semester 1", sub1: ["అచ్చులు (Vowels: అ - అః)", "హల్లులు (Consonants: క - ఱ)"], sub2: ["Writing Strokes", "Letter Recognition"], c1: "Telugu Varnamala consists of Achulu (vowels) and Hallulu (consonants) which form the building blocks of all Telugu words.", ex1: "Identifying and writing అ, ఆ, ఇ, ఈ and క, ఖ, గ, ఘ neatly.", rx1: "Reading Telugu signboards and shop names using Varnamala letters." },
-          { title: "అక్షర పరిచయం చిత్రాలు (Alphabet Pictures)", titleTe: "అక్షర పరిచయం చిత్రాలు", sem: "Semester 1", sub1: ["Picture-Letter Association", "First Letter Identification"], sub2: ["Coloring & Matching"], c1: "Connecting letters to colorful pictures makes letter recognition fast and memorable.", ex1: "Matching ఉ to ఉడత (squirrel) and క to కలం (pen).", rx1: "Pointing to household items and naming their starting Telugu letter." },
-          { title: "ఆడుకుందాం – వర్ణమాల ఆట (Alphabet Game)", titleTe: "ఆడుకుందాం – వర్ణమాల ఆట", sem: "Semester 1", sub1: ["Letter Bingo & Matching", "Word Formation Games"], sub2: ["Two-Letter Words"], c1: "Interactive letter games help children join two simple letters into real words like అల, కల, పలక.", ex1: "Joining ప + ల + క to read పలక (slate).", rx1: "Playing word-building games with letter flashcards." },
-          { title: "పడవ – చందమామ రావె (Boat & Moon Rhymes)", titleTe: "పడవ – చందమామ రావె", sem: "Semester 2", sub1: ["పడవ గేయం", "చందమామ రావె గేయం"], sub2: ["Rhyme Words", "Simple Sentences"], c1: "Classic Telugu rhymes like 'పడవ' and 'చందమామ రావె' build imagination, listening fluency, and letter-word reading.", ex1: "Folding a paper boat while singing the Padava rhyme.", rx1: "Watching rain puddles and paper boats during monsoon." },
-          { title: "మేలుకొలుపు – ఉడత ఉడత హూచ్ (Wake-up & Squirrel Rhyme)", titleTe: "మేలుకొలుపు – ఉడత ఉడత హూచ్", sem: "Semester 2", sub1: ["Morning Routine Rhyme", "Animal Observation"], sub2: ["Word Tracing"], c1: "Teaches morning habits and joyful observation of small animals like the squirrel through short rhymes.", ex1: "Spotting the word 'ఉడత' in the lesson.", rx1: "Waking up early and watching squirrels in trees." },
-          { title: "తకధిమితోం – అరక (Rhythm & Plow)", titleTe: "తకధిమితోం – అరక", sem: "Semester 2", sub1: ["Traditional Rhythm", "Farming Tools (అరక)"], sub2: ["Letter Practice"], c1: "Introduces rural Andhra life, rhythm, and simple consonant-vowel words through the 'అరక' (plow) rhyme.", ex1: "Reading simple words like అరక, తల, కల.", rx1: "Learning how farmers prepare fields to grow rice and food." },
-          { title: "ఊహల ఊయల – బావా బావా పన్నీరు (Imagination Swing)", titleTe: "ఊహల ఊయల – బావా బావా పన్నీరు", sem: "Semester 2", sub1: ["Imaginative Play", "Traditional Folk Rhyme"], sub2: ["Joining Letters"], c1: "Classic Telugu folk rhymes encourage joyful group singing and recognition of simple words.", ex1: "Clapping along to 'బావా బావా పన్నీరు'.", rx1: "Playing traditional outdoor games with friends." },
-          { title: "ఆట (Play)", titleTe: "ఆట", sem: "Semester 2", sub1: ["Playful Action Words", "Short Sentences"], sub2: ["Word Reading"], c1: "Focuses on simple action words and games children play together.", ex1: "Reading 'ఆట ఆడుకుందాం' in the textbook.", rx1: "Sharing toys and taking turns during school playtime." },
-          { title: "జడ – దండ (Braid & Garland)", titleTe: "జడ – దండ", sem: "Semester 2", sub1: ["Simple Words with జ, డ, ద, అం"], sub2: ["Picture Matching"], c1: "Uses familiar objects like జడ (braid) and దండ (garland) to strengthen reading of simple two- and three-letter words.", ex1: "Reading జడ, దండ, గడప.", rx1: "Making flower garlands during festivals." },
-          { title: "ఇల్లు ఈగ – ఎలుకమ్మ (House, Fly & Little Mouse)", titleTe: "ఇల్లు ఈగ – ఎలుకమ్మ", sem: "Semester 2", sub1: ["Short & Long Vowel Contrast (ఇ-ఈ, ఎ-ఏ)"], sub2: ["Story Sequencing"], c1: "Contrasts short and long vowels like ఇ (ఇల్లు) and ఈ (ఈగ) through engaging animal characters.", ex1: "Distinguishing ఇల్లు (short i) from ఈగ (long ee).", rx1: "Keeping our home clean so flies stay away." }
+          { title: "అమ్మ చిత్రం (Mother's Picture)", titleTe: "అమ్మ చిత్రం", sem: "Semester 1", sub1: ["చిత్ర పఠనం (Picture Reading)", "కుటుంబ సంభాషణ (Family Conversation)"], sub2: ["'అ' శబ్ద గుర్తింపు (Identifying 'అ' Sound)", "ఇంటి విశేషాలు (Speaking About Home)"], c1: "Observing the picture of mother and family helps children connect spoken words with feelings and letter shapes.", ex1: "అమ్మ చిత్రాన్ని చూసి ఆమె ఏమి చేస్తోందో సరళ తెలుగులో చెప్పడం.", rx1: "Talking kindly with mother and family members at home." },
+          { title: "అక్షర గేయాలు (Alphabet Songs)", titleTe: "అక్షర గేయాలు", sem: "Semester 1", sub1: ["అచ్చు శబ్దాలు (Vowel Sounds)", "హల్లు శబ్దాలు (Consonant Sounds)"], sub2: ["అక్షర–శబ్ద జతపరచడం (Matching Sound to Letter)"], c1: "Alphabet songs pair each Telugu letter with an easy rhythmic line so children remember the sound naturally.", ex1: "'అ అంటే అమ్మ' అని పాడుతూ 'అ' అక్షరాన్ని గుర్తించడం.", rx1: "Spotting Telugu letters on school boards and storybooks." },
+          { title: "వర్ణమాల (Telugu Varnamala)", titleTe: "వర్ణమాల", sem: "Semester 1", sub1: ["అచ్చులు (అ – అః)", "హల్లులు (క – ఱ)"], sub2: ["అక్షరాల రాత (Writing Strokes)", "అక్షర గుర్తింపు (Letter Recognition)"], c1: "Telugu Varnamala consists of Achulu (vowels) and Hallulu (consonants) which form the building blocks of all Telugu words.", ex1: "అ, ఆ, ఇ, ఈ మరియు క, ఖ, గ, ఘ అక్షరాలను స్పష్టంగా చదివి రాయడం.", rx1: "Reading Telugu signboards and shop names using Varnamala letters." },
+          { title: "అక్షర పరిచయం చిత్రాలు (Alphabet Pictures)", titleTe: "అక్షర పరిచయం చిత్రాలు", sem: "Semester 1", sub1: ["చిత్రం–అక్షరం అనుసంధానం", "తొలి అక్షరం గుర్తింపు"], sub2: ["రంగులు & జతపరచడం"], c1: "Connecting letters to colorful pictures makes letter recognition fast and memorable.", ex1: "'ఉ' తో ఉడత మరియు 'క' తో కలం వంటి పదాలను చిత్రాలతో జతపరచడం.", rx1: "Pointing to household items and naming their starting Telugu letter." },
+          { title: "ఆడుకుందాం – వర్ణమాల ఆట (Alphabet Game)", titleTe: "ఆడుకుందాం – వర్ణమాల ఆట", sem: "Semester 1", sub1: ["అక్షర ఆటలు & జతపరచడం", "పదాల నిర్మాణం"], sub2: ["రెండక్షరాల పదాలు"], c1: "Interactive letter games help children join two simple letters into real words like అల, కల, పలక.", ex1: "ప + ల + క కలిపి 'పలక' అని చదవడం.", rx1: "Playing word-building games with letter flashcards." },
+          { title: "పడవ – చందమామ రావె (Boat & Moon Rhymes)", titleTe: "పడవ – చందమామ రావె", sem: "Semester 2", sub1: ["పడవ గేయం", "చందమామ రావె గేయం"], sub2: ["ప్రాస పదాలు", "చిన్న వాక్యాలు"], c1: "Classic Telugu rhymes like 'పడవ' and 'చందమామ రావె' build imagination, listening fluency, and letter-word reading.", ex1: "కాగితపు పడవ చేస్తూ 'పడవ' గేయాన్ని లయబద్ధంగా పాడటం.", rx1: "Watching rain puddles and paper boats during monsoon." },
+          { title: "మేలుకొలుపు – ఉడత ఉడత హూచ్ (Wake-up & Squirrel Rhyme)", titleTe: "మేలుకొలుపు – ఉడత ఉడత హూచ్", sem: "Semester 2", sub1: ["ఉదయపు అలవాట్లు గేయం", "జంతువుల పరిశీలన"], sub2: ["పదాల దిద్దుబాటు"], c1: "Teaches morning habits and joyful observation of small animals like the squirrel through short rhymes.", ex1: "పాఠంలోని 'ఉడత' పదాన్ని గుర్తించి స్పష్టంగా పలకడం.", rx1: "Waking up early and watching squirrels in trees." },
+          { title: "తకధిమితోం – అరక (Rhythm & Plow)", titleTe: "తకధిమితోం – అరక", sem: "Semester 2", sub1: ["లయబద్ధ గేయం", "వ్యవసాయ పనిముట్లు (అరక)"], sub2: ["అక్షర సాధన"], c1: "Introduces rural Andhra life, rhythm, and simple consonant-vowel words through the 'అరక' (plow) rhyme.", ex1: "అరక, తల, కల వంటి సరళ పదాలను చదవడం.", rx1: "Learning how farmers prepare fields to grow rice and food." },
+          { title: "ఊహల ఊయల – బావా బావా పన్నీరు (Imagination Swing)", titleTe: "ఊహల ఊయల – బావా బావా పన్నీరు", sem: "Semester 2", sub1: ["ఊహాశక్తి ఆటలు", "జానపద బాలగేయం"], sub2: ["అక్షరాల కలయిక"], c1: "Classic Telugu folk rhymes encourage joyful group singing and recognition of simple words.", ex1: "'బావా బావా పన్నీరు' గేయాన్ని చప్పట్లతో అందరూ కలిసి పాడటం.", rx1: "Playing traditional outdoor games with friends." },
+          { title: "ఆట (Play)", titleTe: "ఆట", sem: "Semester 2", sub1: ["ఆటల పదాలు", "చిన్న వాక్యాలు"], sub2: ["పద పఠనం"], c1: "Focuses on simple action words and games children play together.", ex1: "'ఆట ఆడుకుందాం' అనే వాక్యాన్ని పాఠ్యపుస్తకంలో చదవడం.", rx1: "Sharing toys and taking turns during school playtime." },
+          { title: "జడ – దండ (Braid & Garland)", titleTe: "జడ – దండ", sem: "Semester 2", sub1: ["జ, డ, ద అక్షరాల పదాలు", "పద పఠనం"], sub2: ["చిత్రం–పదం జతపరచడం"], c1: "Uses familiar objects like జడ (braid) and దండ (garland) to strengthen reading of simple two- and three-letter words.", ex1: "జడ, దండ, గడప వంటి పదాలను స్పష్టంగా చదవడం.", rx1: "Making flower garlands during festivals." },
+          { title: "ఇల్లు ఈగ – ఎలుకమ్మ (House, Fly & Little Mouse)", titleTe: "ఇల్లు ఈగ – ఎలుకమ్మ", sem: "Semester 2", sub1: ["హ్రస్వ – దీర్ఘ అచ్చులు (ఇ-ఈ, ఎ-ఏ)", "ధ్వని వ్యత్యాసం"], sub2: ["కథా క్రమం"], c1: "Contrasts short and long vowels like ఇ (ఇల్లు) and ఈ (ఈగ) through engaging animal characters.", ex1: "ఇల్లు (హ్రస్వ 'ఇ') మరియు ఈగ (దీర్ఘ 'ఈ') మధ్య భేదాన్ని గుర్తించడం.", rx1: "Keeping our home clean so flies stay away." }
         ])
       },
       {
@@ -791,6 +1043,7 @@
         id: "c2-telugu",
         name: "Telugu",
         nameTe: "తెలుగు తోట - 2",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు తోట - 2 (Telugu Thota - 2)",
         textbookTitleTe: "తెలుగు తోట - 2",
@@ -874,6 +1127,7 @@
         id: "c3-telugu",
         name: "Telugu",
         nameTe: "తెలుగు తోట - 3",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు తోట - 3 (Telugu Thota - 3)",
         textbookTitleTe: "తెలుగు తోట - 3",
@@ -983,6 +1237,7 @@
         id: "c4-telugu",
         name: "Telugu",
         nameTe: "తెలుగు తోట - 4",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు తోట - 4 (Telugu Thota - 4)",
         textbookTitleTe: "తెలుగు తోట - 4",
@@ -1093,6 +1348,7 @@
         id: "c5-telugu",
         name: "Telugu",
         nameTe: "తెలుగు తోట - 5",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు తోట - 5 (Telugu Thota - 5)",
         textbookTitleTe: "తెలుగు తోట - 5",
@@ -1111,7 +1367,7 @@
           { title: "మూడు చేపల కథ (Story of Three Fishes)", titleTe: "మూడు చేపల కథ", sub1: ["అనాగత విధాత, ప్రత్యుత్పన్నమతి, యద్భవిష్యుడు", "దూరదృష్టి"], sub2: ["కథా నీతి"], c1: "A classic fable showing why planning ahead and acting promptly saves us, whereas laziness invites trouble.", ex1: "ఆపద రాకముందే జాగ్రత్తపడటం తెలివైన పని.", rx1: "Studying daily rather than leaving everything for the last day." },
           { title: "పద్య రత్నాలు (Poetic Gems)", titleTe: "పద్య రత్నాలు", sub1: ["శతక నీతి పద్యాలు", "తాత్పర్యం"], sub2: ["పద్య కంఠస్థం"], c1: "Memorizing and understanding moral verses on knowledge, friendship, and truthfulness.", ex1: "పద్య భావాన్ని సులభ తెలుగులో రాయడం.", rx1: "Applying proverbs and moral sayings in essays." },
           { title: "కలమళ్ళ శాసనం (Kalamalla Inscription)", titleTe: "కలమళ్ళ శాసనం", sub1: ["తొలి తెలుగు శాసనం (575 AD)", "రేనాటి చోళులు"], sub2: ["తెలుగు భాషా చరిత్ర"], c1: "Teaches about the Kalamalla Inscription in Kadapa district—the earliest known inscription written completely in Telugu.", ex1: "కలమళ్ళ శాసనం వైఎస్ఆర్ కడప జిల్లాలో ఉంది.", rx1: "Visiting local museums or learning regional AP history." },
-          { title: "ఇతిఙ్ పండుగ & క్రిస్మస్ (Festivals)", titleTe: "పండుగలు", sub1: ["సమైక్యత & పండుగలు", "సామాజిక సామరస్యం"], sub2: ["లేఖా రచన పరిచయం"], c1: "Celebrates diverse festivals across Andhra communities, fostering mutual respect and brotherhood.", ex1: "అన్ని మతాల పండుగలను గౌరవించడం.", rx1: "Wishing friends warmly on every festival." }
+          { title: "మన పండుగలు (Our Festivals & Unity)", titleTe: "పండుగలు", sub1: ["సమైక్యత & పండుగలు", "సామాజిక సామరస్యం"], sub2: ["లేఖా రచన పరిచయం"], c1: "Celebrates diverse festivals across Andhra communities, fostering mutual respect and brotherhood.", ex1: "అన్ని మతాల పండుగలను గౌరవించడం.", rx1: "Wishing friends warmly on every festival." }
         ])
       },
       {
@@ -1145,8 +1401,8 @@
         textbookTitleTe: "గణితం - 5",
         edition: "AP SCERT Official Textbook",
         verified: true,
-        description: "Lakhs & crores, multi-digit operations, factors & multiples (HCF/LCM intro), angles & geometry, smart charts, and fractions.",
-        descriptionTe: "లక్షలు–కోట్లు, కారణాంకాలు–గుణిజాలు, జ్యామితి, దత్తాంశం మరియు భిన్నాలు.",
+        description: "Lakhs & crores, multi-digit operations, factors & multiples (HCF/LCM intro), angles & geometry, smart charts, fractions, measurements & time.",
+        descriptionTe: "లక్షలు–కోట్లు, కారణాంకాలు–గుణిజాలు, జ్యామితి, దత్తాంశం, భిన్నాలు, కొలతలు మరియు కాలం.",
         chapters: buildChapters(5, "Mathematics", "c5-math", [
           { title: "Let's Recall", titleTe: "పునఃశ్చరణ", sub1: ["4-Digit Operations", "Shapes & Fractions Review"], sub2: ["Word Problems"], c1: "Consolidates Class 4 arithmetic, division, and measurement conversions.", ex1: "1250 + 750 = 2000.", rx1: "Calculating change and totals during shopping." },
           { title: "My Number World", titleTe: "నా సంఖ్యా ప్రపంచం", sub1: ["5-Digit & 6-Digit Numbers (Lakhs)", "Rounding & Estimation"], sub2: ["Comparing Large Numbers"], c1: "Introduces Lakhs (1,00,000) in the Indian Place Value System with proper comma placement.", ex1: "4,52,810 = 4 Lakhs + 52 Thousands + 8 Hundreds + 1 Ten.", rx1: "Reading district populations or vehicle prices." },
@@ -1155,7 +1411,9 @@
           { title: "Multiples and Factors", titleTe: "గుణిజాలు మరియు కారణాంకాలు", sub1: ["Factors & Prime/Composite Intro", "Multiples & Common Multiples"], sub2: ["Divisibility Rules (2, 5, 10)"], c1: "Factors divide a number exactly; multiples come from multiplying the number by 1, 2, 3....", ex1: "Factors of 12: 1, 2, 3, 4, 6, 12. Multiples of 4: 4, 8, 12, 16...", rx1: "Arranging 24 chairs in equal rows." },
           { title: "Geometry", titleTe: "జ్యామితి", sub1: ["Types of Angles (Acute, Right, Obtuse)", "Protractor Measurement"], sub2: ["Perimeter & Area of Squares/Rectangles"], c1: "Measures angles in degrees using a protractor (90° = right angle) and finds area by counting unit squares (Length × Breadth).", ex1: "Area of 6 cm × 4 cm rectangle = 24 sq cm.", rx1: "Checking 90° corners on doors, books, and carrom boards." },
           { title: "Data Handling", titleTe: "దత్తాంశ నిర్వహణ", sub1: ["Bar Graphs with Scale", "Tally Charts & Pie Charts Intro"], sub2: ["Drawing Conclusions from Data"], c1: "Represents larger datasets cleanly using scaled bar graphs and interprets trends.", ex1: "1 unit on vertical axis = 10 students.", rx1: "Tracking monthly electricity units or attendance." },
-          { title: "Fractions", titleTe: "భిన్నాలు", sub1: ["Equivalent Fractions", "Comparing & Ordering Fractions"], sub2: ["Adding Like Fractions & Decimals Intro"], c1: "Shows that 1/2 = 2/4 = 3/6 are equivalent fractions and teaches adding/subtracting like fractions.", ex1: "2/5 + 1/5 = 3/5.", rx1: "Measuring half-metre cloth or quarter-kilogram spices." }
+          { title: "Fractions", titleTe: "భిన్నాలు", sub1: ["Equivalent Fractions", "Comparing & Ordering Fractions"], sub2: ["Adding Like Fractions & Decimals Intro"], c1: "Shows that 1/2 = 2/4 = 3/6 are equivalent fractions and teaches adding/subtracting like fractions.", ex1: "2/5 + 1/5 = 3/5.", rx1: "Measuring half-metre cloth or quarter-kilogram spices." },
+          { title: "Measurements", titleTe: "కొలతలు", sub1: ["Length Conversion (mm, cm, m, km)", "Weight (g, kg) & Capacity (mL, L)"], sub2: ["Real-Life Word Problems"], c1: "Converts metric units consistently: 1 km = 1000 m, 1 m = 100 cm, 1 kg = 1000 g, and 1 L = 1000 mL.", ex1: "2 km 450 m = 2450 m; 3 L 250 mL = 3250 mL.", rx1: "Measuring cloth, vegetables, milk, and walking distances between villages." },
+          { title: "Time", titleTe: "కాలం", sub1: ["12-Hour vs 24-Hour Clock", "Elapsed Time, Calendar & Days Calculation"], sub2: ["Schedule Word Problems"], c1: "Reads both 12-hour (a.m./p.m.) and 24-hour railway timetables and computes duration between start and end times.", ex1: "From 8:30 a.m. to 2:15 p.m. is 5 hours 45 minutes; 15:40 hrs = 3:40 p.m.", rx1: "Reading APSRTC bus/train schedules and planning daily study hours." }
         ])
       },
       {

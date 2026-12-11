@@ -28,6 +28,7 @@
         id: "c6-telugu",
         name: "Telugu",
         nameTe: "తెలుగు బాట - 6",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు బాట - 6 (ప్రథమ భాష)",
         textbookTitleTe: "తెలుగు బాట - 6",
@@ -53,32 +54,120 @@
       {
         id: "c6-hindi",
         name: "Hindi",
-        nameTe: "హిందీ (ద్వితీయ భాష)",
+        nameHi: "हिन्दी (द्वितीय भाषा) - लहर १",
+        nameTe: "हिन्दी (द्वितीय भाषा) - लहर १",
+        forceHindi: true,
         icon: "📝",
-        textbookTitle: "Hindi Second Language (Class 6)",
-        textbookTitleTe: "హిందీ - 6వ తరగతి",
-        edition: "AP SCERT Official (NCERT Vasant-aligned)",
+        textbookTitle: "लहर - 1 (द्वितीय भाषा हिन्दी - कक्षा 6, एपी एससीईआरटी)",
+        textbookTitleHi: "लहर - 1 (द्वितीय भाषा हिन्दी - कक्षा 6, एपी एससीईआरटी)",
+        textbookTitleTe: "लहर - 1 (द्वितीय भाषा हिन्दी - कक्षा 6, एपी एससीईआरटी)",
+        edition: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक (लहर - १)",
+        editionHi: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक (लहर - १)",
         verified: true,
-        description: "Poetry, prose, moral stories, and foundational Hindi grammar (संज्ञा, सर्वनाम, विशेषण, क्रिया).",
-        descriptionTe: "హిందీ పద్యాలు, కథలు మరియు వ్యాకరణం.",
+        description: "सन्नद्धता पाठ्यक्रम (चित्र पठन व बालगीत), बारिश, तितली, ऊँट चला, मेरा देश महान है, मेरी बहना, खिलौनेवाला, तरकारी दरबार, दो मित्र, जन्मदिन तथा सरल हिन्दी व्याकरण।",
+        descriptionHi: "सन्नद्धता पाठ्यक्रम (चित्र पठन व बालगीत), बारिश, तितली, ऊँट चला, मेरा देश महान है, मेरी बहना, खिलौनेवाला, तरकारी दरबार, दो मित्र, जन्मदिन तथा सरल हिन्दी व्याकरण।",
+        descriptionTe: "सन्नद्धता पाठ्यक्रम (चित्र पठन व बालगीत), बारिश, तितली, ऊँट चला, मेरा देश महान है, मेरी बहना, खिलौनेवाला, तरकारी दरबार, दो मित्र, जन्मदिन तथा सरल हिन्दी व्याकरण।",
         chapters: buildChapters(6, "Hindi", "c6-hin", [
-          { title: "वह चिड़िया जो (Vah Chidiya Jo)", titleTe: "ఆ చిన్న పక్షి (కవిత)", sem: "Semester 1", sub1: ["कविता का भावार्थ", "प्रकृति प्रेम"], sub2: ["विशेषण शब्द"], c1: "Kedar Nath Agarwal's poem portrays a joyful little bird that loves nature, river water, and singing freely.", ex1: "नीले पंखों वाली चिड़िया — संतोषी और साहसी स्वभाव।", rx1: "Observing sparrows and bulbuls in morning gardens." },
-          { title: "बचपन (Bachpan)", titleTe: "బాల్యం (స్మృతి)", sem: "Semester 1", sub1: ["कृष्णा सोबती के संस्मरण", "पुराने और आधुनिक समय की तुलना"], sub2: ["संज्ञा के भेद"], c1: "Author Krishna Sobti fondly compares her childhood clothes, foods, and gramophones with modern times.", ex1: "व्यक्तिवाचक, जातिवाचक और भाववाचक संज्ञा।", rx1: "Asking grandparents how schools looked in their childhood." },
-          { title: "नादान दोस्त (Nadaan Dost)", titleTe: "అమాయక మిత్రులు (కథ)", sem: "Semester 1", sub1: ["प्रेमचंद की कहानी", "जीव-दया और समझदारी"], sub2: ["मुहावरे"], c1: "Premchand's story about Keshav and Shyama who try to protect bird eggs out of love, learning why nature shouldn't be disturbed.", ex1: "पक्षी के अंडों को छूने से चिड़िया उन्हें छोड़ सकती है।", rx1: "Observing bird nests safely from a distance." },
-          { title: "चाँद से थोड़ी सी गप्पे (Chand Se Thodi Si Gappe)", titleTe: "చందమామతో కబుర్లు", sem: "Semester 1", sub1: ["चाँद की कलाएँ (घटना-बढ़ना)", "कल्पनाशील कविता"], sub2: ["विलोम शब्द"], c1: "A playful poem imagining a child chatting with the Moon about its waxing and waning phases.", ex1: "पूर्णिमा (पूर्ण चाँद) और अमावस्या (नया चाँद)।", rx1: "Sketching the Moon's shape every week." },
-          { title: "अक्षरों का महत्व (Aksharon ka Mahatva)", titleTe: "అక్షరాల ప్రాముఖ్యత", sem: "Semester 1", sub1: ["लिपि और इतिहास", "प्रागैतिहासिक काल"], sub2: ["उपसर्ग – प्रत्यय"], c1: "Explains how the invention of letters transformed human civilization from cave paintings to recorded history.", ex1: "अक्षरों के बिना इतिहास लिखना असंभव था।", rx1: "Appreciating Telugu, Hindi, and English scripts." },
-          { title: "पार नज़र के (Paar Nazar Ke)", titleTe: "చూపుకు ఆవల (సైన్స్ ఫిక్షన్)", sem: "Semester 1", sub1: ["मंगल ग्रह की काल्पनिक कहानी", "अंतरिक्ष अन्वेषण"], sub2: ["क्रिया विशेषण"], c1: "Jayant Narlikar's sci-fi story about Chhotu living underground on Mars when a Viking-like spacecraft lands.", ex1: "सौर ऊर्जा और यांत्रिक हाथ (रोबोटिक आर्म)।", rx1: "Following ISRO Mars Orbiter (Mangalyaan) missions." },
-          { title: "साथी हाथ बढ़ाना (Saathi Haath Badhana)", titleTe: "మిత్రమా చేయి అందించు", sem: "Semester 2", sub1: ["साहिर लुधियानवी का गीत", "एकता और परिश्रम"], sub2: ["तुकांत शब्द"], c1: "Celebrates teamwork: one person can tire easily, but together people can move mountains.", ex1: "'एक से एक मिले तो कतरा बन जाता है दरिया।' ", rx1: "Working together in school clean-up or science projects." },
-          { title: "ऐसे ऐसे (Aise Aise)", titleTe: "ఇలా ఇలా (నాటిక)", sem: "Semester 2", sub1: ["एकांकी (नाटक)", "गृहकार्य का महत्व"], sub2: ["संवाद लेखन"], c1: "A humorous one-act play about Mohan pretending a stomachache ('aise-aise') because he didn't finish holiday homework.", ex1: "समय पर काम पूरा करने से तनाव नहीं होता।", rx1: "Finishing homework a little every day during holidays." },
-          { title: "टिकट अलबम (Ticket Album)", titleTe: "టికెట్ ఆల్బమ్", sem: "Semester 2", sub1: ["ईर्ष्या बनाम सच्ची मित्रता", "शौक (डाक टिकट संग्रह)"], sub2: ["पर्यायवाची शब्द"], c1: "Shows how jealousy over a stamp album causes guilt until Rajappa learns generosity and honesty.", ex1: "मित्र की खुशी में खुश होना सच्ची दोस्ती है।", rx1: "Sharing hobbies like stamp or coin collecting." },
-          { title: "झाँसी की रानी (Jhansi Ki Rani)", titleTe: "ఝాన్సీ లక్ష్మీబాయి", sem: "Semester 2", sub1: ["सुभद्रा कुमारी चौहान की वीर कविता", "1857 का स्वतंत्रता संग्राम"], sub2: ["वीर रस"], c1: "Iconic poem honoring Rani Lakshmibai's courage in the 1857 First War of Independence.", ex1: "'खूब लड़ी मर्दानी वह तो झाँसी वाली रानी थी।' ", rx1: "Learning about India's brave women freedom fighters." },
-          { title: "जो देखकर भी नहीं देखते (Jo Dekhkar Bhi Nahi Dekhte)", titleTe: "చూసీ చూడని వారు (హెలెన్ కెల్లర్)", sem: "Semester 2", sub1: ["हेलेन केलर का निबंध", "इंद्रियों का मूल्य"], sub2: ["संवेदनशीलता"], c1: "Helen Keller inspires readers to truly appreciate the beauty of nature—leaves, water, and seasons—using all senses.", ex1: "आँखें होने पर भी प्रकृति की सुंदरता को ध्यान से देखना चाहिए।", rx1: "Noticing textures of bark, petals, and bird songs outdoors." },
-          { title: "संसार पुस्तक है (Sansar Pustak Hai)", titleTe: "ప్రపంచమే ఒక పుస్తకం", sem: "Semester 2", sub1: ["नेहरू जी का पत्र", "पृथ्वी और पत्थरों की कहानी"], sub2: ["पत्र लेखन"], c1: "Nehru explains to young Indira how rocks, rivers, and mountains act like pages of nature's book.", ex1: "गोल चमकीला रोड़ा पहाड़ से नदी में बहकर चिकना बनता है।", rx1: "Observing smooth river pebbles and questioning how they formed." },
-          { title: "मैं सबसे छोटी होऊं (Main Sabse Choti Hooun)", titleTe: "నేను ఎప్పటికీ చిన్నదాన్నే కావాలి", sem: "Semester 2", sub1: ["सुमित्रानंदन पंत की कविता", "माँ का स्नेह"], sub2: ["भाववाचक संज्ञा"], c1: "Expresses a child's wish to remain small so she never loses her mother's tender care and hand-holding.", ex1: "माँ का आँचल और प्रेम अमूल्य है।", rx1: "Appreciating parents' daily care." },
-          { title: "लोकगीत (Lokgeet)", titleTe: "జానపద గీతాలు", sem: "Semester 2", sub1: ["भारतीय लोक संस्कृति", "त्योहार और ऋतु गीत"], sub2: ["निबंध शैली"], c1: "Explores India's folk songs sung during harvests, weddings, and festivals without formal instruments.", ex1: "विवाह गीत, सावन गीत और क्षेत्रीय लोकगीत।", rx1: "Listening to traditional Telugu and Hindi folk songs." },
-          { title: "नौकर (Naukar)", titleTe: "సేవకుడు (గాంధీజీ ఆదర్శం)", sem: "Semester 2", sub1: ["महात्मा गांधी और स्वावलंबन", "श्रम की गरिमा"], sub2: ["कर्तव्य बोध"], c1: "Highlights Mahatma Gandhi's belief in doing one's own daily chores with humility and dignity of labour.", ex1: "अपना काम स्वयं करना स्वावलंबन कहलाता है।", rx1: "Making your own bed and washing your tiffin box." },
-          { title: "वन के मार्ग में (Van ke Marg Mein)", titleTe: "అడవి మార్గంలో", sem: "Semester 2", sub1: ["तुलसीदास के सवैये", "राम-लक्ष्मण-सीता वन गमन"], sub2: ["ब्रज/अवधी शब्द"], c1: "Tulsidas's verses depict Sita's fatigue and Rama's gentle care during their forest journey.", ex1: "पर्णकुटी, धैर्य और प्रेम का भाव।", rx1: "Showing patience and care when family members are tired." },
-          { title: "साँस-साँस में बाँस (Saans-Saans Mein Baans)", titleTe: "ప్రతి శ్వాసలో వెదురు", sem: "Semester 2", sub1: ["पूर्वोत्तर भारत में बाँस की कला", "हस्तशिल्प"], sub2: ["पर्यावरण अनुकूल शिल्प"], c1: "Describes how artisans in Northeast India weave baskets, bridges, and homes sustainably from bamboo.", ex1: "बाँस की खपच्चियों से टोकरी और चटाई बनाना।", rx1: "Using eco-friendly bamboo baskets instead of plastic." }
+          {
+            title: "सन्नद्धता पाठ: पाठशाला में पहला दिन एवं बालगीत",
+            titleTe: "सन्नद्धता पाठ: पाठशाला में पहला दिन एवं बालगीत",
+            sem: "Semester 1",
+            sub1: ["चित्र पठन एवं वर्णमाला पुनरावलोकन", "रसोई घर व बालगीत"],
+            sub2: ["सरल हिंदी शब्द उच्चारण"],
+            c1: "इस प्रारंभिक सन्नद्धता इकाई में चित्र पठन, बालगीत और सहज संवाद के माध्यम से कक्षा 6 के विद्यार्थियों को हिंदी स्वर-व्यंजन, मात्राएँ और दैनिक शब्द सिखाए जाते हैं।",
+            ex1: "रसोई घर, पाठशाला, किताब और बस्ता जैसे परिचित शब्दों को चित्रों से जोड़कर पढ़ना।",
+            rx1: "कक्षा में अपने सहपाठियों से हिंदी में सरल अभिवादन और परिचय करना।"
+          },
+          {
+            title: "बारिश",
+            titleTe: "बारिश",
+            sem: "Semester 1",
+            sub1: ["वर्षा ऋतु की कविता", "बादल, बूँदें और हरियाली"],
+            sub2: ["संज्ञा शब्दों की पहचान"],
+            c1: "कविता 'बारिश' वर्षा ऋतु के आगमन पर धरती की प्रसन्नता, झूमते पेड़ों, नाव चलाने वाले बच्चों और किसानों के उत्साह का सजीव चित्रण करती है।",
+            ex1: "बादल बरसे छम-छम-छम — लय और तुकबंदी वाले शब्दों को पहचानना।",
+            rx1: "मानसून के दिनों में पौधे लगाना और वर्षा के पानी का संरक्षण करना।"
+          },
+          {
+            title: "तितली",
+            titleTe: "तितली",
+            sem: "Semester 1",
+            sub1: ["रंग-बिरंगी तितली का वर्णन", "प्रकृति और फूलों से प्रेम"],
+            sub2: ["विशेषण शब्द"],
+            c1: "यह मधुर कविता बगीचे में रंग-बिरंगे फूलों का रस चूसती नन्ही तितली की चंचलता, सुंदर पंखों और स्वतंत्र जीवन का संदेश देती है।",
+            ex1: "रंग-बिरंगे, कोमल और सुंदर शब्द विशेषण के उदाहरण हैं।",
+            rx1: "फूलों को न तोड़कर अपने विद्यालय के बगीचे की तितलियों का अवलोकन करना।"
+          },
+          {
+            title: "ऊँट चला",
+            titleTe: "ऊँट चला",
+            sem: "Semester 1",
+            sub1: ["रेगिस्तान का जहाज़ ऊँट", "लयबद्ध बाल कविता"],
+            sub2: ["वचन एवं विलोम शब्द"],
+            c1: "प्रयाग शुक्ल की यह प्रसिद्ध कविता मरुस्थल में लंबी गर्दन और ऊँची पीठ उठाए हिलते-डुलते चलने वाले ऊँट की रोचक विशेषताओं से परिचित कराती है।",
+            ex1: "ऊँट बालू में बिना फँसे आसानी से चलता है, इसलिए उसे रेगिस्तान का जहाज़ कहते हैं।",
+            rx1: "विभिन्न भौगोलिक प्रदेशों में रहने वाले पशुओं की विशेषताओं की तुलना करना।"
+          },
+          {
+            title: "मेरा देश महान है",
+            titleTe: "मेरा देश महान है",
+            sem: "Semester 1",
+            sub1: ["भारत की प्राकृतिक व सांस्कृतिक एकता", "देशभक्ति गीत"],
+            sub2: ["पर्यायवाची शब्द"],
+            c1: "यह देशभक्ति गीत हिमालय, गंगा, गोदावरी और विविध संस्कृतियों वाले हमारे महान भारत देश के प्रति गौरव, एकता और कर्तव्य की भावना जगाता है।",
+            ex1: "भारत — हिंदुस्तान, आर्यवर्त; नदी — सरिता, तटिनी।",
+            rx1: "राष्ट्रीय पर्वों पर स्वच्छता और एकता का संकल्प लेना।"
+          },
+          {
+            title: "मेरी बहना",
+            titleTe: "मेरी बहना",
+            sem: "Semester 2",
+            sub1: ["भाई-बहन का स्नेह", "पारिवारिक भावना"],
+            sub2: ["सर्वनाम शब्द"],
+            c1: "इस पाठ में भाई-बहन के निस्वार्थ प्रेम, सहयोग, आपसी देखभाल और परिवार की खुशियों में साझा भागीदारी को सरल हिंदी भाषा में दर्शाया गया है।",
+            ex1: "मैं, तुम, वह, मेरा, हमारी — संज्ञा के स्थान पर आने वाले सर्वनाम शब्द हैं।",
+            rx1: "परिवार में छोटे-बड़े भाई-बहनों की पढ़ाई और कार्यों में सहायता करना।"
+          },
+          {
+            title: "खिलौनेवाला",
+            titleTe: "खिलौनेवाला",
+            sem: "Semester 2",
+            sub1: ["सुभद्रा कुमारी चौहान की बाल भावना", "मातृ-स्नेह"],
+            sub2: ["मुहावरे एवं वाक्य प्रयोग"],
+            c1: "कविता 'खिलौनेवाला' में एक बालक रंगीन खिलौनों की जगह माँ के साथ रहने और आदर्श चरित्र बनने की अपनी भोली-सी इच्छा प्रकट करता है।",
+            ex1: "बच्चे ने गुब्बारे, गुड़िया और मोटर के बजाय अपनी माँ के स्नेह को सर्वोपरि माना।",
+            rx1: "पुरानी वस्तुओं व खिलौनों को संभालकर रखना और मित्रों के साथ मिल-बाँटकर खेलना।"
+          },
+          {
+            title: "तरकारी दरबार",
+            titleTe: "तरकारी दरबार",
+            sem: "Semester 2",
+            sub1: ["सब्ज़ियों का संवाद नाटक", "संतुलित आहार का महत्व"],
+            sub2: ["क्रिया शब्द"],
+            c1: "इस रोचक संवाद पाठ में आलू, टमाटर, पालक, गाजर और भिंडी अपने-अपने विटामिन व पोषण गुण बताकर संतुलित भोजन करने की प्रेरणा देते हैं।",
+            ex1: "हरी पत्तेदार सब्ज़ियाँ आँखों की रोशनी और शरीर की रोग-प्रतिरोधक क्षमता बढ़ाती हैं।",
+            rx1: "प्रतिदिन भोजन की थाली में ताज़ी मौसमी सब्ज़ियाँ अवश्य शामिल करना।"
+          },
+          {
+            title: "दो मित्र",
+            titleTe: "दो मित्र",
+            sem: "Semester 2",
+            sub1: ["सच्ची मित्रता और सूझबूझ", "नैतिक कथा"],
+            sub2: ["विराम चिह्न"],
+            c1: "यह प्रसिद्ध कहानी सिखाती है कि सच्चा मित्र संकट में साथ नहीं छोड़ता और कठिन परिस्थिति में साहस व बुद्धिमानी से अपने प्राण बचाए जाते हैं।",
+            ex1: "संकट के समय जो सहायता करे, वही सच्चा मित्र कहलाता है।",
+            rx1: "कठिनाई के समय अपने मित्रों का साथ देना और शांत दिमाग से निर्णय लेना।"
+          },
+          {
+            title: "जन्मदिन",
+            titleTe: "जन्मदिन",
+            sem: "Semester 2",
+            sub1: ["पौधारोपण एवं सार्थक उत्सव", "निमंत्रण व पत्र परिचय"],
+            sub2: ["काल के भेद (भूत, वर्तमान, भविष्य)"],
+            c1: "यह पाठ जन्मदिन को फिजूलखर्ची के बजाय एक नया पौधा लगाने, बड़ों का आशीर्वाद लेने और मित्रों के साथ खुशी बाँटने के रूप में मनाने का संदेश देता है।",
+            ex1: "मैंने जन्मदिन पर एक आम का पौधा लगाया (भूतकाल); मैं प्रतिदिन पानी देता हूँ (वर्तमान काल)।",
+            rx1: "अपने जन्मदिन पर विद्यालय या घर के आँगन में एक पौधा लगाना और उसकी देखभाल करना।"
+          }
         ])
       },
       {
@@ -199,6 +288,7 @@
         id: "c7-telugu",
         name: "Telugu",
         nameTe: "తెలుగు బాట - 7",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు బాట - 7 (Semester 1 & 2)",
         textbookTitleTe: "తెలుగు బాట - 7",
@@ -222,27 +312,128 @@
       {
         id: "c7-hindi",
         name: "Hindi",
-        nameTe: "హిందీ (Lahar - 2)",
+        nameHi: "हिन्दी लहर - २ (कक्षा 7)",
+        nameTe: "हिन्दी लहर - २ (कक्षा 7)",
+        forceHindi: true,
         icon: "📝",
-        textbookTitle: "Hindi Lahar - 2 (AP SCERT Semester 1 & 2)",
-        textbookTitleTe: "హిందీ లహర్ - 2 (సెమిస్టర్ 1 & 2)",
-        edition: "AP SCERT Official Textbook",
+        textbookTitle: "हिन्दी लहर - २ (एपी एससीईआरटी सेमेस्टर १ एवं २)",
+        textbookTitleHi: "हिन्दी लहर - २ (एपी एससीईआरटी सेमेस्टर १ एवं २)",
+        textbookTitleTe: "हिन्दी लहर - २ (एपी एससीईआरटी सेमेस्टर १ एवं २)",
+        edition: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक",
+        editionHi: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक",
         verified: true,
-        description: "ज्ञान हम को दीजिए, होशियार कौआ, धिंसा, कोयल, कबीर की वाणी, कोंडापल्ली की यात्रा और व्याकरण.",
-        descriptionTe: "హిందీ లహర్-2 పాఠాలు, పద్యాలు మరియు లేఖా రచన.",
+        description: "ज्ञान हम को दीजिए, होशियार कौआ, आदिवासी नृत्य धिंसा, कोयल, कबीर की वाणी, कोंडापल्ली की यात्रा, पत्र लेखन एवं व्याकरण।",
+        descriptionHi: "ज्ञान हम को दीजिए, होशियार कौआ, आदिवासी नृत्य धिंसा, कोयल, कबीर की वाणी, कोंडापल्ली की यात्रा, पत्र लेखन एवं व्याकरण।",
+        descriptionTe: "ज्ञान हम को दीजिए, होशियार कौआ, आदिवासी नृत्य धिंसा, कोयल, कबीर की वाणी, कोंडापल्ली की यात्रा, पत्र लेखन एवं व्याकरण।",
         chapters: buildChapters(7, "Hindi", "c7-hin", [
-          { title: "ज्ञान हम को दीजिए (Gyan Hum Ko Deejiye)", titleTe: "మాకు జ్ఞానాన్ని ప్రసాదించు", sem: "Semester 1", sub1: ["प्रार्थना कविता", "सद्गुण और ज्ञान"], c1: "A prayer poem asking for wisdom, truth, and kindness to serve others.", ex1: "असत्य से दूर रहकर सत्य के मार्ग पर चलना।", rx1: "Morning school assembly prayer and reflection." },
-          { title: "होशियार कौआ (Hoshiyar Kauwa)", titleTe: "తెలివైన కాకి", sem: "Semester 1", sub1: ["बुद्धिमत्ता और तर्क", "प्यासा कौआ / चतुर कथा"], c1: "Shows how observation and clever thinking solve problems step by step.", ex1: "धैर्य और प्रयास से कठिन कार्य भी संभव होता है।", rx1: "Finding creative solutions in science experiments." },
-          { title: "आदिवासी नृत्य धिंसा (Adivasi Nritya Dhinsa)", titleTe: "గిరిజన నృత్యం ధింసా", sem: "Semester 1", sub1: ["अराकू घाटी की संस्कृति", "आंध्र प्रदेश का लोकनृत्य"], c1: "Celebrates Dhimsa, the joyful traditional group dance of tribal communities in Araku Valley, Andhra Pradesh.", ex1: "धिंसा नृत्य एकता और प्रकृति प्रेम का प्रतीक है।", rx1: "Learning about AP's tribal heritage and Araku Valley." },
-          { title: "हम नन्हें बच्चे (Hum Nanne Bachche)", titleTe: "మేము చిన్నారులం", sem: "Semester 1", sub1: ["बाल उत्साह कविता", "देश सेवा"], c1: "Expresses children's courage and determination to build a bright future for the nation.", ex1: "नन्हे कदमों से बड़े लक्ष्य की ओर बढ़ना।", rx1: "Participating actively in school clubs." },
-          { title: "ईमानदारी का फल (Imandari ka Phal)", titleTe: "నిజాయితీ ఫలితం", sem: "Semester 1", sub1: ["ईमानदारी की कहानी", "नैतिक मूल्य"], c1: "A moral story demonstrating that honesty brings lasting respect and reward.", ex1: "सच बोलने वाला व्यक्ति हमेशा सम्मानित होता है।", rx1: "Returning a lost item found in school." },
-          { title: "पत्र लेखन (Patr Lekhan)", titleTe: "లేఖా రచన", sem: "Semester 1", sub1: ["अनौपचारिक और औपचारिक पत्र", "प्रारूप और भाषा"], c1: "Teaches how to write clear personal and school leave letters in Hindi.", ex1: "प्रधानाध्यापक को अवकाश हेतु प्रार्थना-पत्र।", rx1: "Writing neat leave applications when sick." },
-          { title: "कोयल (Koyal)", titleTe: "కోయిల", sem: "Semester 2", sub1: ["मीठी वाणी का महत्व", "प्रकृति चित्रण"], c1: "Uses the cuckoo's sweet voice to teach that gentle, polite words win everyone's heart.", ex1: "मीठी बोली सभी को प्रिय लगती है।", rx1: "Speaking kindly to classmates and elders." },
-          { title: "आओ हिन्दी सीखें (Aao Hindi Seekhen)", titleTe: "రండి హిందీ నేర్చుకుందాం", sem: "Semester 2", sub1: ["संवाद और शब्द भंडार", "सरल वाक्य अभ्यास"], c1: "Builds everyday conversational Hindi through short dialogues and useful phrases.", ex1: "'आप कैसे हैं?' – 'मैं ठीक हूँ, धन्यवाद!'", rx1: "Practicing simple Hindi greetings while travelling." },
-          { title: "साहसी बालक (Sahasi Balak)", titleTe: "ధైర్యవంతుడైన బాలుడు", sem: "Semester 2", sub1: ["साहस और सतर्कता", "कहानी विश्लेषण"], c1: "Narration of a brave boy who acts promptly and wisely to prevent an accident.", ex1: "मुसीबत में घबराए बिना सही निर्णय लेना।", rx1: "Staying alert near railway crossings and busy roads." },
-          { title: "कबीर की वाणी (Kabir ki Vani)", titleTe: "కబీర్ దోహే", sem: "Semester 2", sub1: ["कबीर के दोहे", "मधुर वचन व परिश्रम"], c1: "Teaches Kabir's timeless couplets on sweet speech, humility, and not delaying good work ('काल करे सो आज कर').", ex1: "'ऐसी वाणी बोलिए, मन का आपा खोय...'", rx1: "Completing today's tasks today instead of postponing." },
-          { title: "सफलता का मंत्र (Safalta ka Mantra)", titleTe: "విజయ మంత్రం", sem: "Semester 2", sub1: ["समय प्रबंधन और परिश्रम", "आत्मविश्वास"], c1: "Explains the core secret of success: clear goals, consistent effort, and learning from mistakes.", ex1: "निरंतर अभ्यास से सफलता मिलती है।", rx1: "Maintaining a daily study timetable." },
-          { title: "कोंडापल्ली की यात्रा (Kondapalli ki Yatra)", titleTe: "కొండపల్లి యాత్ర", sem: "Semester 2", sub1: ["आंध्र प्रदेश का प्रसिद्ध स्थान", "कोंडापल्ली खिलौने व किला"], c1: "Travelogue visiting Kondapalli Fort and its world-famous eco-friendly wooden toys crafted from Tella Poniki wood in AP.", ex1: "कोंडापल्ली के लकड़ी के खिलौने (Tella Poniki wood) प्रसिद्ध हैं।", rx1: "Appreciating Andhra Pradesh's GI-tagged traditional crafts." }
+          {
+            title: "ज्ञान हम को दीजिए",
+            titleTe: "ज्ञान हम को दीजिए",
+            sem: "Semester 1",
+            sub1: ["प्रार्थना कविता", "सद्गुण और ज्ञान"],
+            c1: "इस प्रार्थना कविता में विद्यार्थी ईश्वर से ज्ञान, सत्य और दयालुता का वरदान माँगते हैं ताकि वे दूसरों की सेवा कर सकें।",
+            ex1: "असत्य से दूर रहकर सदैव सत्य और सेवा के मार्ग पर चलना।",
+            rx1: "प्रातःकालीन विद्यालय प्रार्थना सभा में सद्गुणों का संकल्प लेना।"
+          },
+          {
+            title: "होशियार कौआ",
+            titleTe: "होशियार कौआ",
+            sem: "Semester 1",
+            sub1: ["बुद्धिमत्ता और तर्क", "चतुर कथा"],
+            c1: "यह रोचक कथा सिखाती है कि सूक्ष्म अवलोकन और बुद्धिमानी से कठिन से कठिन समस्या को भी क्रमबद्ध ढंग से सुलझाया जा सकता है।",
+            ex1: "धैर्य और निरंतर प्रयास से असंभव लगने वाला कार्य भी संभव हो जाता है।",
+            rx1: "विज्ञान के प्रयोगों और दैनिक जीवन की समस्याओं का रचनात्मक समाधान खोजना।"
+          },
+          {
+            title: "आदिवासी नृत्य धिंसा",
+            titleTe: "आदिवासी नृत्य धिंसा",
+            sem: "Semester 1",
+            sub1: ["अराकू घाटी की संस्कृति", "आंध्र प्रदेश का लोकनृत्य"],
+            c1: "यह पाठ आंध्र प्रदेश की सुंदर अराकू घाटी के आदिवासी समुदायों के उल्लासपूर्ण पारंपरिक समूह नृत्य 'धिंसा' और उनकी संस्कृति का परिचय देता है।",
+            ex1: "धिंसा नृत्य सामाजिक एकता, उत्सव और प्रकृति प्रेम का प्रतीक है।",
+            rx1: "आंध्र प्रदेश की जनजातीय विरासत और अराकू घाटी की लोक परंपराओं को जानना।"
+          },
+          {
+            title: "हम नन्हें बच्चे",
+            titleTe: "हम नन्हें बच्चे",
+            sem: "Semester 1",
+            sub1: ["बाल उत्साह कविता", "देश सेवा"],
+            c1: "यह कविता नन्हे बच्चों के असीम साहस, दृढ़ निश्चय और देश का उज्ज्वल भविष्य गढ़ने की भावना को अभिव्यक्त करती है।",
+            ex1: "नन्हे कदमों और बड़े संकल्प के साथ अपने लक्ष्य की ओर बढ़ना।",
+            rx1: "विद्यालय की साहित्यिक, सांस्कृतिक और सेवा गतिविधियों में उत्साहपूर्वक भाग लेना।"
+          },
+          {
+            title: "ईमानदारी का फल",
+            titleTe: "ईमानदारी का फल",
+            sem: "Semester 1",
+            sub1: ["ईमानदारी की कहानी", "नैतिक मूल्य"],
+            c1: "यह शिक्षाप्रद कहानी दर्शाती है कि सच्चाई और ईमानदारी के मार्ग पर चलने से व्यक्ति को समाज में स्थायी सम्मान और उचित पुरस्कार प्राप्त होता है।",
+            ex1: "सत्य बोलने वाला और ईमानदार व्यक्ति हर परिस्थिति में आदर पाता है।",
+            rx1: "विद्यालय या रास्ते में मिली किसी खोई हुई वस्तु को उसके सही स्वामी तक लौटाना।"
+          },
+          {
+            title: "पत्र लेखन",
+            titleTe: "पत्र लेखन",
+            sem: "Semester 1",
+            sub1: ["अनौपचारिक और औपचारिक पत्र", "प्रारूप और भाषा"],
+            c1: "यह पाठ हिंदी में व्यक्तिगत मित्रों, सगे-संबंधियों तथा प्रधानाध्यापक को स्पष्ट और शिष्ट भाषा में पत्र लिखने की विधि सिखाता है।",
+            ex1: "अस्वस्थ होने पर प्रधानाध्यापक जी को अवकाश हेतु स्वच्छ प्रार्थना-पत्र लिखना।",
+            rx1: "परिवारजनों को कुशल-क्षेम पत्र या विद्यालय हेतु आवेदन-पत्र स्वयं शुद्ध हिंदी में लिखना।"
+          },
+          {
+            title: "कोयल",
+            titleTe: "कोयल",
+            sem: "Semester 2",
+            sub1: ["मीठी वाणी का महत्व", "प्रकृति चित्रण"],
+            c1: "कोयल के मधुर स्वर के उदाहरण से यह कविता सिखाती है कि विनम्र, मीठी और स्नेहपूर्ण बोली सभी का मन जीत लेती है।",
+            ex1: "कोयल की तरह मीठी बोली बोलने वाला व्यक्ति सबको प्रिय लगता है।",
+            rx1: "सहपाठियों, शिक्षकों और बड़ों से सदैव विनम्र व मधुर वाणी में बात करना।"
+          },
+          {
+            title: "आओ हिन्दी सीखें",
+            titleTe: "आओ हिन्दी सीखें",
+            sem: "Semester 2",
+            sub1: ["संवाद और शब्द भंडार", "सरल वाक्य अभ्यास"],
+            c1: "यह पाठ छोटे-छोटे संवादों और उपयोगी दैनिक वाक्यों के माध्यम से सहज हिंदी बोलचाल का अभ्यास कराता है।",
+            ex1: "आप कैसे हैं? — मैं बिल्कुल ठीक हूँ, धन्यवाद।",
+            rx1: "विद्यालय और यात्रा के समय सरल हिंदी अभिवादन एवं संवाद का अभ्यास करना।"
+          },
+          {
+            title: "साहसी बालक",
+            titleTe: "साहसी बालक",
+            sem: "Semester 2",
+            sub1: ["साहस और सतर्कता", "कहानी विश्लेषण"],
+            c1: "एक साहसी बालक की यह कथा दिखाती है कि समय पर दिखाई गई सूझबूझ और निडरता बड़ी दुर्घटना को भी रोक सकती है।",
+            ex1: "संकट के समय घबराए बिना तुरंत विवेकपूर्ण निर्णय लेना ही सच्ची बहादुरी है।",
+            rx1: "सड़क पार करते समय या रेलवे फाटक के पास सदैव सतर्क और सजग रहना।"
+          },
+          {
+            title: "कबीर की वाणी",
+            titleTe: "कबीर की वाणी",
+            sem: "Semester 2",
+            sub1: ["कबीर के दोहे", "मधुर वचन व परिश्रम"],
+            c1: "संत कबीरदास के ये कालजयी दोहे मीठे वचन बोलने, अहंकार त्यागने और अच्छे कार्य को कल पर न टालने की शिक्षा देते हैं।",
+            ex1: "ऐसी वाणी बोलिए मन का आपा खोय — तथा काल करे सो आज कर।",
+            rx1: "आज का अध्ययन कार्य कल पर न टालकर आज ही समय पर पूरा करना।"
+          },
+          {
+            title: "सफलता का मंत्र",
+            titleTe: "सफलता का मंत्र",
+            sem: "Semester 2",
+            sub1: ["समय प्रबंधन और परिश्रम", "आत्मविश्वास"],
+            c1: "यह पाठ स्पष्ट करता है कि स्पष्ट लक्ष्य, नियमित अभ्यास और अपनी गलतियों से सीखने की प्रवृत्ति ही सफलता का सच्चा मंत्र है।",
+            ex1: "निरंतर परिश्रम और अनुशासन से कठिन विषय भी सरल बन जाते हैं।",
+            rx1: "दैनिक अध्ययन और विश्राम के लिए संतुलित समय-सारणी बनाकर उसका पालन करना।"
+          },
+          {
+            title: "कोंडापल्ली की यात्रा",
+            titleTe: "कोंडापल्ली की यात्रा",
+            sem: "Semester 2",
+            sub1: ["आंध्र प्रदेश का प्रसिद्ध स्थान", "कोंडापल्ली खिलौने व किला"],
+            c1: "यह यात्रा-वृत्तांत आंध्र प्रदेश के प्रसिद्ध कोंडापल्ली किले और टेल्ला पोनिकी की हल्की लकड़ी से बने विश्वप्रसिद्ध पर्यावरण-अनुकूल खिलौनों का वर्णन करता है।",
+            ex1: "कोंडापल्ली के हस्तनिर्मित टेल्ला पोनिकी लकड़ी के रंग-बिरंगे खिलौने अत्यंत प्रसिद्ध हैं।",
+            rx1: "आंध्र प्रदेश की भौगोलिक पहचान प्राप्त पारंपरिक हस्तशिल्प कलाओं का सम्मान करना।"
+          }
         ])
       },
       {
@@ -366,46 +557,154 @@
         id: "c8-telugu",
         name: "Telugu",
         nameTe: "తెలుగు బాట - 8",
+        forceTelugu: true,
         icon: "🪶",
-        textbookTitle: "తెలుగు బాట - 8 (ప్రథమ భాష)",
+        textbookTitle: "తెలుగు బాట - 8 (సెమిస్టర్ 1 & 2 - ప్రథమ భాష)",
         textbookTitleTe: "తెలుగు బాట - 8",
-        edition: "AP SCERT Official (Partial Verification)",
+        edition: "AP SCERT Official (2024–25 Complete)",
         verified: true,
-        description: "ఆంధ్రవైభవం, ఇల్లు–ఆనందాల హరివిల్లు, శతకసౌరభం, అజంతా చిత్రాలు, సందేశం (మిగిలిన పాఠాలు ధృవీకరణలో ఉన్నాయి).",
-        descriptionTe: "ఆంధ్రవైభవం, శతకసౌరభం, అజంతా చిత్రాలు మరియు వ్యాకరణం.",
+        description: "ఆంధ్రవైభవం, మాతృభూమి, శతక సౌరభం, నా యాత్ర, సందేశం, పయనం, మేలిమలుపు, చిరమాలిన్యం, నాటి చదువు, సమ దృష్టి, భువన విజయం, ఆతిథ్యం మరియు ఉపవాచకం.",
+        descriptionTe: "తెలుగు బాట - 8 పూర్తి సెమిస్టర్ 1 & 2 పాఠాలు, పద్యాలు, ఉపవాచకం మరియు వ్యాకరణం.",
         chapters: buildChapters(8, "Telugu", "c8-tel", [
-          { title: "ఆంధ్రవైభవం (Glory of Andhra)", titleTe: "ఆంధ్రవైభవం", sem: "Semester 1", sub1: ["ఆంధ్రదేశ చరిత్ర & సంస్కృతి", "గేయ భావం"], sub2: ["వృద్ధి సంధి"], c1: "Celebrates the rich history, rivers, poets, and cultural heritage of Andhra Pradesh.", ex1: "గోదావరి, కృష్ణా నదులు మరియు తెలుగు కవుల వైభవం.", rx1: "Taking pride in AP's heritage sites and language." },
-          { title: "ఇల్లు – ఆనందాల హరివిల్లు (Home – Rainbow of Joys)", titleTe: "ఇల్లు – ఆనందాల హరివిల్లు", sem: "Semester 1", sub1: ["కుటుంబ ప్రేమ", "వ్యాస రచన"], sub2: ["భాషాంశాలు"], c1: "Portrays the warmth of family support, harmony, and shared happiness at home.", ex1: "కుటుంబ సభ్యుల పరస్పర సహకారం.", rx1: "Spending quality screen-free evening time with family." },
-          { title: "శతకసౌరభం (Fragrance of Sataka Poetry)", titleTe: "శతకసౌరభం", sem: "Semester 1", sub1: ["వివిధ శతక కవుల పద్యాలు", "తాత్పర్యం"], sub2: ["సమాసాలు"], c1: "Presents classical Telugu moral verses highlighting character, charity, and wisdom.", ex1: "శతక పద్యాలలో మకుటం విశిష్టత.", rx1: "Quoting moral verses in school speeches." },
-          { title: "అజంతా చిత్రాలు (Ajanta Paintings)", titleTe: "అజంతా చిత్రాలు", sem: "Semester 1", sub1: ["పురాతన చిత్రకళ", "బౌద్ధ జాతక కథలు"], sub2: ["కళా విశ్లేషణ"], c1: "Explores the world-famous frescoes and sculptures of the Ajanta Caves and Indian artistic heritage.", ex1: "అజంతా గుహలలో సహజ రంగులతో వేసిన చిత్రాలు.", rx1: "Appreciating heritage art and museum exhibits." },
-          { title: "సందేశం (The Message)", titleTe: "సందేశం", sem: "Semester 2", sub1: ["సామాజిక బాధ్యత", "కవితా భావం"], sub2: ["యణాదేశ సంధి"], c1: "Delivers an inspiring message of hard work, compassion, and social responsibility.", ex1: "మంచి సందేశం సమాజాన్ని మార్చగలదు.", rx1: "Writing inspiring posters for school awareness campaigns." },
-          { title: "అదనపు పాఠ్యాంశాలు (Additional Units)", titleTe: "అదనపు పాఠ్యాంశాలు", sem: "Semester 2", verified: false, intro: "Content Verification Pending: Remaining Class 8 Telugu second-semester unit order and exact titles need verification against the official cse.ap.gov.in textbook PDF." }
+          { title: "ఆంధ్రవైభవం (Glory of Andhra)", titleTe: "ఆంధ్రవైభవం", sem: "Semester 1", sub1: ["కొండేపూడి లక్ష్మీనారాయణ గేయం", "తెలుగు చరిత్ర & కవులు"], sub2: ["వృద్ధి సంధి"], c1: "ఆంధ్రదేశ చరిత్ర, గోదావరి–కృష్ణా నదుల వైభవం, కవులు మరియు కళా సంపదను కీర్తించే మధుర గేయం.", ex1: "తెలుగు భాషా వైభవం మరియు ప్రాచీన కళల గొప్పతనం.", rx1: "ఆంధ్రప్రదేశ్ చారిత్రక ప్రదేశాలను మరియు తెలుగు సాహిత్యాన్ని గౌరవించడం." },
+          { title: "మాతృభూమి (Motherland)", titleTe: "మాతృభూమి", sem: "Semester 1", sub1: ["పవని నిర్మల ప్రభావతి కథ", "మాతృభూమి పట్ల భక్తి"], sub2: ["భాషాంశాలు & విభక్తులు"], c1: "జన్మభూమి పట్ల ప్రేమ, బాధ్యత మరియు నిస్వార్థ సేవా భావాన్ని పెంపొందించే ఆదర్శ పాఠం.", ex1: "దేశం పట్ల కర్తవ్య నిర్వహణే నిజమైన దేశభక్తి.", rx1: "పాఠశాల మరియు గ్రామ అభివృద్ధి కార్యక్రమాల్లో చురుకుగా పాల్గొనడం." },
+          { title: "శతక సౌరభం (Fragrance of Sataka Verses)", titleTe: "శతక సౌరభం", sem: "Semester 1", sub1: ["వివిధ శతక కవుల పద్యాలు", "నీతి & మానవత్వం"], sub2: ["సమాసాలు పరిచయం"], c1: "ప్రసిద్ధ తెలుగు శతక కవుల పద్యాల ద్వారా సత్ప్రవర్తన, సత్యం, పరోపకారం మరియు వినయం నేర్పుతుంది.", ex1: "శతక పద్యాలలో మకుటం విశిష్టత మరియు ప్రతిపదార్థం.", rx1: "ఉపన్యాసాలలో మరియు వ్యాసాలలో తెలుగు శతక పద్యాలను ఉదాహరించడం." },
+          { title: "నా యాత్ర (My Journey)", titleTe: "నా యాత్ర", sem: "Semester 1", sub1: ["బులుసు వేంకట రమణయ్య యాత్రాచరిత్ర", "ప్రకృతి & సంస్కృతి దర్శనం"], sub2: ["యాత్రా వర్ణన శైలి"], c1: "యాత్రా చరిత్ర ప్రక్రియలో ప్రయాణ అనుభవాలు, చారిత్రక ప్రాంతాలు మరియు సాంస్కృతిక వైవిధ్యాన్ని ఆసక్తికరంగా వివరిస్తుంది.", ex1: "ప్రయాణాలలో గమనించిన విశేషాలను వరుసగా రాయడం.", rx1: "విహార యాత్రకు వెళ్ళినప్పుడు ప్రయాణ డైరీ రాయడం." },
+          { title: "సందేశం (The Message)", titleTe: "సందేశం", sem: "Semester 1", sub1: ["గుఱ్ఱం జాషువ కవిత్వం", "శ్రమ గౌరవం & సమానత్వం"], sub2: ["యణాదేశ సంధి"], c1: "మహాకవి గుఱ్ఱం జాషువ రచించిన ఈ కవిత మానవ సమానత్వం, కష్టపడి పనిచేసే రైతుల-శ్రామికుల గొప్పతనాన్ని చాటుతుంది.", ex1: "జాషువ కవిత్వంలో సామాజిక చైతన్యం మరియు కరుణ రసం.", rx1: "సమాజంలో ప్రతి వృత్తిని మరియు శ్రమజీవులను గౌరవించడం." },
+          { title: "పయనం & చైతన్యమూర్తులు (Journey & Inspiring Icons)", titleTe: "పయనం & చైతన్యమూర్తులు", sem: "Semester 1", sub1: ["సింగమనేని నారాయణ కథ", "ఉపవాచకం: వీరబ్రహ్మం, ఫాతిమా షేక్ తదితరులు"], sub2: ["తెలుగు జాతీయాలు"], c1: "జీవన పోరాటంలో ఆశ, ధైర్యం మరియు చైతన్యమూర్తుల (పోతులూరి వీరబ్రహ్మం, ఫాతిమా షేక్, నేదునూరి గంగాధరం) సేవలను వివరిస్తుంది.", ex1: "విద్య మరియు సామాజిక సంస్కరణలకు చైతన్యమూర్తులు చేసిన కృషి.", rx1: "సమాజానికి సేవ చేసిన మహనీయుల జీవిత చరిత్రలు చదవడం." },
+          { title: "మేలిమలుపు (A Good Turning Point)", titleTe: "మేలిమలుపు", sem: "Semester 2", sub1: ["సద్గుణ మార్పు", "క్రమశిక్షణ & విద్య"], sub2: ["వాక్య భేదాలు"], c1: "విద్య మరియు మంచి మార్గదర్శనం ఒక విద్యార్థి జీవితంలో ఎలాంటి మేలిమలుపు తీసుకొస్తాయో తెలిపే ప్రేరణాత్మక పాఠం.", ex1: "సకాలంలో సరైన నిర్ణయం జీవితాన్ని మారుస్తుంది.", rx1: "చెడు అలవాట్లను వీడి మంచి పుస్తకాలు చదవడం ప్రారంభించడం." },
+          { title: "చిరమాలిన్యం (Enduring Stigma — Awareness)", titleTe: "చిరమాలిన్యం", sem: "Semester 2", sub1: ["సామాజిక దురాచారాల నిర్మూలన", "సమానత్వ విలువలు"], sub2: ["విరామ చిహ్నాలు & వ్యాసం"], c1: "సమాజంలో అజ్ఞానాన్ని, అసమానతలను దూరం చేసి హేతుబద్ధమైన, ఆదర్శవంతమైన సమాజాన్ని నిర్మించాలని బోధిస్తుంది.", ex1: "మూఢనమ్మకాలను వదిలి శాస్త్రీయ ఆలోచన అలవరచుకోవడం.", rx1: "సమానత్వం మరియు స్నేహభావంతో అందరితో కలిసి ఉండడం." },
+          { title: "నాటి చదువు (Education of Bygone Days)", titleTe: "నాటి చదువు", sem: "Semester 2", sub1: ["గురుకుల & పూర్వ విద్య", "గురుశిష్య సంబంధం"], sub2: ["పర్యాయపదాలు & నానార్థాలు"], c1: "పూర్వకాలపు చదువు పద్ధతులు, ఆచార్యుల పట్ల భక్తి, ధారణ శక్తి మరియు నైతిక విలువల గురించి తెలుపుతుంది.", ex1: "పూర్వం తాళపత్ర గ్రంథాలు మరియు వాచక పద్ధతిలో విద్య సాగేది.", rx1: "పాత తరాల విద్యా అనుభవాలను పెద్దల నుండి తెలుసుకోవడం." },
+          { title: "సమ దృష్టి (Equal Vision)", titleTe: "సమ దృష్టి", sem: "Semester 2", sub1: ["నిష్పక్షపాత వైఖరి", "మానవతా దృక్పథం"], sub2: ["కర్మధారయ – ద్విగు సమాసాలు"], c1: "భేదభావాలు లేకుండా అందరినీ ఒకేలా చూసే సమదృష్టి, సంయమనం మరియు విశాల హృదయాన్ని వివరిస్తుంది.", ex1: "కష్టసుఖాలను సమంగా స్వీకరించడం నిజమైన విజ్ఞత.", rx1: "జట్టులో ప్రతి విద్యార్థికీ సమాన అవకాశం కల్పించడం." },
+          { title: "భువన విజయం (Bhuvana Vijayam)", titleTe: "భువన విజయం", sem: "Semester 2", sub1: ["శ్రీకృష్ణదేవరాయల అష్టదిగ్గజ సభ", "తెలుగు సాహిత్య స్వర్ణయుగం"], sub2: ["కవితా విశ్లేషణ & అలంకారాలు"], c1: "విజయనగర చక్రవర్తి శ్రీకృష్ణదేవరాయల భువనవిజయ సభ, అల్లసాని పెద్దన, తెనాలి రామకృష్ణ వంటి అష్టదిగ్గజ కవుల సాహిత్య వైభవాన్ని వర్ణిస్తుంది.", ex1: "'దేశభాషలందు తెలుగు లెస్స' అని శ్రీకృష్ణదేవరాయలు చాటారు.", rx1: "పాఠశాల తెలుగు దినోత్సవంలో అష్టదిగ్గజ సభ నాటిక ప్రదర్శించడం." },
+          { title: "ఆతిథ్యం & కళా వారసత్వం (Hospitality & Cultural Heritage)", titleTe: "ఆతిథ్యం & కళా వారసత్వం", sem: "Semester 2", sub1: ["భారతీయ అతిథి మర్యాద", "ఉపవాచకం: భరతనాట్యం, భాంగ్రా, కథాకళి"], sub2: ["లేఖా రచన & సామెతలు"], c1: "అతిథి దేవో భవ అనే భారతీయ సంప్రదాయంతో పాటు భరతనాట్యం, కథాకళి, భాంగ్రా వంటి భారతీయ శాస్త్రీయ–జానపద నృత్య కళలను పరిచయం చేస్తుంది.", ex1: "అతిథులను చిరునవ్వుతో ఆదరించడం ఉత్తమ సంస్కారం.", rx1: "భారతదేశ విభిన్న రాష్ట్రాల నృత్య కళలను గౌరవించడం." }
         ])
       },
       {
         id: "c8-hindi",
         name: "Hindi",
-        nameTe: "హిందీ - 8వ తరగతి",
+        nameHi: "हिन्दी (द्वितीय भाषा) - कक्षा 8",
+        nameTe: "हिन्दी (द्वितीय भाषा) - कक्षा 8",
+        forceHindi: true,
         icon: "📝",
-        textbookTitle: "Hindi - Class 8 (AP SCERT Semester 1 & 2)",
-        textbookTitleTe: "హిందీ - 8వ తరగతి",
-        edition: "AP SCERT Official Textbook",
+        textbookTitle: "हिन्दी - कक्षा 8 (एपी एससीईआरटी सेमेस्टर १ एवं २)",
+        textbookTitleHi: "हिन्दी - कक्षा 8 (एपी एससीईआरटी सेमेस्टर १ एवं २)",
+        textbookTitleTe: "हिन्दी - कक्षा 8 (एपी एससीईआरटी सेमेस्टर १ एवं २)",
+        edition: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक",
+        editionHi: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक",
         verified: true,
-        description: "सुबह, तेनालीराम की चतुराई, श्रीहरिकोटा, गीत, कूड़ेदान, धरती की शान, सरदार पटेल, मधुरवाणी एवं व्याकरण.",
-        descriptionTe: "హిందీ పాఠాలు, వ్యాసాలు మరియు వ్యాకరణం.",
+        description: "सुबह, तेनालीराम की चतुराई, श्रीहरिकोटा, गीत, कूड़ेदान, धरती की शान, सरदार पटेल, मधुरवाणी एवं व्याकरण।",
+        descriptionHi: "सुबह, तेनालीराम की चतुराई, श्रीहरिकोटा, गीत, कूड़ेदान, धरती की शान, सरदार पटेल, मधुरवाणी एवं व्याकरण।",
+        descriptionTe: "सुबह, तेनालीराम की चतुराई, श्रीहरिकोटा, गीत, कूड़ेदान, धरती की शान, सरदार पटेल, मधुरवाणी एवं व्याकरण।",
         chapters: buildChapters(8, "Hindi", "c8-hin", [
-          { title: "सुबह (Subah)", titleTe: "ఉదయం", sem: "Semester 1", sub1: ["प्रातःकाल की सुंदरता", "प्रेरक कविता"], c1: "Celebrates fresh morning energy, hard work, and optimism.", ex1: "सवेरा आलस्य छोड़कर आगे बढ़ने की प्रेरणा देता है।", rx1: "Waking up early for fresh-air exercise and study." },
-          { title: "तेनालीराम की चतुराई (Tenali Ram's Cleverness)", titleTe: "తెనాలిరామకృష్ణుని చతురత", sem: "Semester 1", sub1: ["विजयनगर दरबार की कथा", "बुद्धिमत्ता"], c1: "Narrates Tenali Ramakrishna's famous wit in Sri Krishnadevaraya's court.", ex1: "हास्य और विवेक से कठिन समस्या सुलझाना।", rx1: "Thinking calmly under tricky situations." },
-          { title: "श्रीहरिकोटा (Sriharikota)", titleTe: "శ్రీహరికోట (ISRO)", sem: "Semester 1", sub1: ["आंध्र प्रदेश का अंतरिक्ष केंद्र", "सतीश धवन स्पेस सेंटर (SHAR)"], c1: "Highlights ISRO's Satish Dhawan Space Centre at Sriharikota in Tirupati district, AP, where PSLV, GSLV, and Chandrayaan launch.", ex1: "श्रीहरिकोटा आंध्र प्रदेश के पूर्वी तट पर स्थित है।", rx1: "Watching ISRO rocket launches and studying space science." },
-          { title: "गीत (Geet)", titleTe: "గీతం", sem: "Semester 1", sub1: ["प्रकृति और श्रम गीत", "काव्य सौंदर्य"], c1: "Poetic song celebrating unity, joy, and constructive effort.", ex1: "लय और तुकबंदी की पहचान।", rx1: "Participating in school choir and poetry recitations." },
-          { title: "कूड़ेदान (Kuredan - Dustbin)", titleTe: "చెత్తబుట్ట (స్వచ్ఛత)", sem: "Semester 1", sub1: ["स्वच्छता अभियान", "कचरा पृथक्करण (गीला/सूखा)"], c1: "Personifies a dustbin reminding citizens to separate wet and dry waste for a clean environment.", ex1: "हरा कूड़ेदान (गीला कचरा) और नीला कूड़ेदान (सूखा कचरा)।", rx1: "Segregating biodegradable and recyclable waste at school." },
-          { title: "मित्र को पत्र (Mitra ko Patr)", titleTe: "మిత్రునికి లేఖ", sem: "Semester 1", sub1: ["पत्र लेखन कला", "औपचारिक व अनौपचारिक शैली"], c1: "Teaches writing warm, well-structured letters to friends in Hindi.", ex1: "प्रिय मित्र, सस्नेह नमस्ते...।", rx1: "Writing letters sharing school science fair experiences." },
-          { title: "धरती की शान (Dharti ki Shaan)", titleTe: "భూమికి గర్వకారణం", sem: "Semester 2", sub1: ["पंडित भरत व्यास का गीत", "मानव क्षमता"], c1: "Inspires students to realize the limitless strength of human determination and intellect.", ex1: "'मनुष्य जो चाहे कर सकता है — पहाड़ चीर सकता है।' ", rx1: "Overcoming exam fear with steady preparation." },
-          { title: "परिश्रम का फल (Parishram ka Phal)", titleTe: "కృషి ఫలితం", sem: "Semester 2", sub1: ["मेहनत का महत्व", "नैतिक कथा"], c1: "Shows that honest hard work always beats shortcuts.", ex1: "परिश्रम सफलता की कुंजी है।", rx1: "Practicing math problems daily." },
-          { title: "सरदार वल्लभ भाई पटेल (Sardar Vallabhbhai Patel)", titleTe: "సర్దార్ వల్లభాయ్ పటేల్", sem: "Semester 2", sub1: ["भारत के लौह पुरुष", "रियासतों का एकीकरण"], c1: "Biography of India's Iron Man who united 560+ princely states into one nation.", ex1: "31 अक्टूबर को राष्ट्रीय एकता दिवस मनाया जाता है।", rx1: "Promoting national unity in school assemblies." },
-          { title: "मधुरवाणी (Madhurvani)", titleTe: "మధుర వాణి", sem: "Semester 2", sub1: ["मीठी वाणी का प्रभाव", "सभ्य संवाद"], c1: "Explains how respectful, gentle words build friendships and resolve conflicts.", ex1: "कठोर वचन दुख देते हैं, मधुर वचन सुख।", rx1: "Using respectful words during class discussions." },
-          { title: "भाई का प्रेम (Bhai ka Prem)", titleTe: "సోదర ప్రేమ", sem: "Semester 2", sub1: ["पारिवारिक स्नेह", "कहानी"], c1: "Depicts selfless brotherly affection and mutual sacrifice in a farming family.", ex1: "चुपचाप एक-दूसरे की मदद करना सच्चा प्रेम है।", rx1: "Sharing responsibilities with siblings." },
-          { title: "जो देखकर भी नहीं देखते (Jo Dekhkar Bhi Nahi Dekhte)", titleTe: "చూసీ చూడని వారు", sem: "Semester 2", sub1: ["प्रकृति अवलोकन", "संवेदनशीलता"], c1: "Encourages mindful appreciation of nature and gratitude for our senses.", ex1: "प्रकृति की छोटी-छोटी सुंदरताओं को महसूस करना।", rx1: "Observing sunrise, leaves, and birds mindfully." }
+          {
+            title: "सुबह",
+            titleTe: "सुबह",
+            sem: "Semester 1",
+            sub1: ["प्रातःकाल की सुंदरता", "प्रेरक कविता"],
+            c1: "यह प्रेरक कविता प्रातःकाल की ताज़गी, परिश्रम के महत्व और आशावादी जीवन-दृष्टि का संदेश देती है।",
+            ex1: "सवेरा आलस्य छोड़कर उत्साह के साथ आगे बढ़ने की प्रेरणा देता है।",
+            rx1: "प्रातः जल्दी उठकर ताज़ी हवा में व्यायाम और शांत मन से अध्ययन करना।"
+          },
+          {
+            title: "तेनालीराम की चतुराई",
+            titleTe: "तेनालीराम की चतुराई",
+            sem: "Semester 1",
+            sub1: ["विजयनगर दरबार की कथा", "बुद्धिमत्ता"],
+            c1: "इस कथा में राजा श्रीकृष्णदेवराय के दरबार के विद्वान तेनालीरामकृष्ण की प्रत्युत्पन्नमति और बुद्धि-कौशल का रोचक वर्णन है।",
+            ex1: "हास्य, तर्क और विवेक के बल पर कठिन समस्या को सरलता से सुलझाना।",
+            rx1: "जटिल परिस्थितियों में घबराए बिना शांत चित्त से सही उपाय सोचना।"
+          },
+          {
+            title: "श्रीहरिकोटा",
+            titleTe: "श्रीहरिकोटा",
+            sem: "Semester 1",
+            sub1: ["आंध्र प्रदेश का अंतरिक्ष केंद्र", "सतीश धवन अंतरिक्ष केंद्र"],
+            c1: "यह ज्ञानवर्धक पाठ आंध्र प्रदेश के तिरुपति जिले में स्थित इसरो के सतीश धवन अंतरिक्ष केंद्र, श्रीहरिकोटा और चंद्रयान जैसे प्रक्षेपणों का परिचय कराता है।",
+            ex1: "श्रीहरिकोटा आंध्र प्रदेश के पूर्वी तट पर स्थित भारत का प्रमुख उपग्रह प्रक्षेपण केंद्र है।",
+            rx1: "इसरो के अंतरिक्ष प्रक्षेपण अभियानों को देखना और अंतरिक्ष विज्ञान में रुचि जगाना।"
+          },
+          {
+            title: "गीत",
+            titleTe: "गीत",
+            sem: "Semester 1",
+            sub1: ["प्रकृति और श्रम गीत", "काव्य सौंदर्य"],
+            c1: "यह सरस गीत एकता, उत्साह, प्रकृति-सौंदर्य और रचनात्मक परिश्रम की भावना को लयबद्ध शब्दों में प्रकट करता है।",
+            ex1: "कविता में लय, तुकबंदी और भाव-सौंदर्य की पहचान करना।",
+            rx1: "विद्यालय के प्रार्थना गीत, काव्य-पाठ और समूह गान कार्यक्रमों में सहभागिता करना।"
+          },
+          {
+            title: "कूड़ेदान",
+            titleTe: "कूड़ेदान",
+            sem: "Semester 1",
+            sub1: ["स्वच्छता अभियान", "कचरा पृथक्करण (गीला एवं सूखा)"],
+            c1: "इस रचनात्मक पाठ में कूड़ेदान स्वयं बोलकर नागरिकों से स्वच्छता रखने तथा गीले व सूखे कचरे को अलग-अलग डालने का आग्रह करता है।",
+            ex1: "हरा कूड़ेदान गीले जैविक कचरे के लिए और नीला कूड़ेदान सूखे कचरे के लिए उपयोग होता है।",
+            rx1: "विद्यालय और घर में जैविक तथा पुनर्चक्रण योग्य कचरे को अलग-अलग एकत्र करना।"
+          },
+          {
+            title: "मित्र को पत्र",
+            titleTe: "मित्र को पत्र",
+            sem: "Semester 1",
+            sub1: ["पत्र लेखन कला", "औपचारिक व अनौपचारिक शैली"],
+            c1: "यह पाठ हिंदी में अपने मित्रों को आत्मीय, सुगठित और प्रभावशाली शैली में पत्र लिखने की कला सिखाता है।",
+            ex1: "प्रिय मित्र, सस्नेह नमस्ते — मित्र को आत्मीय पत्र लिखने का उचित आरंभ।",
+            rx1: "अपने विद्यालय की विज्ञान प्रदर्शनी या यात्रा के अनुभव मित्र को हिंदी पत्र में लिखना।"
+          },
+          {
+            title: "धरती की शान",
+            titleTe: "धरती की शान",
+            sem: "Semester 2",
+            sub1: ["पंडित भरत व्यास का गीत", "मानव क्षमता"],
+            c1: "पंडित भरत व्यास द्वारा रचित यह ओजस्वी गीत विद्यार्थियों को स्मरण कराता है कि मानव के संकल्प और बुद्धि में अपार शक्ति निहित है।",
+            ex1: "मनुष्य जो चाहे कर सकता है — अपने संकल्प से पर्वतों को भी राह बना सकता है।",
+            rx1: "नियमित अभ्यास और आत्मविश्वास के साथ परीक्षाओं की तैयारी करना।"
+          },
+          {
+            title: "परिश्रम का फल",
+            titleTe: "परिश्रम का फल",
+            sem: "Semester 2",
+            sub1: ["मेहनत का महत्व", "नैतिक कथा"],
+            c1: "यह नैतिक कथा स्पष्ट करती है कि आलस्य या छोटे रास्तों के बजाय ईमानदार मेहनत ही सदैव सच्चा और टिकाऊ परिणाम देती है।",
+            ex1: "निरंतर परिश्रम और लगन ही सफलता की सबसे भरोसेमंद कुंजी है।",
+            rx1: "प्रतिदिन गणित, विज्ञान और भाषा के प्रश्नों का नियमित लिखित अभ्यास करना।"
+          },
+          {
+            title: "सरदार वल्लभ भाई पटेल",
+            titleTe: "सरदार वल्लभ भाई पटेल",
+            sem: "Semester 2",
+            sub1: ["भारत के लौह पुरुष", "रियासतों का एकीकरण"],
+            c1: "भारत के लौह पुरुष सरदार वल्लभ भाई पटेल की यह जीवनी बताती है कि उन्होंने किस प्रकार ५६० से अधिक रियासतों का एकीकरण कर अखंड भारत का निर्माण किया।",
+            ex1: "प्रतिवर्ष ३१ अक्टूबर को उनकी स्मृति में राष्ट्रीय एकता दिवस मनाया जाता है।",
+            rx1: "विद्यालय की सभाओं और सामाजिक जीवन में राष्ट्रीय एकता तथा सद्भाव को बढ़ावा देना।"
+          },
+          {
+            title: "मधुरवाणी",
+            titleTe: "मधुरवाणी",
+            sem: "Semester 2",
+            sub1: ["मीठी वाणी का प्रभाव", "सभ्य संवाद"],
+            c1: "यह पाठ बताता है कि आदरपूर्ण, संयत और मीठे शब्द मित्रता को प्रगाढ़ करते हैं तथा आपसी मतभेदों को शांत कर देते हैं।",
+            ex1: "कठोर वचन मन को दुख पहुँचाते हैं, जबकि मधुर वचन संबंधों में सुख भरते हैं।",
+            rx1: "कक्षा की चर्चाओं और परिवार में बातचीत के दौरान सदैव सम्मानजनक भाषा का प्रयोग करना।"
+          },
+          {
+            title: "भाई का प्रेम",
+            titleTe: "भाई का प्रेम",
+            sem: "Semester 2",
+            sub1: ["पारिवारिक स्नेह", "कहानी"],
+            c1: "इस संवेदनशील कहानी में एक कृषक परिवार के भाइयों के बीच निस्वार्थ स्नेह, सहयोग और एक-दूसरे के प्रति त्याग की भावना का सुंदर चित्रण है।",
+            ex1: "बिना दिखावे के चुपचाप अपने भाई की सहायता करना सच्चे प्रेम का प्रतीक है।",
+            rx1: "परिवार में भाई-बहनों के साथ अपने कर्तव्यों और खुशियों को मिल-बाँटकर निभाना।"
+          },
+          {
+            title: "जो देखकर भी नहीं देखते",
+            titleTe: "जो देखकर भी नहीं देखते",
+            sem: "Semester 2",
+            sub1: ["प्रकृति अवलोकन", "संवेदनशीलता"],
+            c1: "यह विचारोत्तेजक पाठ प्रकृति की सुंदरता को ध्यानपूर्वक निहारने और अपनी इंद्रियों के प्रति कृतज्ञ भाव रखने की प्रेरणा देता है।",
+            ex1: "प्रकृति के छोटे-से छोटे सौंदर्य—पत्तों की सरसराहट और उगते सूर्य—को मन से महसूस करना।",
+            rx1: "प्रातःकालीन सूर्योदय, हरे-भरे वृक्षों और पक्षियों के कलरव का शांत भाव से अवलोकन करना।"
+          }
         ])
       },
       {
@@ -458,46 +757,33 @@
         ])
       },
       {
-        id: "c8-physci",
-        name: "Physical Science",
-        nameTe: "భౌతిక శాస్త్రం - 8వ తరగతి",
-        icon: "⚡",
-        textbookTitle: "Physical Science - Class 8 (AP SCERT)",
-        textbookTitleTe: "భౌతిక శాస్త్రం - 8వ తరగతి",
+        id: "c8-science",
+        name: "General Science",
+        nameTe: "సామాన్య శాస్త్రం (భౌతిక & జీవ శాస్త్రాలు - 8)",
+        icon: "🔬",
+        textbookTitle: "General Science - Class 8 (AP SCERT Physical & Biological Science Sem 1 & 2)",
+        textbookTitleTe: "సామాన్య శాస్త్రం - 8వ తరగతి (సెమిస్టర్ 1 & 2)",
         edition: "AP SCERT Official Textbook",
         verified: true,
-        description: "Force & Pressure, Friction, Coal & Petroleum, Synthetic Fibres, Sound, Metals & Non-Metals, Light, Chemical Effects of Electric Current.",
-        descriptionTe: "బలం-పీడనం, ఘర్షణ, ధ్వని, కాంతి, విద్యుత్ రసాయన ఫలితాలు, లోహాలు-అలోహాలు.",
-        chapters: buildChapters(8, "Physical Science", "c8-phy", [
-          { title: "Force and Pressure", titleTe: "బలం మరియు పీడనం", sem: "Semester 1", sub1: ["Contact & Non-Contact Forces (Magnetic, Electrostatic, Gravitational)", "Pressure = Force / Area & Atmospheric Pressure"], c1: "A push or pull is a force. Pressure = Force / Area (Pascal). Smaller area produces larger pressure for the same force.", ex1: "Sharp knives cut easily because the thin edge has tiny area, creating high pressure.", rx1: "Wide school bag straps reduce pressure on shoulders." },
-          { title: "Friction", titleTe: "ఘర్షణ", sem: "Semester 1", sub1: ["Static, Sliding & Rolling Friction", "Fluid Friction (Drag)", "Increasing & Reducing Friction"], c1: "Friction opposes relative motion between surfaces in contact. Rolling friction is much smaller than sliding friction.", ex1: "Ball bearings reduce friction in bicycle hubs; tyre treads increase grip.", rx1: "Why wet marble floors are slippery (low friction)." },
-          { title: "Coal and Petroleum", titleTe: "బొగ్గు మరియు పెట్రోలియం", sem: "Semester 1", sub1: ["Exhaustible Fossil Fuels", "Coal Products (Coke, Coal Tar, Coal Gas)", "Petroleum Refining"], c1: "Coal and petroleum formed over millions of years from buried organisms. Fractional distillation separates petrol, diesel, kerosene, and LPG.", ex1: "CNG (Compressed Natural Gas) is a cleaner fuel.", rx1: "Switching off vehicle engines at traffic signals to save fuel." },
+        description: "Complete Class 8 Physical & Biological Science: Force, Friction, Coal & Petroleum, Combustion & Flame, Sound, Metals & Non-Metals, Light, Chemical Effects, Natural Phenomena, Crop Production, Microorganisms, Conservation, Cell, Reproduction & Adolescence.",
+        descriptionTe: "బలం-పీడనం, ఘర్షణ, దహనం-జ్వాల, ధ్వని, కాంతి, విద్యుత్ రసాయన ఫలితాలు, పంట ఉత్పత్తి, సూక్ష్మజీవులు, కణం నిర్మాణం మరియు కౌమార దశ.",
+        chapters: buildChapters(8, "General Science", "c8-sci", [
+          { title: "Force and Pressure (Physical Science)", titleTe: "బలం మరియు పీడనం", sem: "Semester 1", sub1: ["Contact & Non-Contact Forces (Magnetic, Electrostatic, Gravitational)", "Pressure = Force / Area & Atmospheric Pressure"], c1: "A push or pull is a force. Pressure = Force / Area (Pascal). Smaller area produces larger pressure for the same force.", ex1: "Sharp knives cut easily because the thin edge has tiny area, creating high pressure.", rx1: "Wide school bag straps reduce pressure on shoulders." },
+          { title: "Friction (Physical Science)", titleTe: "ఘర్షణ", sem: "Semester 1", sub1: ["Static, Sliding & Rolling Friction", "Fluid Friction (Drag)", "Increasing & Reducing Friction"], c1: "Friction opposes relative motion between surfaces in contact. Rolling friction is much smaller than sliding friction.", ex1: "Ball bearings reduce friction in bicycle hubs; tyre treads increase grip.", rx1: "Why wet marble floors feel slippery due to lower friction." },
+          { title: "Coal and Petroleum (Physical Science)", titleTe: "బొగ్గు మరియు పెట్రోలియం", sem: "Semester 1", sub1: ["Exhaustible Fossil Fuels", "Coal Products (Coke, Coal Tar, Coal Gas)", "Petroleum Refining"], c1: "Coal and petroleum formed over millions of years from buried organisms. Fractional distillation separates petrol, diesel, kerosene, and LPG.", ex1: "CNG (Compressed Natural Gas) burns cleaner than coal or diesel.", rx1: "Switching off vehicle engines at traffic signals saves fuel." },
           { title: "Synthetic Fibres and Plastics", titleTe: "కృత్రిమ దారాలు మరియు ప్లాస్టిక్‌లు", sem: "Semester 1", sub1: ["Rayon, Nylon, Polyester, Acrylic", "Thermoplastics vs Thermosetting Plastics (Bakelite, Melamine)", "4R Principle"], c1: "Polymers are long chains of repeating monomers. Thermoplastics soften on heating (PVC); thermosets stay rigid (Bakelite handles).", ex1: "Use Reduce, Reuse, Recycle, Recover (4R) to cut plastic waste.", rx1: "Pan handles made of Bakelite don't melt on stove heat." },
-          { title: "Sound", titleTe: "ధ్వని", sem: "Semester 2", sub1: ["Vibrations Produce Sound", "Amplitude (Loudness) & Frequency (Pitch, Hz)", "Audible Range (20 Hz – 20,000 Hz) & Noise Pollution"], c1: "Sound needs a medium (solid, liquid, gas) and cannot travel in vacuum. Higher frequency = higher pitch; higher amplitude = louder sound.", ex1: "A whistle has high frequency (shrill); a drum has low frequency.", rx1: "Planting trees along roads absorbs traffic noise." },
-          { title: "Materials: Metals and Non-Metals", titleTe: "పదార్థాలు: లోహాలు మరియు అలోహాలు", sem: "Semester 2", sub1: ["Malleability, Ductility, Sonority & Conductivity", "Reactions with Oxygen, Water & Acids", "Displacement Reactions"], c1: "Metals are lustrous, malleable, ductile, and form basic oxides; non-metals are dull, brittle, and form acidic oxides.", ex1: "Zinc displaces copper from copper sulphate solution: Zn + CuSO₄ → ZnSO₄ + Cu.", rx1: "Copper electrical wiring and aluminium food foil." },
-          { title: "Light", titleTe: "కాంతి", sem: "Semester 2", sub1: ["Laws of Reflection (∠i = ∠r)", "Multiple Reflections (Kaleidoscope, Periscope)", "Human Eye Structure & Braille"], c1: "Angle of incidence equals angle of reflection; incident ray, reflected ray, and normal lie in the same plane. Retina senses light via rods and cones.", ex1: "Two mirrors at 60° form (360/60) - 1 = 5 images.", rx1: "Submarine periscopes and regular eye checkups." },
-          { title: "Chemical Effects of Electric Current", titleTe: "విద్యుత్ ప్రవాహం యొక్క రసాయన ఫలితాలు", sem: "Semester 2", sub1: ["Conducting Liquids (Electrolytes)", "Electrolysis & Electroplating"], c1: "Passing current through conducting solutions causes chemical changes: gas bubbles, colour shifts, or metal coating (electroplating).", ex1: "Chromium electroplating makes bicycle handlebars shiny and rust-proof.", rx1: "Gold-plated jewellery and galvanised iron sheets." },
-          { title: "Combustion and Flame", titleTe: "దహనం మరియు జ్వాల", sem: "Semester 2", verified: false, intro: "Content Verification Pending: Inclusion/chapter placement in the current AP SCERT Class 8 Physical Science semester edition needs verification against cse.ap.gov.in PDF." }
-        ])
-      },
-      {
-        id: "c8-biosci",
-        name: "Biological Science",
-        nameTe: "జీవ శాస్త్రం - 8వ తరగతి",
-        icon: "🧬",
-        textbookTitle: "Biological Science - Class 8 (AP SCERT)",
-        textbookTitleTe: "జీవ శాస్త్రం - 8వ తరగతి",
-        edition: "AP SCERT Official Textbook",
-        verified: true,
-        description: "Crop Production, Microorganisms, Conservation of Plants & Animals, Cell Structure & Functions, Reproduction in Animals, Reaching the Age of Adolescence.",
-        descriptionTe: "పంట ఉత్పత్తి, సూక్ష్మజీవులు, కణం నిర్మాణం, జీవుల సంరక్షణ మరియు ప్రత్యుత్పత్తి.",
-        chapters: buildChapters(8, "Biological Science", "c8-bio", [
-          { title: "Crop Production and Management", titleTe: "పంటల ఉత్పత్తి మరియు నిర్వహణ", sem: "Semester 1", sub1: ["Kharif & Rabi Crops", "7 Agricultural Practices (Preparation, Sowing, Manuring, Irrigation, Weeding, Harvesting, Storage)"], c1: "Explains soil tilling, seed drills, organic manure vs fertilizers, drip/sprinkler irrigation, weeding, and grain silos.", ex1: "Kharif (monsoon): Paddy, Maize; Rabi (winter): Wheat, Gram.", rx1: "Sprinkler and drip irrigation saving water on AP farms." },
-          { title: "Microorganisms: Friend and Foe", titleTe: "సూక్ష్మజీవులు: మిత్రులు మరియు శత్రువులు", sem: "Semester 1", sub1: ["Bacteria, Fungi, Protozoa, Algae & Viruses", "Fermentation, Vaccines & Antibiotics", "Food Preservation & Nitrogen Cycle"], c1: "Lactobacillus turns milk to curd; yeast ferments dough; Edward Jenner discovered smallpox vaccine. Pathogens cause diseases.", ex1: "Pasteurisation heats milk to 70°C for 15–30 s then chills it.", rx1: "Adding salt/sugar/oil to preserve Andhra mango pickles." },
-          { title: "Conservation of Plants and Animals", titleTe: "మొక్కలు మరియు జంతువుల సంరక్షణ", sem: "Semester 1", sub1: ["Deforestation Consequences", "Biosphere Reserves, National Parks & Wildlife Sanctuaries", "Endemic & Endangered Species (Red Data Book)"], c1: "Explains biodiversity protection through sanctuaries (e.g., Papikonda, Coringa, Kolleru in AP) and reforestation.", ex1: "Endemic species exist exclusively in a specific region.", rx1: "Recycling paper saves trees, water, and energy." },
-          { title: "Cell – Structure and Functions", titleTe: "కణం – నిర్మాణం మరియు విధులు", sem: "Semester 2", sub1: ["Discovery by Robert Hooke (1665)", "Plasma Membrane, Cytoplasm, Nucleus, Cell Wall & Plastids", "Prokaryotic vs Eukaryotic Cells"], c1: "The cell is the structural and functional unit of life. Plant cells have an outer cell wall and chloroplasts; animal cells do not.", ex1: "Nucleus acts as the control centre carrying chromosomes/genes.", rx1: "Observing onion peel cells stained with safranin under a school microscope." },
-          { title: "Reproduction in Animals", titleTe: "జంతువులలో ప్రత్యుత్పత్తి", sem: "Semester 2", sub1: ["Sexual vs Asexual (Budding in Hydra, Binary Fission in Amoeba)", "Internal & External Fertilisation", "Viviparous & Oviparous + Metamorphosis"], c1: "Sexual reproduction fuses male sperm and female ovum to form a zygote. Frogs undergo metamorphosis (egg → tadpole → adult).", ex1: "IVF (In Vitro Fertilisation) helps when natural fertilisation is blocked.", rx1: "Observing tadpoles transforming into frogs in seasonal ponds." },
-          { title: "Reaching the Age of Adolescence", titleTe: "కౌమార దశకు చేరుకోవడం", sem: "Semester 2", sub1: ["Puberty & Endocrine Hormones (Pituitary, Thyroid, Adrenal, Insulin)", "Chromosomes (XX, XY)", "Balanced Nutrition & Saying No to Drugs"], c1: "Adolescence (ages 11–19) brings rapid physical and hormonal changes regulated by endocrine glands.", ex1: "Thyroxine needs iodine; insulin regulates blood sugar.", rx1: "Eating iron-rich leafy greens and staying physically active." }
+          { title: "Combustion and Flame (Physical Science)", titleTe: "దహనం మరియు జ్వాల", sem: "Semester 1", sub1: ["Ignition Temperature & Fire Triangle (Fuel, Oxygen, Heat)", "Flame Zones (Dark Inner, Luminous Yellow, Hot Blue Outer)"], c1: "Combustion is a rapid oxidation reaction with oxygen releasing heat and light. Complete combustion occurs in the hottest outer blue zone.", ex1: "CO₂ extinguishers cut off oxygen without damaging electrical appliances.", rx1: "Goldsmiths use a blowpipe on the outermost non-luminous flame zone." },
+          { title: "Sound (Physical Science)", titleTe: "ధ్వని", sem: "Semester 2", sub1: ["Vibrations Produce Sound", "Amplitude (Loudness) & Frequency (Pitch, Hz)", "Audible Range (20 Hz – 20,000 Hz) & Noise Pollution"], c1: "Sound needs a medium (solid, liquid, gas) and cannot travel in vacuum. Higher frequency = higher pitch; higher amplitude = louder sound.", ex1: "A whistle has high frequency (shrill); a drum has low frequency.", rx1: "Planting trees along roads absorbs traffic noise." },
+          { title: "Materials: Metals and Non-Metals (Physical Science)", titleTe: "పదార్థాలు: లోహాలు మరియు అలోహాలు", sem: "Semester 2", sub1: ["Malleability, Ductility, Sonority & Conductivity", "Reactions with Oxygen, Water & Acids", "Displacement Reactions"], c1: "Metals are lustrous, malleable, ductile, and form basic oxides; non-metals are dull, brittle, and form acidic oxides.", ex1: "Zinc displaces copper from copper sulphate solution: Zn + CuSO₄ → ZnSO₄ + Cu.", rx1: "Copper electrical wiring and aluminium food foil." },
+          { title: "Chemical Effects of Electric Current (Physical Science)", titleTe: "విద్యుత్ ప్రవాహం యొక్క రసాయన ఫలితాలు", sem: "Semester 2", sub1: ["Conducting Liquids (Electrolytes)", "Electrolysis & Electroplating"], c1: "Passing current through conducting solutions causes chemical changes: gas bubbles, colour shifts, or metal coating (electroplating).", ex1: "Chromium electroplating makes bicycle handlebars shiny and rust-proof.", rx1: "Gold-plated jewellery and galvanised iron sheets." },
+          { title: "Some Natural Phenomena (Physical Science)", titleTe: "కొన్ని సహజ దృగ్విషయాలు", sem: "Semester 2", sub1: ["Static Electric Charges & Electroscope", "Lightning Conductors & Earthquake Richter Scale"], c1: "Charging by friction separates electric charges. Lightning conductors safely ground thunderclouds; seismographs measure earthquake waves.", ex1: "Metallic copper spike higher than building walls protects against lightning strikes.", rx1: "Stay indoors away from windows and unplug electrical gadgets during lightning." },
+          { title: "Light (Physical Science)", titleTe: "కాంతి", sem: "Semester 2", sub1: ["Laws of Reflection (∠i = ∠r)", "Multiple Reflections (Kaleidoscope, Periscope)", "Human Eye Structure & Braille"], c1: "Angle of incidence equals angle of reflection; incident ray, reflected ray, and normal lie in the same plane. Retina senses light via rods and cones.", ex1: "Two mirrors at 60° form (360/60) - 1 = 5 images.", rx1: "Submarine periscopes and regular eye checkups." },
+          { title: "Crop Production and Management (Biological Science)", titleTe: "పంటల ఉత్పత్తి మరియు నిర్వహణ", sem: "Semester 1", sub1: ["Kharif & Rabi Crops", "7 Agricultural Practices (Preparation, Sowing, Manuring, Irrigation, Weeding, Harvesting, Storage)"], c1: "Explains soil tilling, seed drills, organic manure vs fertilizers, drip/sprinkler irrigation, weeding, and grain silos.", ex1: "Kharif (monsoon): Paddy, Maize; Rabi (winter): Wheat, Gram.", rx1: "Sprinkler and drip irrigation saving water on AP farms." },
+          { title: "Microorganisms: Friend and Foe (Biological Science)", titleTe: "సూక్ష్మజీవులు: మిత్రులు మరియు శత్రువులు", sem: "Semester 1", sub1: ["Bacteria, Fungi, Protozoa, Algae & Viruses", "Fermentation, Vaccines & Antibiotics", "Food Preservation & Nitrogen Cycle"], c1: "Lactobacillus turns milk to curd; yeast ferments dough; Edward Jenner discovered smallpox vaccine. Pathogens cause diseases.", ex1: "Pasteurisation heats milk to 70°C for 15–30 s then chills it.", rx1: "Adding salt/sugar/oil to preserve Andhra mango pickles." },
+          { title: "Conservation of Plants and Animals (Biological Science)", titleTe: "మొక్కలు మరియు జంతువుల సంరక్షణ", sem: "Semester 1", sub1: ["Deforestation Consequences", "Biosphere Reserves, National Parks & Wildlife Sanctuaries", "Endemic & Endangered Species (Red Data Book)"], c1: "Explains biodiversity protection through sanctuaries (e.g., Papikonda, Coringa, Kolleru in AP) and reforestation.", ex1: "Endemic species exist exclusively in a specific region.", rx1: "Recycling paper saves trees, water, and energy." },
+          { title: "Cell – Structure and Functions (Biological Science)", titleTe: "కణం – నిర్మాణం మరియు విధులు", sem: "Semester 2", sub1: ["Discovery by Robert Hooke (1665)", "Plasma Membrane, Cytoplasm, Nucleus, Cell Wall & Plastids", "Prokaryotic vs Eukaryotic Cells"], c1: "The cell is the structural and functional unit of life. Plant cells have an outer cell wall and chloroplasts; animal cells do not.", ex1: "Nucleus acts as the control centre carrying chromosomes/genes.", rx1: "Observing onion peel cells stained with safranin under a school microscope." },
+          { title: "Reproduction in Animals (Biological Science)", titleTe: "జంతువులలో ప్రత్యుత్పత్తి", sem: "Semester 2", sub1: ["Sexual vs Asexual (Budding in Hydra, Binary Fission in Amoeba)", "Internal & External Fertilisation", "Viviparous & Oviparous + Metamorphosis"], c1: "Sexual reproduction fuses male sperm and female ovum to form a zygote. Frogs undergo metamorphosis (egg → tadpole → adult).", ex1: "IVF (In Vitro Fertilisation) helps when natural fertilisation is blocked.", rx1: "Observing tadpoles transforming into frogs in seasonal ponds." },
+          { title: "Reaching the Age of Adolescence (Biological Science)", titleTe: "కౌమార దశకు చేరుకోవడం", sem: "Semester 2", sub1: ["Puberty & Endocrine Hormones (Pituitary, Thyroid, Adrenal, Insulin)", "Chromosomes (XX, XY)", "Balanced Nutrition & Saying No to Drugs"], c1: "Adolescence (ages 11–19) brings rapid physical and hormonal changes regulated by endocrine glands.", ex1: "Thyroxine needs iodine; insulin regulates blood sugar.", rx1: "Eating iron-rich leafy greens and staying physically active." }
         ])
       },
       {
@@ -529,7 +815,7 @@
 
   /* ========================================================================
      CLASS 9 — AP SCERT OFFICIAL CURRICULUM
-     Subjects: Telugu, Hindi (Content Verification Pending), English,
+     Subjects: Telugu, Hindi (सुगंध - 1), English,
                Mathematics, Physical Science, Biological Science, Social Studies
      ======================================================================== */
   AP_SCERT_SYLLABUS[9] = {
@@ -543,6 +829,7 @@
         id: "c9-telugu",
         name: "Telugu",
         nameTe: "తెలుగు పరిమళం - 9",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు పరిమళం - 9 (ప్రథమ భాష)",
         textbookTitleTe: "తెలుగు పరిమళం - 9",
@@ -565,17 +852,140 @@
       {
         id: "c9-hindi",
         name: "Hindi",
-        nameTe: "హిందీ - 9వ తరగతి",
+        nameHi: "हिन्दी (द्वितीय भाषा) - सुगंध १ (कक्षा 9)",
+        nameTe: "हिन्दी (द्वितीय भाषा) - सुगंध १ (कक्षा 9)",
+        forceHindi: true,
         icon: "📝",
-        textbookTitle: "Hindi - Class 9 (AP SCERT)",
-        textbookTitleTe: "హిందీ - 9వ తరగతి",
-        edition: "Content Verification Pending (AP SCERT Official PDF)",
-        verified: false,
-        description: "Content Verification Pending: Exact AP SCERT Class 9 Hindi chapter-by-chapter index requires verification from official cse.ap.gov.in PDF.",
-        descriptionTe: "విషయ ధృవీకరణ పెండింగ్‌లో ఉంది (అధికారిక AP SCERT పాఠ్యపుస్తక సూచిక ధృవీకరించాల్సి ఉంది).",
+        textbookTitle: "सुगंध - 1 (द्वितीय भाषा हिन्दी - कक्षा 9, एपी एससीईआरटी)",
+        textbookTitleHi: "सुगंध - 1 (द्वितीय भाषा हिन्दी - कक्षा 9, एपी एससीईआरटी)",
+        textbookTitleTe: "सुगंध - 1 (द्वितीय भाषा हिन्दी - कक्षा 9, एपी एससीईआरटी)",
+        edition: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक (सुगंध - १)",
+        editionHi: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक (सुगंध - १)",
+        verified: true,
+        description: "जिस देश में गंगा बहती है, गानेवाली चिड़िया, बदलें अपनी सोच (+ तारे ज़मीं पर), प्रकृति की सीख, फुटबॉल, बेटी के नाम पत्र (+ सम्मक्का-सारक्का जातरा), मेरा जीवन, यक्ष प्रश्न, रमज़ान, अमर वाणी, सुनीता विलियम्स, जागो ग्राहक जागो तथा व्याकरण।",
+        descriptionHi: "जिस देश में गंगा बहती है, गानेवाली चिड़िया, बदलें अपनी सोच (+ तारे ज़मीं पर), प्रकृति की सीख, फुटबॉल, बेटी के नाम पत्र (+ सम्मक्का-सारक्का जातरा), मेरा जीवन, यक्ष प्रश्न, रमज़ान, अमर वाणी, सुनीता विलियम्स, जागो ग्राहक जागो तथा व्याकरण।",
+        descriptionTe: "जिस देश में गंगा बहती है, गानेवाली चिड़िया, बदलें अपनी सोच (+ तारे ज़मीं पर), प्रकृति की सीख, फुटबॉल, बेटी के नाम पत्र (+ सम्मक्का-सारक्का जातरा), मेरा जीवन, यक्ष प्रश्न, रमज़ान, अमर वाणी, सुनीता विलियम्स, जागो ग्राहक जागो तथा व्याकरण।",
         chapters: buildChapters(9, "Hindi", "c9-hin", [
-          { title: "Prose Section (गद्य खंड - यशपाल, बचेंद्री पाल आदि)", titleTe: "గద్య భాగం (ధృవీకరణ పెండింగ్)", sem: "Annual", verified: false, intro: "Content Verification Pending: Individual chapter titles and numbering in the current AP SCERT Class 9 Hindi edition have not yet been verified against the official cse.ap.gov.in PDF." },
-          { title: "Poetry Section (काव्य खंड - रैदास, रहीम, दिनकर आदि)", titleTe: "పద్య భాగం (ధృవీకరణ పెండింగ్)", sem: "Annual", verified: false, intro: "Content Verification Pending: Individual poem titles and order in the current AP SCERT Class 9 Hindi edition require official textbook verification." }
+          {
+            title: "जिस देश में गंगा बहती है...",
+            titleTe: "जिस देश में गंगा बहती है...",
+            sem: "Semester 1",
+            sub1: ["श्री शैलेंद्र का देशभक्ति गीत", "सच्चाई, अतिथि सत्कार व संतोष"],
+            sub2: ["तत्सम-तद्भव एवं पर्यायवाची शब्द"],
+            c1: "गीतकार शैलेंद्र कुमार की यह कविता भारतवासियों की सच्चाई, निर्मल हृदय, अतिथि-सत्कार और विश्व-बंधुत्व की महान सांस्कृतिक परंपरा का भावपूर्ण वर्णन करती है।",
+            ex1: "मेहमान को प्राणों से बढ़कर मान देना भारतीय संस्कृति की अमूल्य पहचान है।",
+            rx1: "अतिथियों, मित्रों और सहपाठियों के प्रति विनम्र व सहयोगपूर्ण व्यवहार रखना।"
+          },
+          {
+            title: "गानेवाली चिड़िया",
+            titleTe: "गानेवाली चिड़िया",
+            sem: "Semester 1",
+            sub1: ["किसानों व श्रमिकों से सहानुभूति", "दयालु चिड़िया की कहानी"],
+            sub2: ["संज्ञा एवं सर्वनाम के भेद"],
+            c1: "यह संवेदनशील कहानी एक नन्ही गानेवाली चिड़िया के माध्यम से सिखाती है कि सच्चा सुख महलों के वैभव में नहीं, बल्कि मेहनतकश किसानों के चेहरे पर मुस्कान लाने में है।",
+            ex1: "सोने के पिंजरे से अधिक महत्वपूर्ण मजदूरों व किसानों का हित होता है।",
+            rx1: "अपने आस-पास के श्रमिकों व किसानों के परिश्रम का सम्मान और सहायता करना।"
+          },
+          {
+            title: "बदलें अपनी सोच (उपवाचक: तारे ज़मीं पर)",
+            titleTe: "बदलें अपनी सोच (उपवाचक: तारे ज़मीं पर)",
+            sem: "Semester 1",
+            sub1: ["युग्रत्न श्रीवास्तव का भाषण", "पर्यावरण संरक्षण एवं प्लास्टिक निषेध"],
+            sub2: ["उपसर्ग, प्रत्यय एवं विशेष योग्यता सम्मान"],
+            c1: "संयुक्त राष्ट्र में दी गई युवा वक्तृता 'बदलें अपनी सोच' हर विद्यार्थी को प्रकृति व नदियों की रक्षा का आह्वान करती है तथा उपवाचक 'तारे ज़मीं पर' प्रत्येक बालक की छिपी प्रतिभा पहचानने की सीख देता है।",
+            ex1: "ग्लोबल वार्मिंग रोकने के लिए वृक्षारोपण और पुनर्चक्रण में युवाओं की सक्रिय भागीदारी आवश्यक है।",
+            rx1: "कचरा कम करना, बिजली बचाना तथा हर सहपाठी की अनोखी प्रतिभा को प्रोत्साहित करना।"
+          },
+          {
+            title: "प्रकृति की सीख",
+            titleTe: "प्रकृति की सीख",
+            sem: "Semester 1",
+            sub1: ["सोहनलाल द्विवेदी की कविता", "पर्वत, सागर, पृथ्वी व आकाश के गुण"],
+            sub2: ["विपरीतार्थक शब्द एवं अलंकार परिचय"],
+            c1: "कवि सोहनलाल द्विवेदी की यह कविता बताती है कि पर्वत सिर ऊँचा रखने, सागर गहराई व गंभीरता रखने, पृथ्वी धैर्य न छोड़ने और आकाश सबको ढक लेने का संदेश देते हैं।",
+            ex1: "तरंगों से मन में मृदुल उमंग और पर्वत से दृढ़ संकल्प की सीख मिलती है।",
+            rx1: "कठिन परीक्षा के समय पृथ्वी जैसा धैर्य और पर्वत जैसा अडिग आत्मविश्वास बनाए रखना।"
+          },
+          {
+            title: "फुटबॉल",
+            titleTe: "फुटबॉल",
+            sem: "Semester 1",
+            sub1: ["खेल संस्मरण", "टीम भावना, अनुशासन व लक्ष्य प्राप्ति"],
+            sub2: ["संयुक्त वाक्य एवं खेल शब्दावली"],
+            c1: "यह प्रेरणादायक संस्मरण बताता है कि जिस प्रकार फुटबॉल के मैदान में लगातार प्रयास, टीम-तालमेल और नियम-पालन से गोल होता है, उसी प्रकार जीवन में भी अभ्यास से सफलता मिलती है।",
+            ex1: "हारने पर निराश न होकर अपनी भूलों से सीखकर अगला आक्रमण करना ही सच्चा खिलाड़ी भाव है।",
+            rx1: "विद्यालय के खेलकूद में नियमपूर्वक टीम के सभी साथियों के साथ तालमेल बनाकर खेलना।"
+          },
+          {
+            title: "बेटी के नाम पत्र (उपवाचक: सम्मक्का-सारक्का जातरा)",
+            titleTe: "बेटी के नाम पत्र (उपवाचक: सम्मक्का-सारक्का जातरा)",
+            sem: "Semester 1",
+            sub1: ["जवाहरलाल नेहरू का ऐतिहासिक पत्र", "साहस और निर्भयता"],
+            sub2: ["पत्र शैली एवं लोक-सांस्कृतिक मेला"],
+            c1: "जवाहरलाल नेहरू ने नैनी जेल से इंदिरा को जन्मदिन पर लिखे पत्र में निडर होकर सत्य के पक्ष में सिपाही बनने की प्रेरणा दी, तथा उपवाचक में जननायिका सम्मक्का-सारक्का की वीरता का परिचय मिलता है।",
+            ex1: "बापू के नेतृत्व में जन-आंदोलन ने आम लोगों को निडर और कर्तव्यनिष्ठ सिपाही बना दिया।",
+            rx1: "बिना किसी भय के सत्य बोलना तथा भारतीय लोक-परंपराओं का सम्मान करना।"
+          },
+          {
+            title: "मेरा जीवन",
+            titleTe: "मेरा जीवन",
+            sem: "Semester 2",
+            sub1: ["सुभद्रा कुमारी चौहान की आत्मकथ्यात्मक कविता", "सरल व आनंदमय दृष्टिकोण"],
+            sub2: ["भाववाचक संज्ञा एवं मुहावरे"],
+            c1: "कवयित्री सुभद्रा कुमारी चौहान 'मेरा जीवन' कविता में छोटे-छोटे सुखों में संतोष, करुणा और उत्साह खोजकर जीवन को सुंदर व उपयोगी बनाने की कला सिखाती हैं।",
+            ex1: "मेहनत, स्नेह और आशा से भरा मन कठिन समय में भी मुस्कान ढूँढ लेता है।",
+            rx1: "दैनिक जीवन की छोटी उपलब्धियों पर संतोष व आभार व्यक्त करते हुए आगे बढ़ना।"
+          },
+          {
+            title: "यक्ष प्रश्न",
+            titleTe: "यक्ष प्रश्न",
+            sem: "Semester 2",
+            sub1: ["महाभारत प्रसंग (युधिष्ठिर-यक्ष संवाद)", "विवेक, धैर्य व धर्म"],
+            sub2: ["प्रश्नवाचक एवं मिश्र वाक्य"],
+            c1: "महाभारत के वनपर्व से संकलित 'यक्ष प्रश्न' पाठ में युधिष्ठिर यक्ष के गूढ़ नैतिक प्रश्नों का विवेकपूर्ण उत्तर देकर सिद्ध करते हैं कि धैर्य, सत्य और विद्या ही मनुष्य के सच्चे मित्र हैं।",
+            ex1: "सच्चा सुख संतोष से और सच्चा गौरव अच्छे चरित्र व विनय से प्राप्त होता है।",
+            rx1: "विवेकपूर्ण चिंतन करना तथा संकट में जल्दबाज़ी के बजाय शांत बुद्धि से निर्णय लेना।"
+          },
+          {
+            title: "रमज़ान (उपवाचक: बुद्धिमान बालक)",
+            titleTe: "रमज़ान (उपवाचक: बुद्धिमान बालक)",
+            sem: "Semester 2",
+            sub1: ["सांस्कृतिक पर्व व सद्भाव", "सहयोग, दान व भाईचारा"],
+            sub2: ["संधि एवं तार्किक संवाद"],
+            c1: "रमज़ान पाठ आत्म-संयम, करुणा, ज़रूरतमंदों की सहायता और ईद की भाईचारे भरी खुशियों को दर्शाता है, जबकि उपवाचक 'बुद्धिमान बालक' हाज़िरजवाबी व न्यायप्रियता सिखाता है।",
+            ex1: "सभी पर्व आपसी मेलजोल, सेवा और शांति के सूत्र को मजबूत बनाते हैं।",
+            rx1: "त्योहारों पर समाज के सभी वर्गों और मित्रों के साथ प्रेमपूर्वक खुशियाँ बाँटना।"
+          },
+          {
+            title: "अमर वाणी",
+            titleTe: "अमर वाणी",
+            sem: "Semester 2",
+            sub1: ["कबीरदास और रहीम के नीति दोहे", "मधुर वचन व परोपकार"],
+            sub2: ["दोहा छंद व शब्दार्थ बोध"],
+            c1: "संत कबीर और कवि रहीम के अमर दोहे अहंकार त्यागने, मधुर वचन बोलने, सत्संगति अपनाने और परोपकार के लिए संपत्ति का सदुपयोग करने का शाश्वत संदेश देते हैं।",
+            ex1: "कबीर ने कहा — ऐसी बानी बोलिए मन का आपा खोय, औरन को शीतल करे आपहुँ शीतल होय।",
+            rx1: "कक्षा और परिवार में अहंकार छोड़कर मधुर व विनम्र वाणी का प्रयोग करना।"
+          },
+          {
+            title: "सुनीता विलियम्स",
+            titleTe: "सुनीता विलियम्स",
+            sem: "Semester 2",
+            sub1: ["अंतरिक्ष यात्री की जीवनी", "अंतर्राष्ट्रीय अंतरिक्ष स्टेशन (आईएसएस)"],
+            sub2: ["वैज्ञानिक शब्दावली व काल"],
+            c1: "भारतीय मूल की प्रसिद्ध अंतरिक्ष यात्री सुनीता विलियम्स की जीवनी विद्यार्थियों को वैज्ञानिक जिज्ञासा, कठिन प्रशिक्षण और अंतरिक्ष में जीवन की चुनौतियों से परिचित कराती है।",
+            ex1: "निरंतर परिश्रम और साहस से अंतरिक्ष में सर्वाधिक समय तक स्पेसवॉक के कीर्तिमान स्थापित किए गए।",
+            rx1: "विज्ञान एवं अंतरिक्ष प्रौद्योगिकी के क्षेत्र में बड़े लक्ष्य निर्धारित करना।"
+          },
+          {
+            title: "जागो ग्राहक जागो! (उपवाचक: अपना स्थान स्वयं बनायें)",
+            titleTe: "जागो ग्राहक जागो! (उपवाचक: अपना स्थान स्वयं बनायें)",
+            sem: "Semester 2",
+            sub1: ["उपभोक्ता अधिकार एवं कर्तव्य", "अधिकतम खुदरा मूल्य, आईएसआई/एगमार्क"],
+            sub2: ["औपचारिक पत्र व बिल जाँच"],
+            c1: "यह अत्यंत उपयोगी पाठ खरीदारी करते समय पक्का बिल माँगने, अधिकतम खुदरा मूल्य व समाप्ति तिथि जाँचने और उपभोक्ता अधिकारों के प्रति सजग रहने तथा ईमानदारी से आगे बढ़ने की शिक्षा देता है।",
+            ex1: "सामान खरीदने से पहले वजन, गुणवत्ता प्रमाण (आईएसआई/एगमार्क) और रसीद की जाँच अवश्य करनी चाहिए।",
+            rx1: "बाज़ार से कोई भी पैकेट वाली वस्तु खरीदते समय उसकी समाप्ति तिथि व रसीद देखना।"
+          }
         ])
       },
       {
@@ -712,6 +1122,7 @@
         id: "c10-telugu",
         name: "Telugu",
         nameTe: "తెలుగు పరిమళం - 10",
+        forceTelugu: true,
         icon: "🪶",
         textbookTitle: "తెలుగు పరిమళం - 10 & రామాయణం (ప్రథమ భాష)",
         textbookTitleTe: "తెలుగు పరిమళం - 10",
@@ -735,24 +1146,101 @@
       {
         id: "c10-hindi",
         name: "Hindi",
-        nameTe: "హిందీ - 10వ తరగతి",
+        nameHi: "हिन्दी (द्वितीय भाषा) - कक्षा 10",
+        nameTe: "हिन्दी (द्वितीय भाषा) - कक्षा 10",
+        forceHindi: true,
         icon: "📝",
-        textbookTitle: "Hindi Second Language - Class 10 (AP SCERT)",
-        textbookTitleTe: "హిందీ - 10వ తరగతి",
-        edition: "AP SCERT Official Textbook",
+        textbookTitle: "हिन्दी (द्वितीय भाषा) - कक्षा 10 (एपी एससीईआरटी)",
+        textbookTitleHi: "हिन्दी (द्वितीय भाषा) - कक्षा 10 (एपी एससीईआरटी)",
+        textbookTitleTe: "हिन्दी (द्वितीय भाषा) - कक्षा 10 (एपी एससीईआरटी)",
+        edition: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक",
+        editionHi: "एपी एससीईआरटी आधिकारिक पाठ्यपुस्तक",
         verified: true,
-        description: "कण-कण का अधिकारी, लोकगीत, अंतर्राष्ट्रीय स्तर पर हिंदी, भक्ति पद, स्वराज्य की नींव, दक्षिणी गंगा गोदावरी, नीति दोहे, जल ही जीवन है, धरती के सवाल.",
-        descriptionTe: "పదవ తరగతి హిందీ పాఠాలు, కవితలు మరియు పరీక్షా వ్యాకరణం.",
+        description: "कण-कण का अधिकारी, लोकगीत, अंतर्राष्ट्रीय स्तर पर हिंदी, भक्ति पद, स्वराज्य की नींव, दक्षिणी गंगा गोदावरी, नीति दोहे, जल ही जीवन है, धरती के सवाल अंतरिक्ष के जवाब।",
+        descriptionHi: "कण-कण का अधिकारी, लोकगीत, अंतर्राष्ट्रीय स्तर पर हिंदी, भक्ति पद, स्वराज्य की नींव, दक्षिणी गंगा गोदावरी, नीति दोहे, जल ही जीवन है, धरती के सवाल अंतरिक्ष के जवाब।",
+        descriptionTe: "कण-कण का अधिकारी, लोकगीत, अंतर्राष्ट्रीय स्तर पर हिंदी, भक्ति पद, स्वराज्य की नींव, दक्षिणी गंगा गोदावरी, नीति दोहे, जल ही जीवन है, धरती के सवाल अंतरिक्ष के जवाब।",
         chapters: buildChapters(10, "Hindi", "c10-hin", [
-          { title: "कण-कण का अधिकारी (Kan-Kan ka Adhikari)", titleTe: "ప్రతి కణంపై అధికారి (రామధారి సింగ్ దినకర్)", sem: "Annual", sub1: ["श्रम का महत्व", "प्रकृति और परिश्रम"], c1: "Dinkar's poem proclaims that the hardworking labourer who creates wealth through sweat deserves fair respect and reward.", ex1: "'कण-कण का अधिकारी वही है जो श्रम करता है।' ", rx1: "Respecting farmers, builders, and artisans." },
-          { title: "लोकगीत (Lokgeet)", titleTe: "జానపద గీతాలు", sem: "Annual", sub1: ["भगवतशरण उपाध्याय का निबंध", "भारतीय लोक संस्कृति"], c1: "Celebrates rural folk songs sung effortlessly during seasons, harvests, and festivals across India.", ex1: "लोकगीत आम जनता के जीवन का दर्पण हैं।", rx1: "Preserving Telugu and regional folk music." },
-          { title: "अंतर्राष्ट्रीय स्तर पर हिंदी (Hindi at International Level)", titleTe: "అంతర్జాతీయ స్థాయిలో హిందీ", sem: "Annual", sub1: ["वैश्विक संवाद", "पत्र शैली पाठ"], c1: "Highlights Hindi's growing global presence in universities, media, and cultural exchange.", ex1: "10 जनवरी को विश्व हिंदी दिवस मनाया जाता है।", rx1: "Learning multiple languages opens career opportunities." },
-          { title: "भक्ति पद (Bhakti Pad - मीराबाई व रैदास)", titleTe: "భక్తి పదాలు (మీరాబాయి, రైదాస్)", sem: "Annual", sub1: ["मीरा और रैदास के पद", "समर्पण और समानता"], c1: "Devotional verses by Mirabai and Sant Raidas emphasizing inner purity, humility, and equality.", ex1: "'प्रभु जी तुम चंदन हम पानी' — रैदास।", rx1: "Practicing humility and equality." },
-          { title: "स्वराज्य की नींव (Swarajya ki Neenv)", titleTe: "స్వరాజ్య పునాది", sem: "Annual", sub1: ["एकांकी (विष्णु प्रभाकर)", "लक्ष्मीबाई व जूही का बलिदान"], c1: "Historical one-act play portraying Rani Lakshmibai's courage in laying the foundation stone of Indian self-rule.", ex1: "विलासिता छोड़कर कर्तव्य और देशप्रेम चुनना।", rx1: "Prioritizing duty over comfort." },
-          { title: "दक्षिणी गंगा गोदावरी (Dakshini Ganga Godavari)", titleTe: "దక్షిణ గంగ గోదావరి", sem: "Annual", sub1: ["काका कालेलकर का यात्रा-वृत्तांत", "आंध्र प्रदेश में गोदावरी"], c1: "Travel essay admiring the majestic Godavari river flowing across Maharashtra and Andhra Pradesh (Rajahmundry, Dowleswaram).", ex1: "गोदावरी को दक्षिण भारत की गंगा कहा जाता है।", rx1: "Keeping the Godavari and Krishna rivers clean." },
-          { title: "नीति दोहे (Neeti Dohe - रहीम व बिहारी)", titleTe: "నీతి దోహే (రహీం, బిహారీ)", sem: "Annual", sub1: ["व्यावहारिक नीति", "दोहा छंद"], c1: "Couplets by Rahim and Bihari on choosing wise friends, gentle speech, and valuing small things ('जहाँ काम आवे सुई...').", ex1: "सुई का काम तलवार नहीं कर सकती — हर वस्तु का अपना महत्व है।", rx1: "Valuing every team member's unique skill." },
-          { title: "जल ही जीवन है (Jal Hi Jeevan Hai)", titleTe: "నీరే ప్రాణాధారం", sem: "Annual", sub1: ["जल संरक्षण", "प्रदूषण नियंत्रण"], c1: "Warns about groundwater depletion and urges rainwater harvesting and river protection.", ex1: "वर्षा जल संचयन भविष्य के लिए आवश्यक है।", rx1: "Fixing leaking taps at home and school." },
-          { title: "धरती के सवाल अंतरिक्ष के जवाब (Earth's Questions, Space's Answers)", titleTe: "భూమి ప్రశ్నలు – అంతరిక్షం జవాబులు", sem: "Annual", sub1: ["डॉ. ए.पी.जे. अब्दुल कलाम का साक्षात्कार", "विज्ञान और छात्र प्रश्न"], c1: "Interview with Dr. A.P.J. Abdul Kalam answering students' questions on science, ISRO, and India's future.", ex1: "युवाओं का ज्ञान और परिश्रम भारत को विकसित बनाएगा।", rx1: "Preparing science projects with curiosity." }
+          {
+            title: "कण-कण का अधिकारी",
+            titleTe: "कण-कण का अधिकारी",
+            sem: "Annual",
+            sub1: ["श्रम का महत्व", "प्रकृति और परिश्रम"],
+            c1: "रामधारी सिंह दिनकर की यह कविता घोषित करती है कि अपने पसीने और परिश्रम से धरती को समृद्ध बनाने वाला श्रमिक ही हर सुख-साधन का सच्चा अधिकारी है।",
+            ex1: "कण-कण का अधिकारी वही है जो निष्ठा से श्रम करता है।",
+            rx1: "किसानों, मजदूरों, शिल्पकारों और मेहनतकश लोगों के प्रति सम्मान की भावना रखना।"
+          },
+          {
+            title: "लोकगीत",
+            titleTe: "लोकगीत",
+            sem: "Annual",
+            sub1: ["भगवतशरण उपाध्याय का निबंध", "भारतीय लोक संस्कृति"],
+            c1: "यह निबंध भारत के विविध अंचलों में ऋतुओं, फसल उत्सवों और सामाजिक अवसरों पर सहज रूप से गाए जाने वाले लोकगीतों की सांस्कृतिक महिमा बताता है।",
+            ex1: "लोकगीत जनसामान्य के सुख-दुख और जीवन का सजीव दर्पण होते हैं।",
+            rx1: "तेलुगु, हिंदी और अन्य भारतीय भाषाओं के पारंपरिक लोकसंगीत का संरक्षण करना।"
+          },
+          {
+            title: "अंतर्राष्ट्रीय स्तर पर हिंदी",
+            titleTe: "अंतर्राष्ट्रीय स्तर पर हिंदी",
+            sem: "Annual",
+            sub1: ["वैश्विक संवाद", "पत्र शैली पाठ"],
+            c1: "पत्र शैली में लिखा यह पाठ विश्व के अनेक विश्वविद्यालयों, संचार माध्यमों और सांस्कृतिक संवादों में हिंदी भाषा के बढ़ते अंतर्राष्ट्रीय महत्व को दर्शाता है।",
+            ex1: "प्रतिवर्ष १० जनवरी को विश्व हिंदी दिवस मनाया जाता है।",
+            rx1: "अनेक भाषाएँ सीखकर सांस्कृतिक और रोजगार के अवसरों को विस्तृत करना।"
+          },
+          {
+            title: "भक्ति पद (मीराबाई व रैदास)",
+            titleTe: "भक्ति पद (मीराबाई व रैदास)",
+            sem: "Annual",
+            sub1: ["मीरा और रैदास के पद", "समर्पण और समानता"],
+            c1: "भक्त कवयित्री मीराबाई और संत रैदास के ये भक्ति पद मन की पवित्रता, विनम्रता, ईश्वर-भक्ति तथा सामाजिक समानता का संदेश देते हैं।",
+            ex1: "प्रभु जी तुम चंदन हम पानी — संत रैदास के समर्पण भाव का अनुपम उदाहरण।",
+            rx1: "जीवन में विनम्रता, सद्भाव और सभी के प्रति समान दृष्टि अपनाना।"
+          },
+          {
+            title: "स्वराज्य की नींव",
+            titleTe: "स्वराज्य की नींव",
+            sem: "Annual",
+            sub1: ["विष्णु प्रभाकर की एकांकी", "लक्ष्मीबाई व जूही का बलिदान"],
+            c1: "यह ऐतिहासिक एकांकी रानी लक्ष्मीबाई और उनकी सहचरियों जूही व मुंदर के त्याग के माध्यम से भारतीय स्वराज्य की नींव रखने के साहस को प्रस्तुत करती है।",
+            ex1: "व्यक्तिगत सुख-सुविधा त्यागकर मातृभूमि और कर्तव्य को सर्वोपरि मानना।",
+            rx1: "जीवन में निजी स्वार्थ से ऊपर उठकर कर्तव्य और देशप्रेम का पालन करना।"
+          },
+          {
+            title: "दक्षिणी गंगा गोदावरी",
+            titleTe: "दक्षिणी गंगा गोदावरी",
+            sem: "Annual",
+            sub1: ["काका कालेलकर का यात्रा-वृत्तांत", "आंध्र प्रदेश में गोदावरी"],
+            c1: "काका कालेलकर का यह यात्रा-वृत्तांत महाराष्ट्र और आंध्र प्रदेश के राजमहेंद्रवरम व धवलेश्वरम में बहने वाली पावन गोदावरी नदी के प्राकृतिक वैभव का वर्णन करता है।",
+            ex1: "गोदावरी नदी को विशालता और पवित्रता के कारण दक्षिण भारत की गंगा कहा जाता है।",
+            rx1: "गोदावरी, कृष्णा तथा स्थानीय जलस्रोतों को स्वच्छ और प्रदूषणमुक्त बनाए रखना।"
+          },
+          {
+            title: "नीति दोहे (रहीम व बिहारी)",
+            titleTe: "नीति दोहे (रहीम व बिहारी)",
+            sem: "Annual",
+            sub1: ["व्यावहारिक नीति", "दोहा छंद"],
+            c1: "कवि रहीम और बिहारी के ये नीतिपरक दोहे सच्ची मित्रता, मधुर वचन, परोपकार और प्रत्येक छोटी-बड़ी वस्तु की उपयोगिता को समझाने वाले सूत्र हैं।",
+            ex1: "जहाँ काम आवे सुई कहा करे तलवारि — अर्थात् संसार में हर वस्तु और गुण का अपना महत्व है।",
+            rx1: "अपने दल के प्रत्येक साथी की विशिष्ट योग्यता का आदर करना और सहयोग लेना।"
+          },
+          {
+            title: "जल ही जीवन है",
+            titleTe: "जल ही जीवन है",
+            sem: "Annual",
+            sub1: ["जल संरक्षण", "प्रदूषण नियंत्रण"],
+            c1: "यह पाठ गिरते भूजल स्तर के प्रति सचेत करते हुए वर्षा जल संचयन, नदियों की स्वच्छता और जल के मितव्ययी उपयोग का आह्वान करता है।",
+            ex1: "वर्षा जल संचयन भविष्य की पेयजल सुरक्षा के लिए अत्यंत आवश्यक उपाय है।",
+            rx1: "घर और विद्यालय में टपकते नलों की मरम्मत कराना तथा पानी की एक-एक बूँद बचाना।"
+          },
+          {
+            title: "धरती के सवाल अंतरिक्ष के जवाब",
+            titleTe: "धरती के सवाल अंतरिक्ष के जवाब",
+            sem: "Annual",
+            sub1: ["डॉ. ए.पी.जे. अब्दुल कलाम का साक्षात्कार", "विज्ञान और छात्र प्रश्न"],
+            c1: "इस साक्षात्कार में डॉ. ए.पी.जे. अब्दुल कलाम विद्यार्थियों द्वारा पूछे गए विज्ञान, इसरो, अंतरिक्ष और भारत के उज्ज्वल भविष्य से जुड़े प्रश्नों के प्रेरक उत्तर देते हैं।",
+            ex1: "युवाओं की जिज्ञासा, ज्ञान और कठिन परिश्रम भारत को एक विकसित राष्ट्र बनाएगा।",
+            rx1: "वैज्ञानिक जिज्ञासा के साथ विद्यालय में विज्ञान मॉडल और नवाचार परियोजनाएँ तैयार करना।"
+          }
         ])
       },
       {
