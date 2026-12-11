@@ -11977,3 +11977,343 @@ svg {
     font-size: 0.72rem;
   }
 }
+
+/* ==========================================================================
+   MOBILE-FRIENDLY RESPONSIVE DESIGN (TOUCH TARGETS, NO OVERFLOW,
+   COMPACT HEADER, SYLLABUS READER, CHAT, DASHBOARD, QUIZZES & MODALS)
+   ========================================================================== */
+
+button,
+a,
+.btn,
+.nav-item,
+.syl-chapter-card,
+.syl-subject-card,
+.class-explore-card {
+  touch-action: manipulation;
+}
+
+.syl-card,
+.syl-topic-section,
+.syl-concept-box,
+.syl-vocab-card,
+.syl-domain-box,
+.syl-sa-card,
+.syl-la-card,
+.syl-prac-ex-card,
+.syl-summary-p,
+.preview-card,
+.chat-bubble {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.quiz-log-table-wrap,
+.admin-table-wrap,
+.syl-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1024px) {
+  .chat-page-wrapper {
+    height: calc(100dvh - 7.25rem);
+    min-height: 480px;
+  }
+
+  .chat-sessions-sidebar {
+    width: min(290px, 85vw);
+  }
+
+  .sidebar-nav {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar-link {
+    min-height: 42px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .syl-reader-two-grid,
+  .syl-two-col,
+  .syl-examples-grid,
+  .syl-mcq-opts,
+  .syl-hero-banner,
+  .syl-chapter-layout,
+  .syl-three-col-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .syl-chapter-nav-sidebar,
+  .syl-chapter-sidebar {
+    position: static !important;
+  }
+
+  /* Horizontal quick jump strip on tablets/phones avoids excessive scrolling */
+  .syl-sec-jump-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .syl-sec-jump-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .syl-sec-jump-list button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent mobile browser auto-zoom when tapping search, chat, or login inputs */
+  input,
+  select,
+  textarea,
+  .preview-input,
+  .syl-search-input {
+    font-size: 16px !important;
+  }
+
+  .navbar .nav-actions {
+    gap: 0.38rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .time-agent-nav-pill {
+    padding: 0.34rem 0.58rem;
+    font-size: 0.78rem;
+    min-height: 36px;
+  }
+
+  .icon-circle-btn,
+  .theme-toggle-btn,
+  .mobile-menu-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+  .lang-toggle .lang-btn {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.78rem;
+    min-height: 34px;
+  }
+
+  .user-nav-badge {
+    max-width: 132px;
+    padding: 0.32rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-auth-btn {
+    padding: 0.36rem 0.65rem;
+    font-size: 0.78rem;
+    min-height: 36px;
+  }
+
+  /* Preview Tutor & Voice Buttons */
+  .preview-card,
+  #ai-tutor-showcase .ai-tutor-card,
+  .hero-video-showcase {
+    padding: 0.95rem;
+    border-radius: 18px;
+  }
+
+  .hero-voice-row {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .hero-voice-row .listen-pill,
+  .hero-voice-row .hero-voice-btn,
+  .robot-gender-switch {
+    flex: 1 1 auto;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .preview-input-box,
+  .chat-input-bar {
+    gap: 0.4rem;
+  }
+
+  .preview-mic-btn,
+  .preview-send-btn,
+  .chat-send-btn,
+  .chat-mic-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Syllabus Topbar, Topic Cards & Actions */
+  .syl-chapter-topbar,
+  .syl-section-head,
+  .syl-chapters-header,
+  .syl-card-title-row,
+  .syl-topic-head,
+  .syl-reader-scope-row,
+  .syl-chapter-footer-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .syl-topbar-actions,
+  .syl-topic-actions,
+  .syl-vocab-tools,
+  .syl-reader-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .syl-topbar-actions > button,
+  .syl-topic-actions > button,
+  .syl-reader-controls > button,
+  .syl-chapter-footer-nav > button {
+    flex: 1 1 130px;
+    min-height: 42px;
+    justify-content: center;
+  }
+
+  .syl-class-tabs-bar,
+  .syl-topics-nav,
+  .syl-hub-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.45rem;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .syl-class-tabs-bar::-webkit-scrollbar,
+  .syl-topics-nav::-webkit-scrollbar,
+  .syl-hub-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .syl-class-tabs-bar > button,
+  .syl-topics-nav > button,
+  .syl-hub-tabs > button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+
+  /* Class 9 Floating Bar & Speaking Banner Mobile Alignment */
+  .c9-bar-actions {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .c9-bar-actions > button {
+    flex: 1 1 125px;
+    min-height: 42px;
+  }
+
+  .robot-speaking-banner {
+    width: calc(100vw - 1rem);
+    bottom: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  body.c9-learning-active .robot-speaking-banner {
+    bottom: 130px;
+  }
+}
+
+@media (max-width: 640px) {
+  .syl-subjects-grid,
+  .syl-chapters-grid,
+  .syl-vocab-grid,
+  .syl-diagram-parts-grid,
+  .syl-padartha-grid,
+  .syl-tier-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .syl-search-input {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .syl-hero-banner {
+    padding: 1.1rem;
+    gap: 1rem;
+  }
+
+  .syl-card {
+    padding: 1rem 0.9rem;
+    border-radius: 16px;
+  }
+
+  .syl-chapter-hero {
+    padding: 1.1rem;
+  }
+
+  .syl-chapter-hero h1 {
+    font-size: 1.45rem;
+  }
+
+  .dash-main-pane {
+    padding: 1rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .modal-content {
+    width: calc(100vw - 1rem) !important;
+    max-width: calc(100vw - 1rem) !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    margin: 0.5rem auto !important;
+    padding: 1.15rem !important;
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .classes-explore-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .time-agent-alert-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .user-nav-badge {
+    max-width: 104px;
+  }
+
+  .syl-nav-ch-list {
+    max-height: 170px;
+  }
+}
